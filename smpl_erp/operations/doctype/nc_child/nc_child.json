@@ -1,0 +1,49 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-19 20:28:48.483723",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "standard",
+  "clause",
+  "nc_type",
+  "nc_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "standard",
+   "fieldtype": "Data",
+   "label": "Standard"
+  },
+  {
+   "fieldname": "clause",
+   "fieldtype": "Data",
+   "label": "Clause"
+  },
+  {
+   "fieldname": "nc_type",
+   "fieldtype": "Select",
+   "label": "NC Type",
+   "options": "Non Conformity (Minor)\nNon Conformity (Major)"
+  },
+  {
+   "fieldname": "nc_description",
+   "fieldtype": "Data",
+   "label": "NC Description"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:45.251539",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "NC Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

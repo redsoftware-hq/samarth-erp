@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-18 20:21:49.589975",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "timesheet_entry",
+  "date",
+  "operations_team_member",
+  "task",
+  "task_description",
+  "time_spent"
+ ],
+ "fields": [
+  {
+   "fieldname": "timesheet_entry",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Timesheet Entry",
+   "options": "Timesheet Entry",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "timesheet_entry.date",
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "timesheet_entry.operations_team_member",
+   "fieldname": "operations_team_member",
+   "fieldtype": "Link",
+   "label": "Operations Team Member",
+   "options": "Operations Team Member",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "timesheet_entry.task",
+   "fieldname": "task",
+   "fieldtype": "Data",
+   "label": "Task",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "timesheet_entry.task_description",
+   "fieldname": "task_description",
+   "fieldtype": "Small Text",
+   "label": "Task Description",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "timesheet_entry.time_spent_mandays",
+   "fieldname": "time_spent",
+   "fieldtype": "Float",
+   "label": "Time Spent",
+   "precision": "1",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:41.242976",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Task Assignment Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

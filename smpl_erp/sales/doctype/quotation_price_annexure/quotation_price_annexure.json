@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-14 17:50:32.408254",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cycle_year",
+  "milestone",
+  "payment_term",
+  "amount",
+  "gst"
+ ],
+ "fields": [
+  {
+   "fieldname": "cycle_year",
+   "fieldtype": "Select",
+   "label": "Cycle Year",
+   "options": "\nYear 1\nYear 2\nYear 3\nYear 4\nYear 5"
+  },
+  {
+   "fieldname": "milestone",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Milestone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payment_term",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Payment Term (%)",
+   "options": "\n0\n5\n8.333333\n10\n15\n20\n25\n30\n33.333\n35\n40\n45\n50\n55\n60\n65\n70\n75\n80\n85\n90\n95\n100",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Amount",
+   "precision": "4",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "gst",
+   "fieldtype": "Select",
+   "label": "GST",
+   "options": "Extra @ 18%\nIncluded @ 18%\n0%"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:35.469331",
+ "modified_by": "Administrator",
+ "module": "Sales",
+ "name": "Quotation Price Annexure",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

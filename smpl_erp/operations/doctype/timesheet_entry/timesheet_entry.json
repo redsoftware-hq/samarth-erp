@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{operations_team_member}-{date}-{start_time}-{end_time}",
+ "creation": "2023-12-18 20:25:39.850632",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "operations_team_member",
+  "project",
+  "column_break_uptdv",
+  "date",
+  "section_break_txpwy",
+  "task",
+  "estimated_time_for_completion",
+  "column_break_lyhfx",
+  "task_description",
+  "section_break_voprr",
+  "start_time",
+  "end_time",
+  "column_break_flca1",
+  "time_spent",
+  "time_spent_mandays",
+  "section_break_fdnam",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "operations_team_member",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Operations Team Member",
+   "options": "Operations Team Member",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "column_break_uptdv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "section_break_txpwy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Task",
+   "options": "Task",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "task.estimated_time_for_completion_mandays",
+   "fieldname": "estimated_time_for_completion",
+   "fieldtype": "Float",
+   "label": "Estimated Time for Completion",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_lyhfx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "task.task_description",
+   "fieldname": "task_description",
+   "fieldtype": "Small Text",
+   "label": "Task Description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_voprr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "label": "End Time"
+  },
+  {
+   "fieldname": "column_break_flca1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "time_spent",
+   "fieldtype": "Duration",
+   "label": "Time Spent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "time_spent_mandays",
+   "fieldtype": "Float",
+   "label": "Time Spent (ManDays)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_fdnam",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:41.622635",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Timesheet Entry",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

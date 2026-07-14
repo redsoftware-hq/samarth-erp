@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-19 20:05:37.944189",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "auditor_role",
+  "auditor_name",
+  "mandays"
+ ],
+ "fields": [
+  {
+   "fieldname": "auditor_role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Auditor Role",
+   "options": "\nLead Auditor\nAuditor\nObserver",
+   "reqd": 1
+  },
+  {
+   "fieldname": "auditor_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Auditor Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mandays",
+   "fieldtype": "Float",
+   "label": "ManDays",
+   "precision": "0"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:45.942395",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Audit Team Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

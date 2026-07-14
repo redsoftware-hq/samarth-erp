@@ -1,0 +1,400 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "ST-.#####",
+ "creation": "2023-12-18 16:36:09.127508",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cycle_status",
+  "column_break_g3nbe",
+  "cycle_number",
+  "section_break_hy1di",
+  "next_follow_up_date",
+  "section_break_7d3wl",
+  "client_application",
+  "organization_name",
+  "address",
+  "column_break_ubqq2",
+  "primary_contact_person",
+  "contact_number",
+  "email_id",
+  "designation",
+  "certification_details_section",
+  "standard",
+  "certification_body",
+  "accreditation",
+  "column_break_zqcv8",
+  "certificate_number",
+  "certificate_copy",
+  "scope_of_certification",
+  "section_break_g1xnd",
+  "initial_certification_date",
+  "certificate_issuance_date",
+  "column_break_9pga7",
+  "surveillance_1_date",
+  "surveillance_2_date",
+  "date_of_expiry",
+  "year_1_commercials_section",
+  "consulting_fees",
+  "certification_fees",
+  "marketing_fees",
+  "column_break_dkreh",
+  "billing_scope",
+  "billing_status",
+  "payment_status",
+  "year_2_commercials_section",
+  "consulting_fees_2",
+  "certification_fees_2",
+  "marketing_fees_2",
+  "column_break_0bzdz",
+  "billing_scope_2",
+  "billing_status_2",
+  "payment_status_2",
+  "year_3_commercials_section",
+  "consulting_fees_3",
+  "certification_fees_3",
+  "marketing_fees_3",
+  "column_break_sktnz",
+  "billing_scope_3",
+  "billing_status_3",
+  "payment_status_3"
+ ],
+ "fields": [
+  {
+   "fieldname": "cycle_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Cycle Status",
+   "options": "ACTIVE\nCOMPLETED"
+  },
+  {
+   "fieldname": "column_break_g3nbe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cycle_number",
+   "fieldtype": "Data",
+   "label": "Cycle Number",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_break_hy1di",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "next_follow_up_date",
+   "fieldtype": "Date",
+   "label": "Next Follow Up Date"
+  },
+  {
+   "fieldname": "section_break_7d3wl",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "client_application",
+   "fieldtype": "Link",
+   "label": "Client Application",
+   "options": "Client Application Review"
+  },
+  {
+   "fetch_from": "client_application.organization_name",
+   "fetch_if_empty": 1,
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organization Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "client_application.address",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "column_break_ubqq2",
+   "fieldtype": "Column Break",
+   "label": "Primary Contact Details"
+  },
+  {
+   "fetch_from": "client_application.primary_contact_person",
+   "fetch_if_empty": 1,
+   "fieldname": "primary_contact_person",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "client_application.contact_number",
+   "fetch_if_empty": 1,
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contact Number",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "client_application.email_id",
+   "fetch_if_empty": 1,
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "client_application.designation",
+   "fetch_if_empty": 1,
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "certification_details_section",
+   "fieldtype": "Section Break",
+   "label": "Certification Details"
+  },
+  {
+   "fieldname": "standard",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Standard",
+   "options": "Standard"
+  },
+  {
+   "fieldname": "certification_body",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Certification Body",
+   "options": "Certification Body"
+  },
+  {
+   "fieldname": "accreditation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Accreditation",
+   "options": "Accreditation"
+  },
+  {
+   "fieldname": "column_break_zqcv8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certificate_number",
+   "fieldtype": "Data",
+   "label": "Certificate Number"
+  },
+  {
+   "fieldname": "certificate_copy",
+   "fieldtype": "Attach",
+   "label": "Certificate Copy"
+  },
+  {
+   "fieldname": "scope_of_certification",
+   "fieldtype": "Small Text",
+   "label": "Scope of Certification"
+  },
+  {
+   "fieldname": "section_break_g1xnd",
+   "fieldtype": "Section Break",
+   "label": "Due Dates"
+  },
+  {
+   "fieldname": "initial_certification_date",
+   "fieldtype": "Date",
+   "label": "Initial Certification Date"
+  },
+  {
+   "fieldname": "certificate_issuance_date",
+   "fieldtype": "Date",
+   "label": "Certificate Issuance Date"
+  },
+  {
+   "fieldname": "column_break_9pga7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "surveillance_1_date",
+   "fieldtype": "Date",
+   "label": "Surveillance 1 Date"
+  },
+  {
+   "fieldname": "surveillance_2_date",
+   "fieldtype": "Date",
+   "label": "Surveillance 2 Date"
+  },
+  {
+   "fieldname": "date_of_expiry",
+   "fieldtype": "Date",
+   "label": "Date of Expiry"
+  },
+  {
+   "fieldname": "year_1_commercials_section",
+   "fieldtype": "Section Break",
+   "label": "Year 1 Commercials"
+  },
+  {
+   "fieldname": "consulting_fees",
+   "fieldtype": "Data",
+   "label": "Consulting Fees (INR)"
+  },
+  {
+   "fieldname": "certification_fees",
+   "fieldtype": "Data",
+   "label": "Certification Fees (INR)"
+  },
+  {
+   "fieldname": "marketing_fees",
+   "fieldtype": "Data",
+   "label": "Marketing Fees (INR)"
+  },
+  {
+   "fieldname": "column_break_dkreh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_scope",
+   "fieldtype": "Select",
+   "label": "Billing Scope",
+   "options": "\nSMPL\nCB"
+  },
+  {
+   "fieldname": "billing_status",
+   "fieldtype": "Select",
+   "label": "Billing Status",
+   "options": "\nTo Be Billed\nProforma Invoice Billed\nTax Invoice Billed"
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "\nNot Due Yet\nDue & Payable\nPaid"
+  },
+  {
+   "fieldname": "year_2_commercials_section",
+   "fieldtype": "Section Break",
+   "label": "Year 2 Commercials"
+  },
+  {
+   "fieldname": "consulting_fees_2",
+   "fieldtype": "Data",
+   "label": "Consulting Fees (INR)"
+  },
+  {
+   "fieldname": "certification_fees_2",
+   "fieldtype": "Data",
+   "label": "Certification Fees (INR)"
+  },
+  {
+   "fieldname": "marketing_fees_2",
+   "fieldtype": "Data",
+   "label": "Marketing Fees (INR)"
+  },
+  {
+   "fieldname": "column_break_0bzdz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_scope_2",
+   "fieldtype": "Select",
+   "label": "Billing Scope",
+   "options": "\nSMPL\nCB"
+  },
+  {
+   "fieldname": "billing_status_2",
+   "fieldtype": "Select",
+   "label": "Billing Status",
+   "options": "\nTo Be Billed\nProforma Invoice Billed\nTax Invoice Billed"
+  },
+  {
+   "fieldname": "payment_status_2",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "\nNot Due Yet\nDue & Payable\nPaid"
+  },
+  {
+   "fieldname": "year_3_commercials_section",
+   "fieldtype": "Section Break",
+   "label": "Year 3 Commercials"
+  },
+  {
+   "fieldname": "consulting_fees_3",
+   "fieldtype": "Data",
+   "label": "Consulting Fees (INR)"
+  },
+  {
+   "fieldname": "certification_fees_3",
+   "fieldtype": "Data",
+   "label": "Certification Fees (INR)"
+  },
+  {
+   "fieldname": "marketing_fees_3",
+   "fieldtype": "Data",
+   "label": "Marketing Fees (INR)"
+  },
+  {
+   "fieldname": "column_break_sktnz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_scope_3",
+   "fieldtype": "Select",
+   "label": "Billing Scope",
+   "options": "\nSMPL\nCB"
+  },
+  {
+   "fieldname": "billing_status_3",
+   "fieldtype": "Select",
+   "label": "Billing Status",
+   "options": "\nTo Be Billed\nProforma Invoice Billed\nTax Invoice Billed"
+  },
+  {
+   "fieldname": "payment_status_3",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "\nNot Due Yet\nDue & Payable\nPaid"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Project",
+   "link_fieldname": "surveillance_tracker"
+  }
+ ],
+ "modified": "2024-04-24 17:43:32.411057",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Surveillance Tracker",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "organization_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

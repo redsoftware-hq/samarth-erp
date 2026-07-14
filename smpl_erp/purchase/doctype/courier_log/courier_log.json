@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-03-21 16:40:46.825737",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "section_break_uw6cm",
+  "person_name",
+  "organisation_name",
+  "contact_number",
+  "column_break_pmx0x",
+  "address",
+  "section_break_cxxmm",
+  "courier_service_provider",
+  "column_break_vbhjx",
+  "courier_date",
+  "column_break_sjjqc",
+  "pod_slip",
+  "column_break_ejmts",
+  "docket_number"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Yet to be Booked\nIn Transit\nDelivered"
+  },
+  {
+   "fieldname": "section_break_uw6cm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "person_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Person Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "organisation_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Organisation Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contact Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_pmx0x",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_cxxmm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "courier_service_provider",
+   "fieldtype": "Data",
+   "label": "Courier Service Provider"
+  },
+  {
+   "fieldname": "column_break_vbhjx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "courier_date",
+   "fieldtype": "Date",
+   "label": "Courier Date"
+  },
+  {
+   "fieldname": "column_break_sjjqc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pod_slip",
+   "fieldtype": "Attach",
+   "label": "POD Slip"
+  },
+  {
+   "fieldname": "column_break_ejmts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "docket_number",
+   "fieldtype": "Data",
+   "label": "Docket Number"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-25 10:51:19.049393",
+ "modified_by": "Administrator",
+ "module": "Purchase",
+ "name": "Courier Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

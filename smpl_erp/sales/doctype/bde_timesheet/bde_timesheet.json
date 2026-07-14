@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "BDE-TS-.#####",
+ "creation": "2024-02-11 17:53:11.703741",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "date",
+  "section_break_t6oa9",
+  "bde",
+  "column_break_fspd5",
+  "bde_timesheet_child"
+ ],
+ "fields": [
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_t6oa9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bde",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Business Development Executive",
+   "options": "\nSamarth Suri\nTalat Siddique",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_fspd5",
+   "fieldtype": "Section Break",
+   "label": "Daily Timesheet"
+  },
+  {
+   "fieldname": "bde_timesheet_child",
+   "fieldtype": "Table",
+   "label": "Bde Timesheet Child",
+   "options": "BDE Timesheet Child",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-05-10 16:29:30.270797",
+ "modified_by": "Administrator",
+ "module": "Sales",
+ "name": "BDE Timesheet",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

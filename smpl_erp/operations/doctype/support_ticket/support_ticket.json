@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "SST-.#####",
+ "creation": "2024-03-21 05:58:47.785761",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "date",
+  "column_break_bztyw",
+  "status",
+  "column_break_r00dn",
+  "l1_custodian",
+  "section_break_5uke7",
+  "application",
+  "issue",
+  "issue_brief",
+  "solution_brief",
+  "column_break_hphty",
+  "issue_open_time",
+  "issue_closed_time",
+  "duration",
+  "l2_support_section",
+  "l2_support_required",
+  "service_provider",
+  "work_scope_brief",
+  "column_break_ogbwa",
+  "open_time",
+  "closed_time",
+  "tat"
+ ],
+ "fields": [
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date"
+  },
+  {
+   "fieldname": "column_break_bztyw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "OPEN\nCLOSED"
+  },
+  {
+   "fieldname": "column_break_r00dn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "l1_custodian",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "L1 Custodian",
+   "options": "ARUN KUMAR"
+  },
+  {
+   "fieldname": "section_break_5uke7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "application",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Application",
+   "options": "Application"
+  },
+  {
+   "fieldname": "issue",
+   "fieldtype": "Section Break",
+   "label": "ISSUE & RESOLUTION"
+  },
+  {
+   "fieldname": "issue_brief",
+   "fieldtype": "Small Text",
+   "label": "ISSUE BRIEF"
+  },
+  {
+   "fieldname": "solution_brief",
+   "fieldtype": "Small Text",
+   "label": "SOLUTION BRIEF"
+  },
+  {
+   "fieldname": "column_break_hphty",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issue_open_time",
+   "fieldtype": "Datetime",
+   "label": "Issue Open Time"
+  },
+  {
+   "fieldname": "issue_closed_time",
+   "fieldtype": "Datetime",
+   "label": "Issue Closed Time"
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Duration",
+   "label": "Issue TAT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "l2_support_section",
+   "fieldtype": "Section Break",
+   "label": "L2 SUPPORT"
+  },
+  {
+   "default": "0",
+   "fieldname": "l2_support_required",
+   "fieldtype": "Check",
+   "label": "L2 SUPPORT REQUIRED"
+  },
+  {
+   "fieldname": "service_provider",
+   "fieldtype": "Select",
+   "label": "Service Provider",
+   "options": "NestorBird"
+  },
+  {
+   "fieldname": "work_scope_brief",
+   "fieldtype": "Small Text",
+   "label": "Work Scope Brief"
+  },
+  {
+   "fieldname": "column_break_ogbwa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "open_time",
+   "fieldtype": "Datetime",
+   "label": "Vendor Open Time"
+  },
+  {
+   "fieldname": "closed_time",
+   "fieldtype": "Datetime",
+   "label": "Vendor Closed Time"
+  },
+  {
+   "fieldname": "tat",
+   "fieldtype": "Duration",
+   "label": "Service Vendor TAT",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:26.453681",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Support Ticket",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

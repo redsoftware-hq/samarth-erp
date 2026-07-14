@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-19 19:50:59.952245",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "date",
+  "minutes_of_meeting",
+  "meeting_attendance"
+ ],
+ "fields": [
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "minutes_of_meeting",
+   "fieldtype": "Link",
+   "label": "Minutes of Meeting",
+   "options": "Minutes of Meeting"
+  },
+  {
+   "fieldname": "meeting_attendance",
+   "fieldtype": "Link",
+   "label": "Meeting Attendance",
+   "options": "Meeting Attendance"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:46.313857",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Engagement Log Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,298 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "PI-.#####",
+ "creation": "2024-01-19 08:55:36.969000",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "column_break_2metj",
+  "tax_invoicing_status",
+  "section_break_g90io",
+  "payment_date",
+  "column_break_iks7u",
+  "utr",
+  "column_break_jpw0v",
+  "utr_copy",
+  "column_break_h9lnl",
+  "tax_invoice_copy",
+  "section_break_yin6y",
+  "invoice_date",
+  "quotation",
+  "column_break_qr6lh",
+  "organisation_name",
+  "address",
+  "item_details_section",
+  "proforma_invoice_child",
+  "section_break_pyoev",
+  "grand_total_inr",
+  "gst_",
+  "column_break_pscuh",
+  "gst_inr",
+  "net_total_inr",
+  "section_break_04e8v",
+  "banking_details",
+  "banking_details1",
+  "section_break_aaslv",
+  "customer_gst_certificate",
+  "supplier_payment_section",
+  "status2",
+  "column_break_8dh7o",
+  "vendor",
+  "column_break_rjd5f",
+  "amount_inr",
+  "column_break_hxvjt",
+  "utrn1",
+  "column_break_t8drf",
+  "utrn2"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Payment Status",
+   "options": "Unpaid\nPaid",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2metj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_invoicing_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tax Invoicing Status",
+   "options": "Pending\nDone"
+  },
+  {
+   "fieldname": "section_break_g90io",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.status==\"Paid\"",
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "label": "Payment Date"
+  },
+  {
+   "fieldname": "column_break_iks7u",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.status==\"Paid\"",
+   "fieldname": "utr",
+   "fieldtype": "Data",
+   "label": "UTR"
+  },
+  {
+   "fieldname": "column_break_jpw0v",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "utr_copy",
+   "fieldtype": "Attach",
+   "label": "UTR Copy"
+  },
+  {
+   "fieldname": "column_break_h9lnl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.status==\"Paid\"",
+   "fieldname": "tax_invoice_copy",
+   "fieldtype": "Attach",
+   "label": "Tax Invoice Copy"
+  },
+  {
+   "fieldname": "section_break_yin6y",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Invoice Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Quotation",
+   "options": "Quotation"
+  },
+  {
+   "fieldname": "column_break_qr6lh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "quotation.organization_name",
+   "fieldname": "organisation_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organisation Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "quotation.address",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_details_section",
+   "fieldtype": "Section Break",
+   "label": "Item Details"
+  },
+  {
+   "fieldname": "proforma_invoice_child",
+   "fieldtype": "Table",
+   "options": "Proforma Invoice Child"
+  },
+  {
+   "fieldname": "section_break_pyoev",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "grand_total_inr",
+   "fieldtype": "Float",
+   "label": "Grand Total (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "gst_",
+   "fieldtype": "Select",
+   "label": "GST (%)",
+   "options": "18\n0"
+  },
+  {
+   "fieldname": "column_break_pscuh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gst_inr",
+   "fieldtype": "Float",
+   "label": "GST (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "net_total_inr",
+   "fieldtype": "Float",
+   "label": "Net Total (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_break_04e8v",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "banking_details",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Banking Details",
+   "options": "Banking Details"
+  },
+  {
+   "fetch_from": "banking_details.banking_details",
+   "fieldname": "banking_details1",
+   "fieldtype": "Text Editor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_aaslv",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "customer_gst_certificate",
+   "fieldtype": "Attach",
+   "label": "Customer GST Certificate"
+  },
+  {
+   "fieldname": "supplier_payment_section",
+   "fieldtype": "Section Break",
+   "label": "Supplier Payment"
+  },
+  {
+   "fieldname": "status2",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Supplier Payment Status",
+   "options": "Paid\nUnpaid"
+  },
+  {
+   "fieldname": "column_break_8dh7o",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Link",
+   "label": "Vendor",
+   "options": "Vendor"
+  },
+  {
+   "fieldname": "column_break_rjd5f",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount_inr",
+   "fieldtype": "Float",
+   "label": "Amount (INR)"
+  },
+  {
+   "fieldname": "column_break_hxvjt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "utrn1",
+   "fieldtype": "Data",
+   "label": "UTR Number"
+  },
+  {
+   "fieldname": "column_break_t8drf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "utrn2",
+   "fieldtype": "Attach",
+   "label": "UTR Copy"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:31.813963",
+ "modified_by": "Administrator",
+ "module": "Sales",
+ "name": "Proforma Invoice",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

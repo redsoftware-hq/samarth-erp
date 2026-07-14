@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "PR-.#####",
+ "creation": "2024-04-24 17:31:44.517283",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "date",
+  "status",
+  "column_break_vglgu",
+  "approval_status",
+  "bill",
+  "section_break_5vbvf",
+  "child1"
+ ],
+ "fields": [
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Purchase Status",
+   "options": "TO BE PURCHASED\nPURCHASED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_vglgu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Approval Status",
+   "options": "PENDING\nAPPROVED",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.status==\"PURCHASED\"",
+   "fieldname": "bill",
+   "fieldtype": "Attach",
+   "label": "Bill"
+  },
+  {
+   "fieldname": "section_break_5vbvf",
+   "fieldtype": "Section Break",
+   "label": "PURCHASE ITEMS"
+  },
+  {
+   "fieldname": "child1",
+   "fieldtype": "Table",
+   "options": "PR Child"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-06-12 14:48:15.659885",
+ "modified_by": "Administrator",
+ "module": "Purchase",
+ "name": "Purchase Requisition",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

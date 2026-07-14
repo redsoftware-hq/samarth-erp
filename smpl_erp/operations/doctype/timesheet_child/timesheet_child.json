@@ -1,0 +1,71 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-18 21:50:51.922797",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "timesheet_entry",
+  "task",
+  "task_description",
+  "from_time",
+  "to_time",
+  "time_spent"
+ ],
+ "fields": [
+  {
+   "fieldname": "timesheet_entry",
+   "fieldtype": "Link",
+   "label": "Timesheet Entry",
+   "options": "Timesheet Entry"
+  },
+  {
+   "fetch_from": "timesheet_entry.task",
+   "fieldname": "task",
+   "fieldtype": "Data",
+   "label": "Task",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "timesheet_entry.task_description",
+   "fieldname": "task_description",
+   "fieldtype": "Data",
+   "label": "Task Description",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "timesheet_entry.start_time",
+   "fieldname": "from_time",
+   "fieldtype": "Time",
+   "label": "From Time",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "timesheet_entry.end_time",
+   "fieldname": "to_time",
+   "fieldtype": "Time",
+   "label": "To Time",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "timesheet_entry.time_spent",
+   "fieldname": "time_spent",
+   "fieldtype": "Duration",
+   "label": "Time Spent",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:33.457700",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Timesheet Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-19 08:29:37.658120",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fee_type",
+  "description",
+  "payment_frequency",
+  "amount_inr",
+  "gst"
+ ],
+ "fields": [
+  {
+   "fieldname": "fee_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Fee Type",
+   "options": "\nSubscription Fees\nSetup Fees\nCloud Charges\nDevelopment Charges\nAdd On Service",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.fee_type==\"Add On Service\"",
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "options": "\n",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payment_frequency",
+   "fieldtype": "Select",
+   "label": "Payment Frequency",
+   "options": "\nOne Time\nMonthly\nQuarterly\nHalf Yearly\nAnnually",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_inr",
+   "fieldtype": "Data",
+   "label": "Amount (INR)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "gst",
+   "fieldtype": "Select",
+   "label": "GST",
+   "options": "\nExtra @ 18%\nIncluded @ 18%\n0%",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:31.381204",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "ProISO Billables Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

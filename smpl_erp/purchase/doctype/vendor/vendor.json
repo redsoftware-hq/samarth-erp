@@ -1,0 +1,230 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:organization_name",
+ "creation": "2023-12-14 16:14:43.271757",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "organization_name",
+  "column_break_g4mwd",
+  "address",
+  "section_break_hkp3e",
+  "primary_contact_person",
+  "contact_number",
+  "column_break_qzhzh",
+  "email_id",
+  "designation",
+  "section_break_fqtua",
+  "services_products",
+  "taxation_details_section",
+  "gst_category",
+  "column_break_ybkiw",
+  "gstin",
+  "column_break_3ddrm",
+  "pan",
+  "section_break_r6kgr",
+  "beneficiary_name",
+  "bank_name_and_branch",
+  "account_type",
+  "section_break_jyhxf",
+  "account_number",
+  "ifsc_code",
+  "cancelled_cheque",
+  "documents_section",
+  "gst",
+  "column_break_ux7j7",
+  "pan2",
+  "column_break_95oz0",
+  "vendor_nda"
+ ],
+ "fields": [
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organization Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_g4mwd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_hkp3e",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "primary_contact_person",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Primary Contact Person"
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number"
+  },
+  {
+   "fieldname": "column_break_qzhzh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID"
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "section_break_fqtua",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "services_products",
+   "fieldtype": "Small Text",
+   "label": "Products / Services Provided",
+   "reqd": 1
+  },
+  {
+   "fieldname": "taxation_details_section",
+   "fieldtype": "Section Break",
+   "label": "Taxation Details"
+  },
+  {
+   "fieldname": "gst_category",
+   "fieldtype": "Select",
+   "label": "GST Category",
+   "options": "\nRegistered Business - Regular\nRegistered Business - Composition\nUnregistered Business\nConsumer\nOverseas\nSEZ\nDeemed Export\nTax Deductor\nSEZ Developer"
+  },
+  {
+   "fieldname": "column_break_ybkiw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gstin",
+   "fieldtype": "Data",
+   "label": "GSTIN"
+  },
+  {
+   "fieldname": "column_break_3ddrm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pan",
+   "fieldtype": "Data",
+   "label": "PAN"
+  },
+  {
+   "fieldname": "section_break_r6kgr",
+   "fieldtype": "Section Break",
+   "label": "Banking Details"
+  },
+  {
+   "fieldname": "beneficiary_name",
+   "fieldtype": "Data",
+   "label": "Beneficiary Name"
+  },
+  {
+   "fieldname": "bank_name_and_branch",
+   "fieldtype": "Data",
+   "label": "Bank Name and Branch"
+  },
+  {
+   "fieldname": "account_type",
+   "fieldtype": "Select",
+   "label": "Account Type",
+   "options": "\nSavings\nCurrent\nSalary"
+  },
+  {
+   "fieldname": "section_break_jyhxf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "account_number",
+   "fieldtype": "Data",
+   "label": "Account Number"
+  },
+  {
+   "fieldname": "ifsc_code",
+   "fieldtype": "Data",
+   "label": "IFSC Code"
+  },
+  {
+   "fieldname": "cancelled_cheque",
+   "fieldtype": "Attach",
+   "label": "Cancelled Cheque"
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "gst",
+   "fieldtype": "Attach",
+   "label": "GST"
+  },
+  {
+   "fieldname": "column_break_ux7j7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pan2",
+   "fieldtype": "Attach",
+   "label": "PAN"
+  },
+  {
+   "fieldname": "column_break_95oz0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vendor_nda",
+   "fieldtype": "Attach",
+   "label": "Vendor NDA"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Client Application Review",
+   "link_fieldname": "lead"
+  }
+ ],
+ "modified": "2024-04-25 10:51:16.572081",
+ "modified_by": "Administrator",
+ "module": "Purchase",
+ "name": "Vendor",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,211 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "EMP-.#####",
+ "creation": "2023-12-19 17:39:54.784974",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "employee_name",
+  "designation",
+  "contact_number_personal",
+  "email_id_personal",
+  "contact_number_official",
+  "email_id_official",
+  "column_break_uwemb",
+  "residential_address",
+  "employee_photo",
+  "date_of_birth",
+  "joining_date",
+  "appointment_letter",
+  "nda",
+  "kyc_section",
+  "aadhar_number",
+  "aadhar_copy",
+  "column_break_woxjo",
+  "pan_number",
+  "pan_copy",
+  "section_break_3eeol",
+  "beneficiary_name",
+  "account_number",
+  "column_break_8tiir",
+  "branch",
+  "ifsc_code",
+  "cancelled_cheque",
+  "emergency_contacts_section",
+  "child1"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nActive\nLeft"
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name"
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "contact_number_personal",
+   "fieldtype": "Data",
+   "label": "Contact Number (Personal)"
+  },
+  {
+   "fieldname": "email_id_personal",
+   "fieldtype": "Data",
+   "label": "Email ID (Personal)"
+  },
+  {
+   "fieldname": "contact_number_official",
+   "fieldtype": "Data",
+   "label": "Contact Number (Official)"
+  },
+  {
+   "fieldname": "email_id_official",
+   "fieldtype": "Data",
+   "label": "Email ID (Official)"
+  },
+  {
+   "fieldname": "column_break_uwemb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "residential_address",
+   "fieldtype": "Small Text",
+   "label": "Residential Address"
+  },
+  {
+   "fieldname": "employee_photo",
+   "fieldtype": "Attach Image",
+   "label": "Employee Photo"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "joining_date",
+   "fieldtype": "Date",
+   "label": "Joining Date"
+  },
+  {
+   "fieldname": "appointment_letter",
+   "fieldtype": "Attach",
+   "label": "Appointment Letter"
+  },
+  {
+   "fieldname": "nda",
+   "fieldtype": "Attach",
+   "label": "NDA"
+  },
+  {
+   "fieldname": "kyc_section",
+   "fieldtype": "Section Break",
+   "label": "KYC"
+  },
+  {
+   "fieldname": "aadhar_number",
+   "fieldtype": "Data",
+   "label": "Aadhar Number"
+  },
+  {
+   "fieldname": "aadhar_copy",
+   "fieldtype": "Attach",
+   "label": "Aadhar Copy"
+  },
+  {
+   "fieldname": "column_break_woxjo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pan_number",
+   "fieldtype": "Data",
+   "label": "PAN Number"
+  },
+  {
+   "fieldname": "pan_copy",
+   "fieldtype": "Attach",
+   "label": "PAN Copy"
+  },
+  {
+   "fieldname": "section_break_3eeol",
+   "fieldtype": "Section Break",
+   "label": "Banking Details"
+  },
+  {
+   "fieldname": "beneficiary_name",
+   "fieldtype": "Data",
+   "label": "Beneficiary Name"
+  },
+  {
+   "fieldname": "account_number",
+   "fieldtype": "Data",
+   "label": "Account Number"
+  },
+  {
+   "fieldname": "column_break_8tiir",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Data",
+   "label": "Bank Name & Branch"
+  },
+  {
+   "fieldname": "ifsc_code",
+   "fieldtype": "Data",
+   "label": "IFSC Code"
+  },
+  {
+   "fieldname": "cancelled_cheque",
+   "fieldtype": "Attach",
+   "label": "Cancelled Cheque"
+  },
+  {
+   "fieldname": "emergency_contacts_section",
+   "fieldtype": "Section Break",
+   "label": "Emergency Contacts"
+  },
+  {
+   "fieldname": "child1",
+   "fieldtype": "Table",
+   "options": "Emergency Contacts"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:47.482011",
+ "modified_by": "Administrator",
+ "module": "HR",
+ "name": "Employee",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

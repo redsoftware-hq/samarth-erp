@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-18 20:11:29.707823",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "task",
+  "description",
+  "estimated_time_for_completion",
+  "task_assignment",
+  "assigned_to",
+  "status",
+  "time_spent_mandays"
+ ],
+ "fields": [
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Task",
+   "options": "Task",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "task.task_description",
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "task.estimated_time_for_completion_mandays",
+   "fieldname": "estimated_time_for_completion",
+   "fieldtype": "Data",
+   "label": "Estimated Time for Completion",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task_assignment",
+   "fieldtype": "Link",
+   "label": "Task Assignment",
+   "options": "Task Assignment"
+  },
+  {
+   "fetch_from": "task_assignment.assigned_to",
+   "fieldname": "assigned_to",
+   "fieldtype": "Data",
+   "label": "Assigned To",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nOpen\nCompleted"
+  },
+  {
+   "fetch_from": "task_assignment.total_time_spent_mandays",
+   "fieldname": "time_spent_mandays",
+   "fieldtype": "Float",
+   "label": "Time Spent(ManDays)",
+   "precision": "1",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:40.689591",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Task Manager",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

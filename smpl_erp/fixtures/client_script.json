@@ -1,0 +1,178 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Client Application Review",
+  "enabled": 1,
+  "modified": "2023-12-15 16:22:29.071538",
+  "module": null,
+  "name": "Client Application Review",
+  "script": "frappe.ui.form.on('Client Application Review', {\n    validate: function(frm) {\n\t    employee_strength_check(frm)\n\t},\n\tdeliverables_template(frm){\n\t    deliverables_template_item_fix(frm)\n\t},\n\ttotal_mandays(frm){\n\t    estimated_commerials_value_set(frm)\n\t},\n\tsuggested_manday_rate_inr(frm){\n\t    estimated_commerials_value_set(frm)\n\t}\n})\n\nfunction employee_strength_check(frm){\n      var grand_total = 0;\n      $.each(frm.doc.sites_child, function(i, d) { grand_total += d.employees; });\n      var employee_strength =  frm.doc.employee_strength\n      if (employee_strength != grand_total) {\n        frappe.msgprint('Sites Employee Total and Employee Strength Both Value Must be Equal.');\n        frappe.validated = false;  // Prevent form save\n      }\n}\nfunction deliverables_template_item_fix(frm){\n    let template = frm.doc.deliverables_template\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Deliverables Template\",\n            name: template,\n        },\n        callback(r) {\n            if(r.message) {\n                let child = r.message.deliverables_scoping_list\n                child.forEach((item)=>{\n                    frm.add_child('deliverables_scoping_child', {\n                        deliverable: item.deliverable,\n                        description: item.description,\n                        uom: item.uom,\n                    });\n                 })\n                frm.get_field('deliverables_scoping_child').grid.cannot_add_rows = true;\n                frm.refresh_field('deliverables_scoping_child');\n            }\n        }\n    });\n}\nfunction estimated_commerials_value_set(frm){\n    var total_mandays = frm.doc.total_mandays\n    var suggested_manday_rate_inr = frm.doc.suggested_manday_rate_inr\n    var estimate_commercials_inr = 0\n    \n    if(total_mandays && suggested_manday_rate_inr){\n        estimate_commercials_inr = total_mandays*suggested_manday_rate_inr\n        frm.set_value('estimate_commercials_inr',estimate_commercials_inr );\n    }\n    \n}\n\n\n\nfrappe.ui.form.on('Deliverables Scoping', {\n\tqty(frm) {\n\t\ttotal_mandays_set(frm)\n\t}\n})\nfunction total_mandays_set(frm){\n    var childTable = frm.doc.deliverables_scoping_child || [];\n    var childTableLength = childTable.length;\n    var sum = 0;\n    childTable.forEach((item)=>{\n        if(item.qty != undefined)\n            sum += parseFloat(item.qty);\n    });\n    frm.set_value(\"total_mandays\", sum);\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Quotation",
+  "enabled": 1,
+  "modified": "2024-02-02 16:52:04.994498",
+  "module": null,
+  "name": "Quotation",
+  "script": "frappe.ui.form.on('Quotation', {\n\tclient_application_review(frm) {\n\t\tdeliverables_child_item_fix(frm,'deliverables_child')\n\t},\n\tmanday_rate_inr(frm){\n\t    deliverables_amount_set(frm,'deliverables_child')\n\t},\n\tvalidate(frm){\n\t    net_total_check(frm)\n\t}\n})\nfunction deliverables_child_item_fix(frm,fn){\n    let app_name = frm.doc.client_application_review\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Client Application Review\",\n            name: app_name,\n        },\n        callback(r) {\n            if(r.message) {\n                let child = r.message.deliverables_scoping_child\n                child.forEach((item)=>{\n                    frm.add_child(fn, {\n                        deliverable: item.deliverable,\n                        description: item.description,\n                        uom: item.uom,\n                        qty: item.qty,\n                    });\n                 })\n                frm.get_field(fn).grid.cannot_add_rows = true;\n                frm.refresh_field(fn);\n            }\n        }\n    });\n}\nfunction deliverables_amount_set(frm,fn){\n    var mandays_rate = frm.doc.manday_rate_inr\n    var childTable = frm.doc.deliverables_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n            sum = item.qty*mandays_rate;\n            item.amount = sum\n    });\n    deliverables_total(frm)\n    frm.refresh_field(fn);\n}\nfunction deliverables_total(frm) {\n    var childTable = frm.doc.deliverables_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n        if(item.amount != undefined)\n            sum += parseFloat(item.amount);\n    });\n    frm.set_value(\"net_total\", sum);\n}\nfunction net_total_check(frm){\n    var net_total = frm.doc.net_total\n    var childTable = frm.doc.price_annexure_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n        sum += parseFloat(item.amount);\n    });\n    if (net_total != sum) {\n        frappe.msgprint('PRICE ANNEXURE Total and Net Total Both Value Must be Equal.');\n        frappe.validated = false;  // Prevent form save\n    }\n    \n}\n\nfrappe.ui.form.on('Quotation Price Annexure', {\n\tpayment_term(frm, cdt, cdn) {\n\t    set_amount(frm,cdt,cdn)\n\t}\n})\nfunction set_amount(frm,cdt,cdn){\n    let net_total = frm.doc.net_total\n    var d = locals[cdt][cdn];\n    var amount = (d.payment_term/100)*net_total\n    d.amount = Math.round(amount)\n    frm.refresh_field('price_annexure_child');\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Project",
+  "enabled": 1,
+  "modified": "2024-02-16 12:28:42.817653",
+  "module": null,
+  "name": "Project",
+  "script": "frappe.ui.form.on('Project', {\n\tquotation(frm) {\n\t    if(frm.doc.project_type == 'New Application')\n\t        basic_data_set(frm)\n\t\t    deliverables_child_item_fix(frm,'deliverables_child')\n\t\t    price_annexure_child_item_fix(frm,'price_annexure_child')\n\t},\n\tsurveillance_tracker(frm){\n\t    if(frm.doc.project_type == 'Surveillance')\n\t        surveillance_basic_data_set(frm)\n\t},\n\ttask_manager_master(frm){\n\t    task_manager_data_set(frm,'task_manager_child')\n\t}\n})\nfunction basic_data_set(frm){\n   let app_name = frm.doc.quotation\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Quotation\",\n            name: app_name,\n        },\n        callback(r) {\n            if(r.message) {\n                frm.set_value(\"name1\", r.message.kind_attn);\n                frm.set_value(\"address\", r.message.address);\n                frm.set_value(\"organization_name\", r.message.organization_name);\n                frm.set_value(\"contact_number\", r.message.contact_number);\n                frm.set_value(\"email\", r.message.email);\n                frm.set_value(\"designation\", r.message.designation);\n            }\n        }\n    }); \n}\nfunction surveillance_basic_data_set(frm){\n   let app_name = frm.doc.surveillance_tracker\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Surveillance Tracker\",\n            name: app_name,\n        },\n        callback(r) {\n            if(r.message) {\n                frm.set_value(\"name1\", r.message.primary_contact_person);\n                frm.set_value(\"address\", r.message.address);\n                frm.set_value(\"organization_name\", r.message.organization_name);\n                frm.set_value(\"contact_number\", r.message.contact_number);\n                frm.set_value(\"email\", r.message.email_id);\n                frm.set_value(\"designation\", r.message.designation);\n            }\n        }\n    }); \n}\nfunction deliverables_child_item_fix(frm,fn){\n    let app_name = frm.doc.quotation\n    var sum = 0;\n    var total_amt = 0;\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Quotation\",\n            name: app_name,\n        },\n        callback(r) {\n            if(r.message) {\n                let child = r.message.deliverables_child\n                child.forEach((item)=>{\n                    frm.add_child(fn, {\n                        deliverable: item.deliverable,\n                        description: item.description,\n                        uom: item.uom,\n                        qty: item.qty,\n                        amount:item.amount,\n                    });\n                    sum += item.qty;\n                    total_amt += item.amount;\n                 })\n                frm.refresh_field(fn);\n                frm.set_value(\"total_mandays_billed\", sum);\n                frm.set_value(\"net_project_value_inr\", total_amt);\n            }\n        }\n    });\n}\nfunction price_annexure_child_item_fix(frm,fn){\n    let app_name = frm.doc.quotation\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Quotation\",\n            name: app_name,\n        },\n        callback(r) {\n            if(r.message) {\n                let child = r.message.price_annexure_child\n                child.forEach((item)=>{\n                    frm.add_child(fn, {\n                        cycle_year: item.cycle_year,\n                        milestone: item.milestone,\n                        payment_term: item.payment_term,\n                        amount: item.amount,\n                        gst:item.gst,\n                    });\n                 })\n                frm.get_field(fn).grid.cannot_add_rows = true;\n                frm.refresh_field(fn);\n            }\n        }\n    });\n}\nfunction task_manager_data_set(frm,fn){\n    let app_name = frm.doc.task_manager_master\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Task Manager Master\",\n            name: app_name,\n        },\n        callback(r) {\n            if(r.message) {\n                let child = r.message.task_list\n                child.forEach((item)=>{\n                    frm.add_child(fn, {\n                        task: item.task,\n                        description: item.description,\n                        estimated_time_for_completion: item.estimated_time_for_completion,\n                    });\n                    estimated_time_for_completion_total(frm)\n                 })\n                frm.get_field(fn).grid.cannot_add_rows = true;\n                frm.refresh_field(fn);\n            }\n        }\n    });\n}\nfrappe.ui.form.on('Task Manager', {\n\ttask_assignment(frm) {\n\t\ttime_spent_total(frm)\n\t},\n\n})\nfunction time_spent_total(frm) {\n    var childTable = frm.doc.task_manager_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n        if(item.time_spent_mandays != undefined)\n            sum += parseFloat(item.time_spent_mandays);\n    });\n    frm.set_value(\"total_spent_time\", sum);\n    team_efficiency_set(frm)\n    billing_analysis_set(frm)\n    \n}\nfunction billing_analysis_set(frm){\n    var billing_analysis_set = 100 + ((frm.doc.total_mandays_billed - frm.doc.total_spent_time) * 100 / (frm.doc.total_mandays_billed ))     \n    frm.set_value(\"billing_analysis\", (billing_analysis_set.toFixed(2)));\n}\nfunction team_efficiency_set(frm){\n    var team_efficiency_set = 100 + ((frm.doc.total_time_estimated - frm.doc.total_spent_time)* 100  / (frm.doc.total_time_estimated ))\n    frm.set_value(\"team_efficiency\", (team_efficiency_set.toFixed(2)));\n}\nfunction estimated_time_for_completion_total(frm){\n    var childTable = frm.doc.task_manager_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n        sum += parseFloat(item.estimated_time_for_completion);\n    });\n    frm.set_value(\"total_time_estimated\", sum);\n}\n\nfrappe.ui.form.on('Deliverables', {\n\tqty(frm) {\n\t\tvar childTable = frm.doc.deliverables_child || [];\n        var sum = 0;\n        childTable.forEach((item)=>{\n            sum += parseFloat(item.qty);\n        });\n        frm.set_value(\"total_mandays_billed\", sum);\n\t},\n\tamount(frm) {\n\t\tvar childTable = frm.doc.deliverables_child || [];\n        var sum = 0;\n        childTable.forEach((item)=>{\n            sum += parseFloat(item.amount);\n        });\n        frm.set_value(\"net_project_value_inr\", sum);\n\t},\n})",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Task Assignment",
+  "enabled": 1,
+  "modified": "2024-01-19 16:02:05.111475",
+  "module": null,
+  "name": "Task Assignment",
+  "script": "frappe.ui.form.on('Task Assignment', {\n\trefresh(frm) {\n\t\t// your code here\n\t}\n})\n\nfrappe.ui.form.on('Task Assignment Child', {\n\ttime_spent(frm) {\n\t\ttime_spent_total(frm)\n\t},\n})\nfunction time_spent_total(frm) {\n    var childTable = frm.doc.task_assignment_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n        sum += item.time_spent;\n    });\n    frm.set_value(\"total_time_spent_mandays\", sum);\n    var efficiency_set = 100 + ((frm.doc.estimated_time_for_completion - frm.doc.total_time_spent_mandays) * 100 / (frm.doc.estimated_time_for_completion ))     \n    frm.set_value(\"_efficiency\", (efficiency_set.toFixed(2)));\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Timesheet",
+  "enabled": 1,
+  "modified": "2023-12-27 14:15:38.167454",
+  "module": null,
+  "name": "Timesheet",
+  "script": "frappe.ui.form.on('Timesheet Child', {\n\ttimesheet_entry(frm) {\n\t\ttimesheet_child_data_set(frm)\n\t}\n})\nfunction timesheet_child_data_set(frm){\n    var childTable = frm.doc.timesheet_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n        sum += parseFloat(item.time_spent);\n    });\n    frm.set_value(\"net_effective_time\", sum);\n}\n    \n",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Timesheet Entry",
+  "enabled": 1,
+  "modified": "2024-01-03 18:13:09.214620",
+  "module": null,
+  "name": "Timesheet Entry",
+  "script": "frappe.ui.form.on('Timesheet Entry', {\n\tstart_time(frm) {\n\t\ttime_spent_set(frm)\n\t},\n\tend_time(frm){\n\t\ttime_spent_set(frm)\n\t}\n})\nfunction time_spent_set(frm){\n    // Example string\n    var start_time = frm.doc.start_time;\n    var end_time = frm.doc.end_time;\n    \n    if (start_time && end_time) {\n        // Convert strings to Date objects\n        var startTimeParts = start_time.split(':');\n        var endTimeParts = end_time.split(':');\n        \n        var startDate = new Date();\n        startDate.setHours(parseInt(startTimeParts[0], 10));\n        startDate.setMinutes(parseInt(startTimeParts[1], 10));\n        startDate.setSeconds(parseInt(startTimeParts[2], 10));\n        \n        var endDate = new Date();\n        endDate.setHours(parseInt(endTimeParts[0], 10));\n        endDate.setMinutes(parseInt(endTimeParts[1], 10));\n        endDate.setSeconds(parseInt(endTimeParts[2], 10));\n        \n        // Calculate the time difference in milliseconds\n        var timeDifference = endDate - startDate;\n        \n        // Convert milliseconds to seconds\n        var timeDifferenceInSeconds = timeDifference / 1000;\n        \n        frm.set_value('time_spent', timeDifferenceInSeconds);\n        var total_time_spent = timeDifferenceInSeconds / (8*60*60)\n        frm.set_value(\"time_spent_mandays\", (total_time_spent.toFixed(1)));\n    }   \n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Customer Feedback",
+  "enabled": 1,
+  "modified": "2024-01-01 14:56:26.000546",
+  "module": null,
+  "name": "Customer Feedback",
+  "script": "frappe.ui.form.on('Customer Feedback', {\n\trefresh(frm) {\n\t  set_perameter(frm,'customer_feedback_child')\n\t}\n})\nfunction set_perameter(frm,fn){\n    frm.add_child(fn,{parameter: '1. Responsiveness to Queries'});\n    frm.add_child(fn,{parameter: '2. Project Planning and Overall Conduct'});\n    frm.add_child(fn,{parameter: '3. Quality of Advisory Provided'});\n    frm.add_child(fn,{parameter: '4. Quality of Documentation'});\n    frm.add_child(fn,{parameter: '5. Quality of Audits Conducted'});\n    frm.add_child(fn,{parameter: '6. Overall Business Benefits to the Organization from the Project'});\n    \n    \n    frm.get_field(fn).grid.cannot_add_rows = true;\n    frm.refresh_field(fn);\n}\nfrappe.ui.form.on('Customer Feedback Child', {\n\trating(frm) {\n\t\tcustomer_satisfaction_rating_set(frm)\n\t}\n})\nfunction customer_satisfaction_rating_set(frm){\n    var childTable = frm.doc.customer_feedback_child || [];\n    var sum = 0;\n    var total = 0;\n    childTable.forEach((item)=>{\n        sum += parseFloat(item.rating);\n    });\n    total = (sum /30)*100\n    frm.set_value(\"customer_satisfaction_rating\", total);\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Purchase Order",
+  "enabled": 1,
+  "modified": "2023-12-24 01:21:35.139329",
+  "module": null,
+  "name": "Purchase Order",
+  "script": "frappe.ui.form.on('Purchase Order', {\n\trefresh(frm) {\n\t\t// your code here\n\t}\n})\n\nfrappe.ui.form.on('Purchase Order Child', {\n\tamount_inr(frm) {\n\t\tnet_total_inr_set(frm)\n\t}\n})\nfunction net_total_inr_set(frm){\n    var childTable = frm.doc.purchase_order_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n        sum += parseFloat(item.amount_inr);\n    });\n    frm.set_value(\"net_total_inr\", sum);\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "ProISO SignUp",
+  "enabled": 1,
+  "modified": "2024-03-14 15:44:07.919235",
+  "module": null,
+  "name": "ProISO SignUp",
+  "script": "frappe.ui.form.on('ProISO SignUp', {\n\tpackage_template(frm) {\n\t\tpackage_template_data_set(frm,'proiso_billables_child')\n\t}\n})\nfunction package_template_data_set(frm,fn){\n    let app_name = frm.doc.package_template\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Package Template\",\n            name: app_name,\n        },\n        callback(r) {\n            if(r.message) {\n                let child = r.message.package_details\n                child.forEach((item)=>{\n                    frm.add_child(fn, {\n                        fee_type: item.fee_type,\n                        description: item.description,\n                        payment_frequency: item.payment_frequency,\n                        amount_inr: item.amount_inr,\n                        gst: item.gst,\n                    });\n                 })\n                frm.get_field(fn).grid.cannot_add_rows = true;\n                frm.refresh_field(fn);\n            }\n        }\n    });\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Audit Report",
+  "enabled": 1,
+  "modified": "2024-01-25 22:51:01.315219",
+  "module": null,
+  "name": "Audit Report",
+  "script": "frappe.ui.form.on('Audit Report', {\n\taudit_template(frm) {\n\t\taudit_observations_data_set(frm,'audit_observations')\n\t},\n\tlegal_requirements_template(frm){\n\t    legal_requirements_data_set(frm,'legal_requirements_child')\n\t}\n})\nfunction audit_observations_data_set(frm,fn){\n    let app_name = frm.doc.audit_template\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Audit Observations Template\",\n            name: app_name,\n        },\n        callback(r) {\n            if(r.message) {\n                let child = r.message.audit_observations_list\n                child.forEach((item)=>{\n                    frm.add_child(fn, {\n                        standard: item.standard,\n                        clause: item.clause,\n                        requirement: item.requirement,\n                    });\n                 })\n                frm.get_field(fn).grid.cannot_add_rows = true;\n                frm.refresh_field(fn);\n            }\n        }\n    });\n}\nfunction legal_requirements_data_set(frm,fn){\n    let app_name = frm.doc.legal_requirements_template\n    frappe.call({\n        method: \"frappe.client.get\",\n        args: {\n            doctype: \"Legal Requirements Template\",\n            name: app_name,\n        },\n        callback(r) {\n            if(r.message) {\n                let child = r.message.legal_compliances_details\n                child.forEach((item)=>{\n                    frm.add_child(fn, {\n                        act: item.act,\n                        clause: item.clause,\n                        requirement: item.requirement,\n                    });\n                 })\n                frm.get_field(fn).grid.cannot_add_rows = true;\n                frm.refresh_field(fn);\n            }\n        }\n    });\n}\nfrappe.ui.form.on('Audit Observations', {\n\tevidence(frm, cdt, cdn){\n\t    let row = frappe.get_doc(cdt, cdn);\n\t    if(row.conformity == 'Non Conformity (Major)' || row.conformity == 'Non Conformity (Minor)'){\n\t       frm.add_child('nc_child', {\n                standard: row.standard,\n                clause: row.clause,\n                type_of_nc: row.conformity,\n                nc_description: row.evidence,\n            });\n            frm.get_field('nc_child').grid.cannot_add_rows = true;\n            frm.refresh_field('nc_child');\n\t    }\n\t    if(row.conformity == 'Opportunity for Improvement (OFI)'){\n\t       frm.add_child('ofi_child', {\n                standard: row.standard,\n                clause: row.clause,\n                type_of_nc: row.conformity,\n                nc_description: row.evidence,\n            });\n            frm.get_field('ofi_child').grid.cannot_add_rows = true;\n            frm.refresh_field('ofi_child');\n\t    }\n\t    \n\t  \n\t}\n})",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Proforma Invoice",
+  "enabled": 1,
+  "modified": "2024-01-29 16:46:47.096738",
+  "module": null,
+  "name": "Proforma Invoice",
+  "script": "frappe.ui.form.on('Proforma Invoice', {\n\trefresh(frm) {\n\t\t// your code here\n\t}\n})\n\nfrappe.ui.form.on('Proforma Invoice Child', {\n\tamount_inr(frm) {\n\t\tgrand_total_inr_set(frm)\n\t},\n\tproforma_invoice_child_remove(frm){\n\t    grand_total_inr_set(frm)\n\t}\t\n})\nfunction grand_total_inr_set(frm){\n    var childTable = frm.doc.proforma_invoice_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n        sum += parseFloat(item.amount_inr);\n    });\n    frm.set_value(\"grand_total_inr\", sum);\n    gst_inr_set(frm)\n}\nfunction gst_inr_set(frm){\n    var grand_total_inr = frm.doc.grand_total_inr\n    var gst_ = frm.doc.gst_\n    var gst_inr = grand_total_inr*(gst_/100)\n    frm.set_value(\"gst_inr\",gst_inr );\n    frm.set_value(\"net_total_inr\",grand_total_inr+gst_inr );\n    \n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Telecaller Timesheet",
+  "enabled": 1,
+  "modified": "2024-02-12 13:42:48.352226",
+  "module": null,
+  "name": "Telecaller Timesheet",
+  "script": "frappe.ui.form.on('Telecaller Timesheet', {\n\trefresh(frm) {\n\t\t// your code here\n\t}\n})\n\nfrappe.ui.form.on('Telecaller Timesheet Child', {\n\tstart_time(frm, cdt, cdn) {\n\t\ttime_spent_set(frm, cdt, cdn)\n\t},\n\tend_time(frm, cdt, cdn){\n\t\ttime_spent_set(frm, cdt, cdn)\n\t}\n})\nfunction time_spent_set(frm, cdt, cdn){\n    // Example string\n     var d = locals[cdt][cdn];\n    var start_time = d.start_time;\n    var end_time = d.end_time;\n    \n    if (start_time && end_time) {\n        // Convert strings to Date objects\n        var startTimeParts = start_time.split(':');\n        var endTimeParts = end_time.split(':');\n        \n        var startDate = new Date();\n        startDate.setHours(parseInt(startTimeParts[0], 10));\n        startDate.setMinutes(parseInt(startTimeParts[1], 10));\n        startDate.setSeconds(parseInt(startTimeParts[2], 10));\n        \n        var endDate = new Date();\n        endDate.setHours(parseInt(endTimeParts[0], 10));\n        endDate.setMinutes(parseInt(endTimeParts[1], 10));\n        endDate.setSeconds(parseInt(endTimeParts[2], 10));\n        \n        // Calculate the time difference in milliseconds\n        var timeDifference = endDate - startDate;\n        \n        // Convert milliseconds to seconds\n        var timeDifferenceInSeconds = timeDifference / 1000;\n        d.duration = timeDifferenceInSeconds\n        frm.refresh_field('telecaller_timesheet_child');\n    }   \n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "BDE Timesheet",
+  "enabled": 1,
+  "modified": "2024-02-12 17:04:32.826386",
+  "module": null,
+  "name": "BDE Timesheet",
+  "script": "frappe.ui.form.on('BDE Timesheet', {\n\trefresh(frm) {\n\t\t// your code here\n\t}\n})\n\nfrappe.ui.form.on('BDE Timesheet Child', {\n\tfrom_time(frm, cdt, cdn) {\n\t\ttime_spent_set(frm, cdt, cdn)\n\t},\n\tto_time(frm, cdt, cdn){\n\t\ttime_spent_set(frm, cdt, cdn)\n\t}\n})\nfunction time_spent_set(frm, cdt, cdn){\n    // Example string\n     var d = locals[cdt][cdn];\n    var start_time = d.from_time;\n    var end_time = d.to_time;\n    \n    if (start_time && end_time) {\n        // Convert strings to Date objects\n        var startTimeParts = start_time.split(':');\n        var endTimeParts = end_time.split(':');\n        \n        var startDate = new Date();\n        startDate.setHours(parseInt(startTimeParts[0], 10));\n        startDate.setMinutes(parseInt(startTimeParts[1], 10));\n        startDate.setSeconds(parseInt(startTimeParts[2], 10));\n        \n        var endDate = new Date();\n        endDate.setHours(parseInt(endTimeParts[0], 10));\n        endDate.setMinutes(parseInt(endTimeParts[1], 10));\n        endDate.setSeconds(parseInt(endTimeParts[2], 10));\n        \n        // Calculate the time difference in milliseconds\n        var timeDifference = endDate - startDate;\n        \n        // Convert milliseconds to seconds\n        var timeDifferenceInSeconds = timeDifference / 1000;\n        d.duration = timeDifferenceInSeconds\n        frm.refresh_field('bde_timesheet_child');\n    }   \n} ",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Support Ticket",
+  "enabled": 1,
+  "modified": "2024-03-21 18:34:23.188214",
+  "module": null,
+  "name": "Support Ticket",
+  "script": "frappe.ui.form.on('Support Ticket', {\n\tissue_open_time(frm) {\n\t\ttime_spent_set(frm)\n\t},\n\tissue_closed_time(frm){\n\t\ttime_spent_set(frm)\n\t},\n\topen_time(frm) {\n\t\ttat_set(frm)\n\t},\n\tclosed_time(frm){\n\t\ttat_set(frm)\n\t}\n})\nfunction time_spent_set(frm){\n    var issue_open_time = frm.doc.issue_open_time;\n    var issue_closed_time = frm.doc.issue_closed_time;\n\n    // Check if both start_date and end_date are set\n    if (issue_open_time && issue_closed_time) {\n        \n        var startInMillis = Date.parse(issue_open_time);\n        var endInMillis = Date.parse(issue_closed_time);\n        var timeDifferenceInMillis = endInMillis - startInMillis;\n        // Convert milliseconds to seconds\n        var timeDifferenceInSeconds = timeDifferenceInMillis / 1000;\n       \n        frm.set_value('duration', timeDifferenceInSeconds);\n    }\n}\n\nfunction tat_set(frm){\n    var open_time = frm.doc.open_time;\n    var closed_time = frm.doc.closed_time;\n\n    // Check if both start_date and end_date are set\n    if (open_time && closed_time) {\n        \n        var startInMillis = Date.parse(open_time);\n        var endInMillis = Date.parse(closed_time);\n        var timeDifferenceInMillis = endInMillis - startInMillis;\n        // Convert milliseconds to seconds\n        var timeDifferenceInSeconds = timeDifferenceInMillis / 1000;\n       \n        frm.set_value('tat', timeDifferenceInSeconds);\n    }\n}\n",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Purchase Bill",
+  "enabled": 1,
+  "modified": "2024-04-02 18:04:11.317386",
+  "module": null,
+  "name": "Purchase Bill",
+  "script": "frappe.ui.form.on('Purchase Bill', {\n\tbase_amount(frm) {\n\t\tgst_amount_value_set(frm)\n\t\ttds_deduction_amount_value_set(frm)\n\t},\n\tgst_rate_(frm) {\n\t\tgst_amount_value_set(frm)\n\t},\n\ttds_deduction_(frm){\n\t\ttds_deduction_amount_value_set(frm)\n\t}\n\t\n})\nfunction gst_amount_value_set(frm){\n    if(frm.doc.base_amount && frm.doc.gst_rate_){\n        var gst_amount = frm.doc.base_amount * frm.doc.gst_rate_/100\n        frm.set_value(\"gst_amount\", gst_amount);\n        frm.set_value(\"net_total\", (frm.doc.base_amount+gst_amount));\n    }\n}\nfunction tds_deduction_amount_value_set(frm){\n    if(frm.doc.base_amount && frm.doc.tds_deduction_){\n        var tds_deduction_amount = frm.doc.base_amount * frm.doc.tds_deduction_/100\n        frm.set_value(\"tds_deduction_amount\", tds_deduction_amount);\n        frm.set_value(\"net_payable_inr\", (frm.doc.net_total - tds_deduction_amount));\n    }\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Expense Voucher",
+  "enabled": 1,
+  "modified": "2024-04-19 18:16:45.354766",
+  "module": null,
+  "name": "Expense Voucher",
+  "script": "frappe.ui.form.on('Expense Voucher', {\n\trefresh(frm) {\n\t\t// your code here\n\t}\n})\n\nfrappe.ui.form.on('Expense Details Child', {\n\tamount_inr(frm) {\n\t\tamount_inr_set(frm)\n\t}\n})\n\nfunction amount_inr_set(frm){\n    var childTable = frm.doc.expense_details_child || [];\n    var sum = 0;\n    childTable.forEach((item)=>{\n        sum += parseFloat(item.amount_inr);\n    });\n    frm.set_value('amount_inr', sum);\n    \n}",
+  "view": "Form"
+ }
+]
