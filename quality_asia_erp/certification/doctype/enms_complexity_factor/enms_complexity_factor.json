@@ -1,0 +1,71 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{criteria}-{range_start}-{range_end}",
+ "creation": "2023-06-01 16:44:58.692362",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "criteria",
+  "weighted_value",
+  "range_start",
+  "range_end",
+  "complexity_factor"
+ ],
+ "fields": [
+  {
+   "fieldname": "criteria",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Criteria",
+   "options": "\nAnnual Energy Consumption (TJ)\nTotal No. Energy Source\nNo. Of SEUs identified"
+  },
+  {
+   "fieldname": "weighted_value",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Weighted Value(%)"
+  },
+  {
+   "fieldname": "range_start",
+   "fieldtype": "Int",
+   "label": "Range Start"
+  },
+  {
+   "fieldname": "range_end",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Range End"
+  },
+  {
+   "fieldname": "complexity_factor",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Complexity Factor"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-05-10 13:11:01.749201",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "EnMS Complexity Factor",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,645 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "QACPL-QTN-.######",
+ "creation": "2023-04-23 10:42:08.253284",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "column_break_6kuui",
+  "branch",
+  "data_sxhqh",
+  "order_date",
+  "upload_file",
+  "signed_quotation",
+  "lost_reason_code",
+  "competitor",
+  "lost_reason_remarks",
+  "column_break_4wwch",
+  "subject",
+  "section_break_j7j9b",
+  "quotation_date",
+  "section_break_qf0ay",
+  "kind_attention",
+  "client_application",
+  "address",
+  "column_break_lz5w3",
+  "organization_name",
+  "client_application_review",
+  "accreditation_sought",
+  "section_break_oo6nx",
+  "quotation_form_description",
+  "section_break_mqy9b",
+  "iso_9001",
+  "iso_14001",
+  "iso_45001",
+  "iso_50001",
+  "column_break_6pwxe",
+  "iso_27001",
+  "iso_13485",
+  "iso_22000",
+  "iso_26000",
+  "section_break_igjb8",
+  "scope_for_certification",
+  "nace_code",
+  "no_of_sites_covered",
+  "section_break_h8sky",
+  "manpower_effective",
+  "manpower_enms",
+  "column_break_nrt0j",
+  "manpower_isms",
+  "manpower_fsms",
+  "auditable_sites_section",
+  "auditable_site",
+  "charges_fee_section",
+  "registration_fee",
+  "man_day",
+  "man_day_rate",
+  "charges_and_fee",
+  "net_year_1_fee",
+  "net_year_2_fee",
+  "net_year_3_fee",
+  "total_for_certification_life",
+  "overheads",
+  "section_break_enzab",
+  "currency",
+  "gst",
+  "column_break_elhjv",
+  "hsn_or_sac",
+  "tds_applicability",
+  "section_break_ih5dp",
+  "work_scope",
+  "work_of_scope",
+  "section_break_sogvx",
+  "price_annexure",
+  "section_break_lldal",
+  "notes",
+  "important_notes",
+  "section_break_3rncg",
+  "t_and_c",
+  "tc",
+  "section_break_a32mb",
+  "bank_detail",
+  "banking_details",
+  "section_break_yuncm",
+  "signature_name",
+  "signature",
+  "section_break_bescl",
+  "acceptance_for",
+  "by",
+  "signature_with_seal",
+  "title",
+  "date"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "STATUS",
+   "options": "SENT\nORDERED\nLOST",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_6kuui",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "client_application_review.branch",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "data_sxhqh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.status=='ORDERED'",
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "label": "Order Date"
+  },
+  {
+   "depends_on": "eval:doc.status=='ORDERED'",
+   "fieldname": "upload_file",
+   "fieldtype": "Attach",
+   "label": "Signed Client Agreement"
+  },
+  {
+   "depends_on": "eval:doc.status=='ORDERED'",
+   "fieldname": "signed_quotation",
+   "fieldtype": "Attach",
+   "label": "Signed Quotation"
+  },
+  {
+   "depends_on": "eval:doc.status=='LOST'",
+   "fieldname": "lost_reason_code",
+   "fieldtype": "Select",
+   "label": "LOST REASON CODE",
+   "options": "Costing Issue (Within Range)\nCosting Issue (Beyond Range)\nAgent Commission Issue\nTechnical Constraint\nReputation Issue\nClient Requirement Snooze"
+  },
+  {
+   "depends_on": "eval:doc.status=='LOST'",
+   "fieldname": "competitor",
+   "fieldtype": "Data",
+   "label": "COMPETITOR CLOSED WITH"
+  },
+  {
+   "depends_on": "eval:doc.status=='LOST'",
+   "fieldname": "lost_reason_remarks",
+   "fieldtype": "Small Text",
+   "label": "LOST REASON REMARKS"
+  },
+  {
+   "fieldname": "column_break_4wwch",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Proposal for ISO Certification Services",
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "Subject"
+  },
+  {
+   "fieldname": "section_break_j7j9b",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "quotation_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Quotation Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_qf0ay",
+   "fieldtype": "Section Break",
+   "label": "QUOTATION TO"
+  },
+  {
+   "fetch_from": "client_application.contact_person_name",
+   "fieldname": "kind_attention",
+   "fieldtype": "Data",
+   "label": "Kind Attention",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "client_application_review.client_application",
+   "fieldname": "client_application",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Client Application",
+   "options": "Client Application",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "client_application_review.client_address",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_lz5w3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "client_application_review.organization_name",
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organization Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "client_application_review",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Client Application Review",
+   "options": "Client Application Review",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "client_application_review.accreditation_sought",
+   "fieldname": "accreditation_sought",
+   "fieldtype": "Link",
+   "label": "Accreditation Sought",
+   "options": "Accreditation Sought",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_oo6nx",
+   "fieldtype": "Section Break",
+   "label": "COVER LETTER"
+  },
+  {
+   "default": "Dear Sir / Mam,\n\nGreetings for the Day !!\n\nThis has reference to the Request for Quotation (RFQ) received vide Client Application from your esteemed Organisation for ISO Certification Services.\n\nPleas find the below Quotation for our Services as requested.\n\nThe Audit ManDays have been calculated as per the International Accreditation Forum (IAF) guidelines based on the data provided by your organisation. In the event of any changes subsequently in respect of scope, employee manpower number of sites,  and other considerable factors, the Audit ManDays shall be revised accordingly and fresh quotation shall be submitted.",
+   "fieldname": "quotation_form_description",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "section_break_mqy9b",
+   "fieldtype": "Section Break",
+   "label": "CERTIFICATION SCHEMES REQUESTED"
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application_review.iso_9001",
+   "fieldname": "iso_9001",
+   "fieldtype": "Check",
+   "label": "ISO 9001:2015",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application_review.iso_14001",
+   "fieldname": "iso_14001",
+   "fieldtype": "Check",
+   "label": "ISO 14001:2015",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application_review.iso_45001",
+   "fieldname": "iso_45001",
+   "fieldtype": "Check",
+   "label": "ISO 45001:2018",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application_review.iso_50001",
+   "fieldname": "iso_50001",
+   "fieldtype": "Check",
+   "label": "ISO 50001:2018",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6pwxe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application_review.iso_27001",
+   "fieldname": "iso_27001",
+   "fieldtype": "Check",
+   "label": "ISO 27001:2022",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application_review.iso_13485",
+   "fieldname": "iso_13485",
+   "fieldtype": "Check",
+   "label": "ISO 13485:2016",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application_review.iso_22000",
+   "fieldname": "iso_22000",
+   "fieldtype": "Check",
+   "label": "ISO 22000:2018",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application_review.iso_26000",
+   "fieldname": "iso_26000",
+   "fieldtype": "Check",
+   "label": " ISO 26000:2010",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_igjb8",
+   "fieldtype": "Section Break",
+   "label": "BASIS OF OFFER"
+  },
+  {
+   "fetch_from": "client_application_review.scope",
+   "fieldname": "scope_for_certification",
+   "fieldtype": "Small Text",
+   "label": "Scope for Certification",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nace_code",
+   "fieldtype": "Table",
+   "label": "Applicable NACE Codes",
+   "options": "NACE Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "no_of_sites_covered",
+   "fieldtype": "Int",
+   "label": "No. of Sites Covered",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_h8sky",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "client_application_review.manpower_effective",
+   "fieldname": "manpower_effective",
+   "fieldtype": "Float",
+   "label": "Manpower (Effective) ",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.iso_50001",
+   "fetch_from": "client_application_review.manpower_enms",
+   "fieldname": "manpower_enms",
+   "fieldtype": "Float",
+   "label": "Manpower (ENMS)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_nrt0j",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.iso_27001",
+   "fetch_from": "client_application_review.manpower_isms",
+   "fieldname": "manpower_isms",
+   "fieldtype": "Float",
+   "label": "Manpower (ISMS)",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_22000",
+   "fetch_from": "client_application_review.manpower_fsms",
+   "fieldname": "manpower_fsms",
+   "fieldtype": "Float",
+   "label": "Manpower (FSMS)"
+  },
+  {
+   "fieldname": "auditable_sites_section",
+   "fieldtype": "Section Break",
+   "label": "AUDITABLE SITES"
+  },
+  {
+   "fieldname": "auditable_site",
+   "fieldtype": "Table",
+   "options": "Auditable Sites",
+   "read_only": 1
+  },
+  {
+   "fieldname": "charges_fee_section",
+   "fieldtype": "Section Break",
+   "label": "COMMERCIALS"
+  },
+  {
+   "fieldname": "registration_fee",
+   "fieldtype": "Data",
+   "label": "Registration Fee"
+  },
+  {
+   "fetch_from": "client_application_review.adjusted_man_days",
+   "fieldname": "man_day",
+   "fieldtype": "Data",
+   "label": "ManDays",
+   "read_only": 1
+  },
+  {
+   "fieldname": "man_day_rate",
+   "fieldtype": "Float",
+   "label": "ManDay Rate"
+  },
+  {
+   "fieldname": "charges_and_fee",
+   "fieldtype": "Table",
+   "label": "Charges And Fee",
+   "options": "Charges and Fee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_year_1_fee",
+   "fieldtype": "Data",
+   "label": "Net Year 1 Fee"
+  },
+  {
+   "fieldname": "net_year_2_fee",
+   "fieldtype": "Data",
+   "label": "Net Year 2 Fee"
+  },
+  {
+   "fieldname": "net_year_3_fee",
+   "fieldtype": "Data",
+   "label": "Net Year 3 Fee"
+  },
+  {
+   "fieldname": "total_for_certification_life",
+   "fieldtype": "Data",
+   "label": "Total For Certification Life"
+  },
+  {
+   "default": "All Travel Expenses (Airfare, Rail Fares (1-AC/ EC), Hotels (4 Star & Above), AC Cab Rentals, Meals, Postages) will be additional. Bookings to be made by the Client or will be Invoiced in the amount of the Actual Cost in case bookings are\u00a0made\u00a0by\u00a0QACPL.",
+   "fieldname": "overheads",
+   "fieldtype": "Small Text",
+   "label": "Overheads"
+  },
+  {
+   "fieldname": "section_break_enzab",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Indian Rupees (INR)",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency"
+  },
+  {
+   "default": "Extra @ 18%",
+   "fieldname": "gst",
+   "fieldtype": "Data",
+   "label": "GST"
+  },
+  {
+   "fieldname": "column_break_elhjv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "998311",
+   "fieldname": "hsn_or_sac",
+   "fieldtype": "Data",
+   "label": "HSN / SAC"
+  },
+  {
+   "default": "194(J) - Professional Services - Deduction @ 10%",
+   "fieldname": "tds_applicability",
+   "fieldtype": "Data",
+   "label": "TDS Applicability"
+  },
+  {
+   "fieldname": "section_break_ih5dp",
+   "fieldtype": "Section Break",
+   "label": "SCOPE OF WORK"
+  },
+  {
+   "fieldname": "work_scope",
+   "fieldtype": "Link",
+   "label": "Work Scope",
+   "options": "Work Scope"
+  },
+  {
+   "fetch_from": "work_scope.work_scope",
+   "fieldname": "work_of_scope",
+   "fieldtype": "Text Editor",
+   "label": "Work Of Scope"
+  },
+  {
+   "fieldname": "section_break_sogvx",
+   "fieldtype": "Section Break",
+   "label": "PRICE ANNEXURE"
+  },
+  {
+   "fieldname": "price_annexure",
+   "fieldtype": "Table",
+   "options": "Price Annexure"
+  },
+  {
+   "fieldname": "section_break_lldal",
+   "fieldtype": "Section Break",
+   "label": "IMPORTANT NOTES"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Link",
+   "label": "Notes",
+   "options": "Notes"
+  },
+  {
+   "fetch_from": "notes.note",
+   "fieldname": "important_notes",
+   "fieldtype": "Text Editor",
+   "label": "Important Notes"
+  },
+  {
+   "fieldname": "section_break_3rncg",
+   "fieldtype": "Section Break",
+   "label": "TERMS AND CONDITIONS"
+  },
+  {
+   "fieldname": "t_and_c",
+   "fieldtype": "Link",
+   "label": "T and C",
+   "options": "Terms and Conditions"
+  },
+  {
+   "fetch_from": "t_and_c.term_and_condition",
+   "fieldname": "tc",
+   "fieldtype": "Text Editor",
+   "label": "TC"
+  },
+  {
+   "fieldname": "section_break_a32mb",
+   "fieldtype": "Section Break",
+   "label": "BANKING DETAILS"
+  },
+  {
+   "fieldname": "bank_detail",
+   "fieldtype": "Link",
+   "label": "Bank  Detail",
+   "options": "Banking Details"
+  },
+  {
+   "fetch_from": "bank_detail.details",
+   "fieldname": "banking_details",
+   "fieldtype": "Text Editor",
+   "label": "Banking Details"
+  },
+  {
+   "fieldname": "section_break_yuncm",
+   "fieldtype": "Section Break",
+   "label": "SIGNATURE"
+  },
+  {
+   "fieldname": "signature_name",
+   "fieldtype": "Link",
+   "label": "Signature Name",
+   "options": "Signature"
+  },
+  {
+   "fetch_from": "signature_name.signature",
+   "fieldname": "signature",
+   "fieldtype": "Text Editor",
+   "label": "Signature"
+  },
+  {
+   "fieldname": "section_break_bescl",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "ACCEPTANCE"
+  },
+  {
+   "fieldname": "acceptance_for",
+   "fieldtype": "Data",
+   "label": "Acceptance for"
+  },
+  {
+   "fieldname": "by",
+   "fieldtype": "Data",
+   "label": "By"
+  },
+  {
+   "fieldname": "signature_with_seal",
+   "fieldtype": "Data",
+   "label": "Signature (with Seal )"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Data",
+   "label": "Date"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "PROJECT",
+   "link_fieldname": "quotation"
+  }
+ ],
+ "modified": "2024-06-10 16:47:04.822082",
+ "modified_by": "Administrator",
+ "module": "Quality Asia Erp",
+ "name": "Quotation",
+ "name_case": "UPPER CASE",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "client_application",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_views": 1
+}

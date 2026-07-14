@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{accreditation__certification}-{YYYY}-{#####}",
+ "creation": "2023-05-17 08:07:36.049293",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "accreditation__certification",
+  "column_break_pkaza",
+  "audit_agency",
+  "data_mpgkb",
+  "audit_date",
+  "scope_of_audit",
+  "column_break_kbo6e",
+  "purpose_of_audit",
+  "auditors",
+  "section_break_fixek",
+  "audit_report",
+  "photo",
+  "nc",
+  "auditee_remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "STATUS",
+   "options": "PLANNED\nCONDUCTED & OPEN NC'S\nCOMPLETED & ALL NC'S CLOSED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "accreditation__certification",
+   "fieldtype": "Link",
+   "label": "Accreditation / Certification",
+   "options": "ACCREDITATION AND CERTIFICATIONS TRACKER"
+  },
+  {
+   "fieldname": "column_break_pkaza",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "accreditation__certification.agency",
+   "fieldname": "audit_agency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "AUDIT AGENCY",
+   "options": "AUDIT AGENCY",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_mpgkb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "audit_date",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "AUDIT DATES",
+   "reqd": 1
+  },
+  {
+   "fieldname": "scope_of_audit",
+   "fieldtype": "Data",
+   "label": "SCOPE OF AUDIT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_kbo6e",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purpose_of_audit",
+   "fieldtype": "Data",
+   "label": "PURPOSE OF AUDIT"
+  },
+  {
+   "fieldname": "auditors",
+   "fieldtype": "Data",
+   "label": "AUDITORS",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_fixek",
+   "fieldtype": "Section Break",
+   "label": "AUDIT WORKING"
+  },
+  {
+   "fieldname": "audit_report",
+   "fieldtype": "Attach",
+   "label": "AUDIT REPORT"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "AUDITORS & AUDITEE PHOTOS"
+  },
+  {
+   "fieldname": "nc",
+   "fieldtype": "Table",
+   "label": "AUDIT NON-CONFORMITIES & THEIR STATUS",
+   "options": "External Audit NC"
+  },
+  {
+   "fieldname": "auditee_remarks",
+   "fieldtype": "Small Text",
+   "label": "AUDITEE REMARKS"
+  }
+ ],
+ "image_field": "photo",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:37.125219",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "EXTERNAL AUDITS TRACKER",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

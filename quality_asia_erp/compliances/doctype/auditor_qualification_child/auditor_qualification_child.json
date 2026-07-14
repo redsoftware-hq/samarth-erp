@@ -1,0 +1,60 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-17 06:05:16.994423",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "question",
+  "answer",
+  "evaluation",
+  "rating",
+  "evaluation_remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "question",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "QUESTION",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "answer",
+   "fieldtype": "Text Editor",
+   "label": "ANSWER"
+  },
+  {
+   "default": "0",
+   "fieldname": "evaluation",
+   "fieldtype": "Check",
+   "label": "EVALUATION",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "rating",
+   "fieldtype": "Rating",
+   "label": "RATING",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "evaluation_remarks",
+   "fieldtype": "Small Text",
+   "label": "EVALUATION REMARKS",
+   "permlevel": 2
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:35.244150",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "AUDITOR QUALIFICATION CHILD",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

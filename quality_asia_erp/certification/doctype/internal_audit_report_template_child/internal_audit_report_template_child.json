@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-08-10 17:03:14.195663",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "standard",
+  "clause",
+  "requirement"
+ ],
+ "fields": [
+  {
+   "fieldname": "standard",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Standard",
+   "options": "ISO 17021:2015\nISO 9001:2015\nISO 27001:2022",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clause",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Clause",
+   "reqd": 1
+  },
+  {
+   "fieldname": "requirement",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Requirement",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:41:49.028509",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "INTERNAL AUDIT REPORT TEMPLATE CHILD",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

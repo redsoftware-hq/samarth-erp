@@ -1,0 +1,172 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{document_id} {document_name}",
+ "creation": "2023-05-17 09:42:30.137551",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "document_type",
+  "document_id",
+  "column_break_al4ha",
+  "document_name",
+  "latest_version_section",
+  "version",
+  "revesion",
+  "issuing_authority",
+  "column_break_0vb2j",
+  "version_date",
+  "revesion_date",
+  "approval_authority",
+  "document_section",
+  "word_file",
+  "column_break_x6nq5",
+  "pdf_file",
+  "column_break_8erw4",
+  "google_drive_link",
+  "document_history__obsolete_versions_section",
+  "document_history_table"
+ ],
+ "fields": [
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Document Type",
+   "options": "L-1 Manual & Annexure\nL-2 Policy\nL-3 Public Document\nL-4 Procedure\nL-5 Work Instruction\nL-6 Format\nL-7 External Origin Document\nL-8 Records\nL-9 Legal"
+  },
+  {
+   "fieldname": "document_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "DOCUMENT ID",
+   "length": 50,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_al4ha",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "document_name",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "DOCUMENT NAME",
+   "reqd": 1
+  },
+  {
+   "fieldname": "latest_version_section",
+   "fieldtype": "Section Break",
+   "label": "LATEST VERSION"
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "VERSION / ISSUE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "revesion",
+   "fieldtype": "Data",
+   "label": "REVISION"
+  },
+  {
+   "fieldname": "issuing_authority",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ISSUING AUTHORITY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_0vb2j",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "version_date",
+   "fieldtype": "Date",
+   "label": "VERSION / ISSUE DATE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "revesion_date",
+   "fieldtype": "Date",
+   "label": "REVISION DATE"
+  },
+  {
+   "fieldname": "approval_authority",
+   "fieldtype": "Data",
+   "label": "APPROVAL AUTHORITY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "document_section",
+   "fieldtype": "Section Break",
+   "label": "DOCUMENT"
+  },
+  {
+   "fieldname": "word_file",
+   "fieldtype": "Attach",
+   "label": "WORD FILE"
+  },
+  {
+   "fieldname": "column_break_x6nq5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pdf_file",
+   "fieldtype": "Attach",
+   "label": "PDF FILE"
+  },
+  {
+   "fieldname": "column_break_8erw4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "google_drive_link",
+   "fieldtype": "Attach",
+   "label": "Google Drive Link"
+  },
+  {
+   "fieldname": "document_history__obsolete_versions_section",
+   "fieldtype": "Section Break",
+   "label": "DOCUMENT HISTORY / OBSOLETE VERSIONS"
+  },
+  {
+   "fieldname": "document_history_table",
+   "fieldtype": "Table",
+   "options": "Document History Child",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "DOCUMENT CHANGE REQUEST",
+   "link_fieldname": "document"
+  }
+ ],
+ "modified": "2024-06-12 13:36:01.210792",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "DOCUMENT",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

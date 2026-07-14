@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-17 07:27:05.792230",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "auditor",
+  "project",
+  "audit_plan_date",
+  "status",
+  "audit_actual_date",
+  "assessor_auditor",
+  "audit_report"
+ ],
+ "fields": [
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "AUDITOR",
+   "options": "AUDITOR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "PROJECT",
+   "options": "PROJECT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audit_plan_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "AUDIT PLAN DATE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "STATUS",
+   "options": "PLANNED\nCONDUCTED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audit_actual_date",
+   "fieldtype": "Date",
+   "label": "AUDIT ACTUAL DATE"
+  },
+  {
+   "fieldname": "assessor_auditor",
+   "fieldtype": "Link",
+   "label": "SUPERVISING AUDITOR",
+   "options": "AUDITOR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audit_report",
+   "fieldtype": "Link",
+   "label": "WITNESS AUDIT REPORT",
+   "options": "AUDITOR PERFORMANCE ASSESSMENT"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:47:51.656331",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "Witness Audit Plan Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

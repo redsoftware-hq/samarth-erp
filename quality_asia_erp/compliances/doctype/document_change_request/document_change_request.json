@@ -1,0 +1,143 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CR-{date}-{document}",
+ "creation": "2023-05-17 10:11:12.068256",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "section_break_umjpl",
+  "document",
+  "date",
+  "requestor",
+  "column_break_nf2oc",
+  "document_id",
+  "document_name",
+  "section_break_x2b9i",
+  "table_change_request",
+  "review_section",
+  "reviewer",
+  "decesion",
+  "decision_date",
+  "column_break_zy6ln",
+  "justification"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_global_search": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nClosed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_umjpl",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "document",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "DOCUMENT",
+   "options": "DOCUMENT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Request Date"
+  },
+  {
+   "fieldname": "requestor",
+   "fieldtype": "Data",
+   "label": "REQUESTOR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_nf2oc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "document.document_id",
+   "fieldname": "document_id",
+   "fieldtype": "Data",
+   "label": "DOCUMENT ID",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "document.document_name",
+   "fieldname": "document_name",
+   "fieldtype": "Data",
+   "label": "DOCUMENT NAME",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_x2b9i",
+   "fieldtype": "Section Break",
+   "label": "CHANGE REQUEST"
+  },
+  {
+   "fieldname": "table_change_request",
+   "fieldtype": "Table",
+   "options": "Document Change Request Child",
+   "reqd": 1
+  },
+  {
+   "fieldname": "review_section",
+   "fieldtype": "Section Break",
+   "label": "REVIEW"
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Data",
+   "label": "REVIEWER"
+  },
+  {
+   "fieldname": "decesion",
+   "fieldtype": "Select",
+   "label": "DECESION",
+   "options": "ACCEPTED\nREJECTED"
+  },
+  {
+   "fieldname": "decision_date",
+   "fieldtype": "Date",
+   "label": "Decision Date"
+  },
+  {
+   "fieldname": "column_break_zy6ln",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "justification",
+   "fieldtype": "Small Text",
+   "label": "JUSTIFICATION"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:32.951537",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "DOCUMENT CHANGE REQUEST",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

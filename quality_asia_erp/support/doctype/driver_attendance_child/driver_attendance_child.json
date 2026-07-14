@@ -1,0 +1,206 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-04-01 09:12:37.099798",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "salary_package",
+  "employee",
+  "basic_section",
+  "base_monthly_salary_inr",
+  "full_day_equivalent_inr",
+  "column_break_x9rwd",
+  "loan_repayment_inr",
+  "advance_salary_inr",
+  "payable_inr",
+  "section_break_nuhrg",
+  "late_entry",
+  "half_days",
+  "column_break_ibzhg",
+  "leaves",
+  "section_break_9zxlm",
+  "net_deductible_days",
+  "column_break_1ufcx",
+  "deductions_inr",
+  "section_break_lydib",
+  "extra_days",
+  "column_break_aw7xx",
+  "extra_days_salary",
+  "overtime_salary",
+  "food_allowances",
+  "leave_encashment",
+  "net_additions_inr",
+  "ac_payable",
+  "net_ac_payable"
+ ],
+ "fields": [
+  {
+   "fieldname": "salary_package",
+   "fieldtype": "Link",
+   "label": "Salary Package",
+   "options": "Salary Package"
+  },
+  {
+   "fetch_from": "salary_package.employee",
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "EMPLOYEE"
+  },
+  {
+   "fieldname": "basic_section",
+   "fieldtype": "Section Break",
+   "label": "BASIC"
+  },
+  {
+   "fetch_from": "salary_package.base_salary",
+   "fieldname": "base_monthly_salary_inr",
+   "fieldtype": "Float",
+   "label": "Base Monthly Salary (INR)",
+   "precision": "0"
+  },
+  {
+   "fetch_from": "salary_package.full_day_equivalent",
+   "fieldname": "full_day_equivalent_inr",
+   "fieldtype": "Float",
+   "label": "Full Day Equivalent (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_x9rwd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "loan_repayment_inr",
+   "fieldtype": "Float",
+   "label": "Loan Repayment (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "advance_salary_inr",
+   "fieldtype": "Float",
+   "label": "Advance Salary (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "payable_inr",
+   "fieldtype": "Float",
+   "label": "Payable (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_break_nuhrg",
+   "fieldtype": "Section Break",
+   "label": "ATTENDANCE SUMMARY"
+  },
+  {
+   "fieldname": "late_entry",
+   "fieldtype": "Float",
+   "label": "LATE ENTRY / EARLY EXIT"
+  },
+  {
+   "fieldname": "half_days",
+   "fieldtype": "Float",
+   "label": "HALF DAYS"
+  },
+  {
+   "fieldname": "column_break_ibzhg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "leaves",
+   "fieldtype": "Float",
+   "label": "LEAVES"
+  },
+  {
+   "fieldname": "section_break_9zxlm",
+   "fieldtype": "Section Break",
+   "label": "DEDUCTIONS"
+  },
+  {
+   "fieldname": "net_deductible_days",
+   "fieldtype": "Float",
+   "label": "NET DEDUCTIBLE DAYS",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_1ufcx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deductions_inr",
+   "fieldtype": "Float",
+   "label": "Deductions (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_break_lydib",
+   "fieldtype": "Section Break",
+   "label": "ADDITIONS"
+  },
+  {
+   "fieldname": "extra_days",
+   "fieldtype": "Float",
+   "label": "Extra Days",
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_aw7xx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "extra_days_salary",
+   "fieldtype": "Float",
+   "label": "Extra Days Salary",
+   "precision": "0"
+  },
+  {
+   "fieldname": "overtime_salary",
+   "fieldtype": "Float",
+   "label": "Overtime Salary",
+   "precision": "0"
+  },
+  {
+   "fieldname": "food_allowances",
+   "fieldtype": "Float",
+   "label": "Food Allowances",
+   "precision": "0"
+  },
+  {
+   "fetch_from": "salary_package.full_day_equivalent",
+   "fieldname": "leave_encashment",
+   "fieldtype": "Float",
+   "label": "Leave Encashment",
+   "precision": "0"
+  },
+  {
+   "fieldname": "net_additions_inr",
+   "fieldtype": "Float",
+   "label": "Net Additions (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "ac_payable",
+   "fieldtype": "Section Break",
+   "label": "A/C PAYABLE"
+  },
+  {
+   "fieldname": "net_ac_payable",
+   "fieldtype": "Data",
+   "label": "NET A/C PAYABLE (INR)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:49:26.893533",
+ "modified_by": "Administrator",
+ "module": "SUPPORT",
+ "name": "Driver Attendance Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
