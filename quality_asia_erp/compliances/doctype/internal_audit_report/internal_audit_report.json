@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:Internal Audit dated {audit_dates}",
+ "creation": "2023-05-17 09:13:38.506005",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "audit_plan",
+  "audit_dates",
+  "column_break_xadzh",
+  "auditors",
+  "audit_scope",
+  "section_break_dihjx",
+  "internal_audit_report_template",
+  "audit_requirements",
+  "nc"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "STATUS",
+   "options": "PLANNED\nCONDUCTED & OPEN NC\nCONDUCTED & ALL NC CLOSED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audit_plan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "AUDIT PLAN",
+   "options": "INTERNAL AUDIT PLAN AND SCHEDULE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audit_dates",
+   "fieldtype": "Data",
+   "label": "AUDIT DATES",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_xadzh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auditors",
+   "fieldtype": "Table",
+   "label": "AUDITORS",
+   "options": "IA Report Child"
+  },
+  {
+   "fieldname": "audit_scope",
+   "fieldtype": "Small Text",
+   "label": "AUDIT SCOPE"
+  },
+  {
+   "fieldname": "section_break_dihjx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "internal_audit_report_template",
+   "fieldtype": "Link",
+   "label": "INTERNAL AUDIT REPORT TEMPLATE",
+   "options": "INTERNAL AUDIT REPORT TEMPLATE"
+  },
+  {
+   "fieldname": "audit_requirements",
+   "fieldtype": "Table",
+   "label": "AUDIT REQUIREMENTS",
+   "options": "INTERNAL AUDIT REQUIREMENTS CHILD"
+  },
+  {
+   "fieldname": "nc",
+   "fieldtype": "Table",
+   "label": "NON CONFORMITIES & THEIR STATUS",
+   "options": "INTERNAL AUDIT NC CHILD"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:29.185467",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "INTERNAL AUDIT REPORT",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

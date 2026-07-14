@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-17 08:11:53.878991",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "standard_clause",
+  "reference_standard",
+  "type_of_nc",
+  "description_of_nc",
+  "root_cause",
+  "correction",
+  "corrective_action",
+  "closure_status",
+  "closure_date",
+  "closure_remarks",
+  "closure_evidence"
+ ],
+ "fields": [
+  {
+   "fieldname": "standard_clause",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Standard Clause",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_standard",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Reference Standard",
+   "reqd": 1
+  },
+  {
+   "fieldname": "type_of_nc",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type of NC",
+   "options": "Major NC\nMinor NC\nOpportunity for Improvement (OFI)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description_of_nc",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Description of NC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "root_cause",
+   "fieldtype": "Small Text",
+   "label": "Root Cause"
+  },
+  {
+   "fieldname": "correction",
+   "fieldtype": "Small Text",
+   "label": "Correction"
+  },
+  {
+   "fieldname": "corrective_action",
+   "fieldtype": "Data",
+   "label": "Corrective Action"
+  },
+  {
+   "fieldname": "closure_status",
+   "fieldtype": "Select",
+   "label": "Closure Status",
+   "options": "Open\nClosed"
+  },
+  {
+   "fieldname": "closure_date",
+   "fieldtype": "Date",
+   "label": "Closure Date"
+  },
+  {
+   "fieldname": "closure_remarks",
+   "fieldtype": "Small Text",
+   "label": "Closure Remarks"
+  },
+  {
+   "fieldname": "closure_evidence",
+   "fieldtype": "Attach",
+   "label": "Closure Evidence"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:48:34.876667",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "External Audit NC",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

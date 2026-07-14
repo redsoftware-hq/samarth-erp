@@ -1,0 +1,41 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-09 15:52:48.499802",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "type_of_auditor",
+  "auditor"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_of_auditor",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type Of Auditor",
+   "options": "\nTL\nTechnical Expert\nAuditor\nObserver",
+   "reqd": 1
+  },
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Auditor",
+   "options": "AUDITOR",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:40:23.425718",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Audit Team",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,171 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{month}-{financial_year}",
+ "creation": "2024-04-01 19:01:02.716411",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "month",
+  "column_break_5zb9d",
+  "financial_year",
+  "managers_salary_section",
+  "managers_attendance_child",
+  "staff_salary_section",
+  "staff_attendance_child",
+  "executives_salary_section",
+  "executives_attendance_child",
+  "driver_salary_section",
+  "driver_attendance_child",
+  "payroll_summary_section",
+  "net_managers_salary_inr",
+  "column_break_j7drp",
+  "net_executives_salary_inr",
+  "column_break_oo0um",
+  "net_staff_salary_inr",
+  "color_0yzsm",
+  "net_driver_salary_inr",
+  "section_break_a12le",
+  "net_month_salary_expense"
+ ],
+ "fields": [
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Month",
+   "options": "April\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nJanuary\nFebruary\nMarch",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_5zb9d",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "financial_year",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Financial Year",
+   "options": "FY 24-25\nFY 25-26\nFY 26-27",
+   "reqd": 1
+  },
+  {
+   "fieldname": "managers_salary_section",
+   "fieldtype": "Section Break",
+   "label": "MANAGERS SALARY"
+  },
+  {
+   "fieldname": "managers_attendance_child",
+   "fieldtype": "Table",
+   "options": "Managers Attendance Child"
+  },
+  {
+   "fieldname": "staff_salary_section",
+   "fieldtype": "Section Break",
+   "label": "STAFF SALARY"
+  },
+  {
+   "fieldname": "staff_attendance_child",
+   "fieldtype": "Table",
+   "options": "Staff Attendance Child"
+  },
+  {
+   "fieldname": "executives_salary_section",
+   "fieldtype": "Section Break",
+   "label": "EXECUTIVES SALARY"
+  },
+  {
+   "fieldname": "executives_attendance_child",
+   "fieldtype": "Table",
+   "options": "Executives Attendance Child"
+  },
+  {
+   "fieldname": "driver_salary_section",
+   "fieldtype": "Section Break",
+   "label": "DRIVER SALARY"
+  },
+  {
+   "fieldname": "driver_attendance_child",
+   "fieldtype": "Table",
+   "options": "Driver Attendance Child"
+  },
+  {
+   "fieldname": "payroll_summary_section",
+   "fieldtype": "Section Break",
+   "label": "PAYROLL SUMMARY"
+  },
+  {
+   "fieldname": "net_managers_salary_inr",
+   "fieldtype": "Float",
+   "label": "Net Managers Salary (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_j7drp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_executives_salary_inr",
+   "fieldtype": "Float",
+   "label": "Net Executives Salary (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_oo0um",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_staff_salary_inr",
+   "fieldtype": "Float",
+   "label": "Net Staff Salary (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "color_0yzsm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_driver_salary_inr",
+   "fieldtype": "Float",
+   "label": "Net Driver Salary (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_break_a12le",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "net_month_salary_expense",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "NET MONTH SALARY EXPENSE (INR)",
+   "precision": "0"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:49:23.514786",
+ "modified_by": "Administrator",
+ "module": "SUPPORT",
+ "name": "Monthly Payroll",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

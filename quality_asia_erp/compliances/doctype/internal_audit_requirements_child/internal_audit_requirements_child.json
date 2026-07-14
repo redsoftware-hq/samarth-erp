@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-17 09:16:18.697625",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "standard",
+  "clause",
+  "requirement",
+  "auditor",
+  "audit_process",
+  "auditee",
+  "conformity",
+  "evidence"
+ ],
+ "fields": [
+  {
+   "fieldname": "standard",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "STANDARD",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clause",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "CLAUSE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "requirement",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "REQUIREMENT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "AUDITOR",
+   "options": "INTERNAL AUDITORS"
+  },
+  {
+   "fieldname": "audit_process",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "AUDIT PROCESS"
+  },
+  {
+   "fieldname": "auditee",
+   "fieldtype": "Data",
+   "label": "AUDITEE"
+  },
+  {
+   "fieldname": "conformity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "CONFORMITY",
+   "options": "\nCONFORMITY\nOPPORTUNITY FOR IMPROVEMENT (OFI)\nNON CONFORMITY (MAJOR)\nNON CONFORMITY (MINOR)"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Small Text",
+   "label": "EVIDENCE & REMARKS"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:30.101729",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "INTERNAL AUDIT REQUIREMENTS CHILD",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

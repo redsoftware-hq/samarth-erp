@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{document_id}-{document_name}",
+ "creation": "2023-05-17 10:04:50.823781",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "document_id",
+  "document_name",
+  "column_break_c5v0p",
+  "version",
+  "issue_date",
+  "master_list_of_documents_section",
+  "table_master_document"
+ ],
+ "fields": [
+  {
+   "fieldname": "document_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "DOCUMENT ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "document_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "DOCUMENT NAME",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_c5v0p",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "VERSION",
+   "reqd": 1
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ISSUE DATE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "master_list_of_documents_section",
+   "fieldtype": "Section Break",
+   "label": "MASTER LIST OF DOCUMENTS"
+  },
+  {
+   "fieldname": "table_master_document",
+   "fieldtype": "Table",
+   "options": "Master Document List Child",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:26.156136",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "MASTER LIST OF DOCUMENTS",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

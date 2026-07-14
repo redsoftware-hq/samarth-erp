@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-17 05:34:23.183747",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "criteria",
+  "parameter",
+  "record",
+  "evidence"
+ ],
+ "fields": [
+  {
+   "fieldname": "criteria",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "CRITERIA",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "parameter",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "PARAMETER",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "record",
+   "fieldtype": "Small Text",
+   "label": "RECORD"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Attach",
+   "label": "EVIDENCE"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:36.338741",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "AUDITOR COMPETENCE CHILD",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

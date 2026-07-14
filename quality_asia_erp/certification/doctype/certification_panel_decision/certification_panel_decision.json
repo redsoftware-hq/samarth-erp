@@ -1,0 +1,378 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CPD-PROJECT-{project}-{#####}",
+ "creation": "2023-05-15 04:57:47.447480",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "date",
+  "section_break_txu5t",
+  "project",
+  "column_break_n59g6",
+  "decesion_required",
+  "section_break_mrxuu",
+  "quotation",
+  "client_application",
+  "address",
+  "accreditation_sought",
+  "column_break_hmisf",
+  "organization_name",
+  "application_review",
+  "type_of_audit",
+  "initial_certification_date",
+  "section_break_uwe8n",
+  "iso_9001_2015",
+  "iso_14001_2015",
+  "iso_45001_2018",
+  "iso_50001_2018",
+  "column_break_19zee",
+  "iso_27001_2022",
+  "iso_13485_2016",
+  "iso_22000_2018",
+  "iso_26000_2010",
+  "client_details_section",
+  "client_name",
+  "general_scope",
+  "audit_sites",
+  "nace_code",
+  "verification_section",
+  "client_application_check",
+  "application_review_check",
+  "quotation_check",
+  "client_agreement",
+  "audit_report",
+  "report_review",
+  "column_break_nnbkv",
+  "synthesis_report",
+  "auditor_competence",
+  "nc_cap",
+  "previous_audit_report",
+  "team_leader_recommendation",
+  "section_break_l5v03",
+  "decesion_section",
+  "decesion",
+  "justification",
+  "signatures",
+  "signatures2"
+ ],
+ "fields": [
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "section_break_txu5t",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "PROJECT",
+   "options": "PROJECT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_n59g6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decesion_required",
+   "fieldtype": "Select",
+   "label": "DECESION REQUIRED",
+   "options": "Certification / Re-Certification\nTransfer Certification\nExtension of Scope\nChange in Site of Certification\nMulti-Site Certification / Re-Certification\nWithdrawal of Certification\nReduction of Scope\nContinuation of Certification",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_mrxuu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "project.quotation",
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "QUOTATION",
+   "options": "Quotation",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project.client_application",
+   "fieldname": "client_application",
+   "fieldtype": "Link",
+   "label": "CLIENT APPLICATION",
+   "options": "Client Application",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project.address",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project.accreditation_sought",
+   "fieldname": "accreditation_sought",
+   "fieldtype": "Link",
+   "label": "Accreditation Sought",
+   "options": "Accreditation Sought",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_hmisf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "project.client_name",
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "label": "Organization Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project.application_review",
+   "fieldname": "application_review",
+   "fieldtype": "Link",
+   "label": "APPLICATION REVIEW",
+   "options": "Client Application Review",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project.type_of_audit",
+   "fieldname": "type_of_audit",
+   "fieldtype": "Select",
+   "label": "Type of Audit",
+   "options": "\nNew Certification\nRe-Certification\nTransfer of Certification",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.type_of_audit == 'Re-Certification' || doc.type_of_audit == 'Transfer of Certification'",
+   "fetch_from": "project.initial_certification_date",
+   "fieldname": "initial_certification_date",
+   "fieldtype": "Data",
+   "label": "Initial Certification Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_uwe8n",
+   "fieldtype": "Section Break",
+   "label": "Standards"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_9001_2015",
+   "fieldtype": "Check",
+   "label": "ISO 9001:2015"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_14001_2015",
+   "fieldtype": "Check",
+   "label": "ISO 14001:2015"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_45001_2018",
+   "fieldtype": "Check",
+   "label": "ISO 45001:2018"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_50001_2018",
+   "fieldtype": "Check",
+   "label": "ISO 50001:2018"
+  },
+  {
+   "fieldname": "column_break_19zee",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_27001_2022",
+   "fieldtype": "Check",
+   "label": "ISO 27001:2022"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_13485_2016",
+   "fieldtype": "Check",
+   "label": "ISO 13485:2016"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_22000_2018",
+   "fieldtype": "Check",
+   "label": "ISO 22000:2018",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_26000_2010",
+   "fieldtype": "Check",
+   "label": " ISO 26000:2010"
+  },
+  {
+   "fieldname": "client_details_section",
+   "fieldtype": "Section Break",
+   "label": "CLIENT DETAILS"
+  },
+  {
+   "fetch_from": "project.client_name",
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "label": "CLIENT NAME"
+  },
+  {
+   "fetch_from": "project.scope_of_certification",
+   "fieldname": "general_scope",
+   "fieldtype": "Small Text",
+   "label": "GENERAL SCOPE",
+   "read_only": 1
+  },
+  {
+   "fieldname": "audit_sites",
+   "fieldtype": "Table",
+   "label": "AUDIT SITES",
+   "options": "Audit Sites Child"
+  },
+  {
+   "fieldname": "nace_code",
+   "fieldtype": "Table",
+   "label": "NACE Code",
+   "options": "NACE Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verification_section",
+   "fieldtype": "Section Break",
+   "label": "VERIFICATION"
+  },
+  {
+   "default": "0",
+   "fieldname": "client_application_check",
+   "fieldtype": "Check",
+   "label": "Client Application"
+  },
+  {
+   "default": "0",
+   "fieldname": "application_review_check",
+   "fieldtype": "Check",
+   "label": "Application Review"
+  },
+  {
+   "default": "0",
+   "fieldname": "quotation_check",
+   "fieldtype": "Check",
+   "label": "Quotation"
+  },
+  {
+   "default": "0",
+   "fieldname": "client_agreement",
+   "fieldtype": "Check",
+   "label": "Client Agreement"
+  },
+  {
+   "default": "0",
+   "fieldname": "audit_report",
+   "fieldtype": "Check",
+   "label": "Audit Report"
+  },
+  {
+   "default": "0",
+   "fieldname": "report_review",
+   "fieldtype": "Check",
+   "label": "Report Review"
+  },
+  {
+   "fieldname": "column_break_nnbkv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "synthesis_report",
+   "fieldtype": "Check",
+   "label": "Synthesis Report"
+  },
+  {
+   "default": "0",
+   "fieldname": "auditor_competence",
+   "fieldtype": "Check",
+   "label": "Auditor Competence"
+  },
+  {
+   "default": "0",
+   "fieldname": "nc_cap",
+   "fieldtype": "Check",
+   "label": "NC's & CAPs"
+  },
+  {
+   "default": "0",
+   "fieldname": "previous_audit_report",
+   "fieldtype": "Check",
+   "label": "Previous Audit Report"
+  },
+  {
+   "default": "0",
+   "fieldname": "team_leader_recommendation",
+   "fieldtype": "Check",
+   "label": "Team Leader Recommendation"
+  },
+  {
+   "fieldname": "section_break_l5v03",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "decesion_section",
+   "fieldtype": "Section Break",
+   "label": "DECISION"
+  },
+  {
+   "fieldname": "decesion",
+   "fieldtype": "Select",
+   "label": "DECISION",
+   "options": "CERTIFICATION GRANTED\nCERTIFICATION NOT GRANTED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "justification",
+   "fieldtype": "Small Text",
+   "label": "JUSTIFICATION"
+  },
+  {
+   "fieldname": "signatures",
+   "fieldtype": "Data",
+   "label": "SIGNATURES"
+  },
+  {
+   "fieldname": "signatures2",
+   "fieldtype": "Data"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-06-14 11:26:34.766510",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "CERTIFICATION PANEL DECISION",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "organization_name",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
