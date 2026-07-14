@@ -1,0 +1,133 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "SP-.#####",
+ "creation": "2024-03-31 19:07:53.376300",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "policy",
+  "column_break_7aj27",
+  "package_status",
+  "financial_year",
+  "section_break_mv6th",
+  "base_salary",
+  "section_break_jyjrd",
+  "full_day_equivalent",
+  "hourly_overtime_equivalent",
+  "column_break_uqe0w",
+  "half_day_equivalent",
+  "food_allowance"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "EMPLOYEE"
+  },
+  {
+   "fieldname": "policy",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Policy",
+   "options": "Leave Attendance Policy"
+  },
+  {
+   "fieldname": "column_break_7aj27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "package_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Package Status",
+   "options": "Active\nExpired"
+  },
+  {
+   "fieldname": "financial_year",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Financial Year",
+   "options": "FY 24-25\nFY 25-26\nFY 26-27"
+  },
+  {
+   "fieldname": "section_break_mv6th",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "employee.base_salary",
+   "fieldname": "base_salary",
+   "fieldtype": "Float",
+   "label": "Monthly Base Salary (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_break_jyjrd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "full_day_equivalent",
+   "fieldtype": "Float",
+   "label": "Full Day Equivalent (INR)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.policy==\"Driver Level\"",
+   "fieldname": "hourly_overtime_equivalent",
+   "fieldtype": "Float",
+   "label": "Hourly Overtime Equivalent (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_uqe0w",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "half_day_equivalent",
+   "fieldtype": "Float",
+   "label": "Half Day Equivalent (INR)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.policy==\"Driver Level\"",
+   "fieldname": "food_allowance",
+   "fieldtype": "Float",
+   "label": "Food Allowance (INR)",
+   "precision": "0"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:49:43.994074",
+ "modified_by": "Administrator",
+ "module": "SUPPORT",
+ "name": "Salary Package",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "employee",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

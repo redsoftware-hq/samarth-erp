@@ -1,0 +1,61 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:auditor",
+ "creation": "2023-05-17 12:30:07.319768",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "auditor",
+  "template",
+  "competence_record"
+ ],
+ "fields": [
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "EMPLOYEE",
+   "options": "EMPLOYEE",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "label": "Template",
+   "options": "EMPLOYEE COMPETENCE RECORD MASTER TEMPLATE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "competence_record",
+   "fieldtype": "Table",
+   "label": "COMPETENCE RECORD",
+   "options": "Employee Competence Child"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:50:27.334829",
+ "modified_by": "Administrator",
+ "module": "SUPPORT",
+ "name": "EMPLOYEE COMPETENCE RECORD",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

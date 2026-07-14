@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-04-12 19:34:40.656063",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "energy_source",
+  "energy_type",
+  "annual_consumption",
+  "unit"
+ ],
+ "fields": [
+  {
+   "fieldname": "energy_source",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Energy source",
+   "reqd": 1
+  },
+  {
+   "fieldname": "energy_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Energy type"
+  },
+  {
+   "fieldname": "annual_consumption",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Annual Consumption",
+   "precision": "3"
+  },
+  {
+   "default": "TJ",
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:40:51.816613",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Energy source",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

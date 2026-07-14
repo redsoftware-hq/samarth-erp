@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:QACPL-SPL-QTN-{project_code}-{#####}",
+ "creation": "2023-05-16 04:50:04.026367",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "section_break_bwkzy",
+  "date",
+  "client",
+  "address",
+  "column_break_ivv2q",
+  "project_code",
+  "application_review",
+  "section_break_ozduc",
+  "nace_code",
+  "nature_of_special_audit",
+  "audit_mandays",
+  "manday_charges",
+  "net_charges",
+  "hsn__sac",
+  "currency",
+  "gst",
+  "tds"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "STATUS",
+   "options": "SENT\nORDERED\nLOST",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_bwkzy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "DATE",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "project_code.client_name",
+   "fieldname": "client",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "CLIENT",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "project_code.address",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "ADDRESS",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ivv2q",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project_code",
+   "fieldtype": "Link",
+   "label": "Project Code",
+   "options": "PROJECT"
+  },
+  {
+   "fetch_from": "project_code.application_review",
+   "fieldname": "application_review",
+   "fieldtype": "Link",
+   "label": "APPLICATION REVIEW",
+   "options": "Client Application Review",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_ozduc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "nace_code",
+   "fieldtype": "Table",
+   "label": "NACE Code",
+   "options": "NACE Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nature_of_special_audit",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "NATURE OF SPECIAL AUDIT",
+   "options": "SITE ADDITION\nADDRESS CHANGE\nSCOPE CHANGE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audit_mandays",
+   "fieldtype": "Data",
+   "label": "AUDIT MANDAYS",
+   "reqd": 1
+  },
+  {
+   "fieldname": "manday_charges",
+   "fieldtype": "Data",
+   "label": "MANDAY CHARGES",
+   "reqd": 1
+  },
+  {
+   "fieldname": "net_charges",
+   "fieldtype": "Data",
+   "label": "NET CHARGES",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "998311",
+   "fieldname": "hsn__sac",
+   "fieldtype": "Data",
+   "label": "HSN / SAC",
+   "reqd": 1
+  },
+  {
+   "default": "INDIAN RUPEES (INR)",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "CURRENCY",
+   "reqd": 1
+  },
+  {
+   "default": "EXTRA @ 18%",
+   "fieldname": "gst",
+   "fieldtype": "Data",
+   "label": "GST",
+   "reqd": 1
+  },
+  {
+   "default": "DEDUCTION @ 2% - 194(C) - CONTRACTING SERVICES",
+   "fieldname": "tds",
+   "fieldtype": "Data",
+   "label": "TDS",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-05-10 13:09:06.430157",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "SPECIAL AUDIT QUOTATION",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "client",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

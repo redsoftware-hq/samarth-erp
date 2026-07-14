@@ -1,0 +1,123 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-04-01 09:29:49.155296",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "salary_package",
+  "employee",
+  "basic_section",
+  "base_monthly_salary_inr",
+  "full_day_equivalent_inr",
+  "column_break_x9rwd",
+  "loan_repayment_inr",
+  "advance_salary_inr",
+  "payable_inr",
+  "section_break_lydib",
+  "extra_days",
+  "column_break_aw7xx",
+  "extra_days_salary",
+  "ac_payable",
+  "net_ac_payable"
+ ],
+ "fields": [
+  {
+   "fieldname": "salary_package",
+   "fieldtype": "Link",
+   "label": "Salary Package",
+   "options": "Salary Package"
+  },
+  {
+   "fetch_from": "salary_package.employee",
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "EMPLOYEE"
+  },
+  {
+   "fieldname": "basic_section",
+   "fieldtype": "Section Break",
+   "label": "BASIC"
+  },
+  {
+   "fetch_from": "salary_package.base_salary",
+   "fieldname": "base_monthly_salary_inr",
+   "fieldtype": "Float",
+   "label": "Base Monthly Salary (INR)",
+   "precision": "0"
+  },
+  {
+   "fetch_from": "salary_package.full_day_equivalent",
+   "fieldname": "full_day_equivalent_inr",
+   "fieldtype": "Float",
+   "label": "Full Day Equivalent (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_x9rwd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "loan_repayment_inr",
+   "fieldtype": "Float",
+   "label": "Loan Repayment (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "advance_salary_inr",
+   "fieldtype": "Float",
+   "label": "Advance Salary (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "payable_inr",
+   "fieldtype": "Float",
+   "label": "Payable (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_break_lydib",
+   "fieldtype": "Section Break",
+   "label": "ADDITIONS"
+  },
+  {
+   "fieldname": "extra_days",
+   "fieldtype": "Float",
+   "label": "Extra Days",
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_aw7xx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "extra_days_salary",
+   "fieldtype": "Float",
+   "label": "Extra Days Salary",
+   "precision": "0"
+  },
+  {
+   "fieldname": "ac_payable",
+   "fieldtype": "Section Break",
+   "label": "A/C PAYABLE"
+  },
+  {
+   "fieldname": "net_ac_payable",
+   "fieldtype": "Data",
+   "label": "NET A/C PAYABLE (INR)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:49:49.782692",
+ "modified_by": "Administrator",
+ "module": "SUPPORT",
+ "name": "Managers Attendance Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,127 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:FEEDBACK-{YYYY}-{#####}",
+ "creation": "2023-05-16 05:17:17.298157",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "section_break_ipv9j",
+  "organization_name",
+  "address",
+  "column_break_1i3h5",
+  "person_name",
+  "designation",
+  "contact_number",
+  "email_id",
+  "section_break_h9net",
+  "type_of_audit",
+  "feedback",
+  "comments"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "PROJECT",
+   "options": "PROJECT"
+  },
+  {
+   "fieldname": "section_break_ipv9j",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ORGANIZATION NAME",
+   "reqd": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "ADDRESS",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1i3h5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "person_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "PERSON NAME",
+   "reqd": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "DESIGNATION",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "CONTACT NUMBER",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "EMAIL ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_h9net",
+   "fieldtype": "Section Break",
+   "label": "FEEDBACK"
+  },
+  {
+   "fieldname": "type_of_audit",
+   "fieldtype": "Select",
+   "label": "TYPE OF AUDIT",
+   "options": "CERTIFICATION AUDIT\nRE-CERTIFICATON AUDIT\nSURVEILLANCE AUDIT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "feedback",
+   "fieldtype": "Table",
+   "label": "FEEDBACK",
+   "options": "Feedback Child"
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Small Text",
+   "label": "COMMENTS & SUGGESTIONS",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:41:49.671012",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "FEEDBACK FORM",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

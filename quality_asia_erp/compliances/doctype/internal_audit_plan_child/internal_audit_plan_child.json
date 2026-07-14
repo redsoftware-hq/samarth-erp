@@ -1,0 +1,75 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-17 09:02:00.219149",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "department__process",
+  "auditee",
+  "internal_auditor",
+  "mandays",
+  "planned_date",
+  "actual_date",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "department__process",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "DEPARTMENT / PROCESS",
+   "reqd": 1
+  },
+  {
+   "fieldname": "auditee",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "AUDITEE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "internal_auditor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "INTERNAL AUDITOR",
+   "options": "INTERNAL AUDITORS",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mandays",
+   "fieldtype": "Data",
+   "label": "ManDays"
+  },
+  {
+   "fieldname": "planned_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "PLANNED DATE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "actual_date",
+   "fieldtype": "Date",
+   "label": "ACTUAL DATE"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "STATUS",
+   "options": "PLANNED\nCONDUCTED & NC OPEN\nCONDUCTED & ALL NC CLOSED"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:47:57.382508",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "INTERNAL AUDIT PLAN CHILD",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

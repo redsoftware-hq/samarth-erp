@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-17 08:35:17.249920",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "surveillance",
+  "due_date",
+  "status",
+  "audit"
+ ],
+ "fields": [
+  {
+   "fieldname": "surveillance",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "SURVEILLANCE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "DUE DATE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "STATUS",
+   "options": "DUE\nCOMPLETED\nISSUE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audit",
+   "fieldtype": "Link",
+   "label": "AUDIT",
+   "options": "EXTERNAL AUDITS TRACKER"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:48:31.907872",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "ACCREDITATION SURVEILLANCES CHILD",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

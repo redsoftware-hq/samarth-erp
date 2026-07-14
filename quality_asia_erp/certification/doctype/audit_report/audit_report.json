@@ -1,0 +1,417 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{project_code}-{type_of_audit}-{#####}",
+ "creation": "2023-05-15 04:22:26.231553",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project_code",
+  "section_break_ox34y",
+  "quotation",
+  "client_application",
+  "address",
+  "type_of_certificate",
+  "column_break_rpgar",
+  "client_name",
+  "client_representative",
+  "application_review",
+  "report_status",
+  "report_submission_date",
+  "initial_certification_date",
+  "accreditation_sought",
+  "section_break_jppcn",
+  "type_of_audit",
+  "audit_dates",
+  "audit_team",
+  "last_date_of_audit",
+  "standards_section",
+  "iso_9001",
+  "iso_14001",
+  "iso_45001",
+  "iso_50001",
+  "column_break_zrhhg",
+  "iso_22000",
+  "iso_27001",
+  "iso_13485",
+  "iso_26000",
+  "section_break_mhfzn",
+  "scope_of_certification",
+  "sites_covered",
+  "nace_code",
+  "section_break_nuyyf",
+  "additional_template",
+  "deviation",
+  "section_break_kms5a",
+  "additional_template1",
+  "team_leader_recommendation",
+  "section_break_8j8rw",
+  "additional_template2",
+  "lead_auditor_recommendation",
+  "audit_observations_section",
+  "report_template",
+  "audit_child",
+  "non_conformities_section",
+  "nc_child",
+  "nc_car_report",
+  "opportunities_for_improvement_ofi_section",
+  "ofi_child",
+  "key_performance_indicators_kpis_section",
+  "audit_report_tat_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "project_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "PROJECT CODE",
+   "options": "PROJECT"
+  },
+  {
+   "fieldname": "section_break_ox34y",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "project_code.quotation",
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "QUOTATION",
+   "options": "Quotation",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project_code.client_application",
+   "fieldname": "client_application",
+   "fieldtype": "Link",
+   "label": "CLIENT APPLICATION",
+   "options": "Client Application",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project_code.address",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project_code.type_of_audit",
+   "fieldname": "type_of_certificate",
+   "fieldtype": "Select",
+   "label": "TYPE OF CERTIFICATE",
+   "options": "New Certification\nRe-Certification\nTransfer of Certification",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_rpgar",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "project_code.client_name",
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organization Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project_code.client_representative_name",
+   "fieldname": "client_representative",
+   "fieldtype": "Data",
+   "label": "Client Representative",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project_code.application_review",
+   "fieldname": "application_review",
+   "fieldtype": "Link",
+   "label": "APPLICATION REVIEW",
+   "options": "Client Application Review",
+   "read_only": 1
+  },
+  {
+   "fieldname": "report_status",
+   "fieldtype": "Select",
+   "label": "REPORT STATUS",
+   "options": "Scheduled\nIn Progress\nSubmitted"
+  },
+  {
+   "depends_on": "eval:doc.report_status==\"Submitted\"",
+   "fieldname": "report_submission_date",
+   "fieldtype": "Date",
+   "label": "Report Submission Date"
+  },
+  {
+   "depends_on": "eval:doc.type_of_certificate == 'Re-Certification' || doc.type_of_certificate == 'Transfer of Certification'",
+   "fetch_from": "project_code.initial_certification_date",
+   "fieldname": "initial_certification_date",
+   "fieldtype": "Date",
+   "label": "Initial Certification Date",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project_code.accreditation_sought",
+   "fieldname": "accreditation_sought",
+   "fieldtype": "Link",
+   "label": "Accreditation Sought",
+   "options": "Accreditation Sought",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_jppcn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "type_of_audit",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "TYPE OF AUDIT",
+   "options": "\nSTAGE 1\nSTAGE 2\nSURVEILLANCE 1\nSURVEILLANCE 2\nSPECIAL AUDIT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "audit_dates",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "AUDIT DATES"
+  },
+  {
+   "fieldname": "audit_team",
+   "fieldtype": "Table",
+   "label": "AUDIT TEAM",
+   "options": "Audit Team"
+  },
+  {
+   "fieldname": "last_date_of_audit",
+   "fieldtype": "Date",
+   "label": "Last Date of Audit"
+  },
+  {
+   "fieldname": "standards_section",
+   "fieldtype": "Section Break",
+   "label": "STANDARDS"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_9001",
+   "fieldtype": "Check",
+   "label": "ISO 9001"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_14001",
+   "fieldtype": "Check",
+   "label": "ISO 14001"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_45001",
+   "fieldtype": "Check",
+   "label": "ISO 45001"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_50001",
+   "fieldtype": "Check",
+   "label": "ISO 50001"
+  },
+  {
+   "fieldname": "column_break_zrhhg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_22000",
+   "fieldtype": "Check",
+   "label": "ISO 22000"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_27001",
+   "fieldtype": "Check",
+   "label": "ISO 27001"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_13485",
+   "fieldtype": "Check",
+   "label": "ISO 13485"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_26000",
+   "fieldtype": "Check",
+   "label": "ISO 26000"
+  },
+  {
+   "fieldname": "section_break_mhfzn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "project_code.scope_of_certification",
+   "fieldname": "scope_of_certification",
+   "fieldtype": "Small Text",
+   "label": "SCOPE OF CERTIFICATION",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sites_covered",
+   "fieldtype": "Table",
+   "label": "SITES COVERED",
+   "options": "Auditable Sites",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nace_code",
+   "fieldtype": "Table",
+   "label": "NACE Code",
+   "options": "NACE Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_nuyyf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Deviation from Audit Plan & their Response",
+   "fieldname": "additional_template",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Additional Template",
+   "options": "Additional Templates",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "additional_template.content",
+   "fetch_if_empty": 1,
+   "fieldname": "deviation",
+   "fieldtype": "Text Editor",
+   "label": "Deviation from Audit Plan & their Response"
+  },
+  {
+   "fieldname": "section_break_kms5a",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Team Leader Declaration",
+   "fieldname": "additional_template1",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Additional Templates",
+   "options": "Additional Templates",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "additional_template1.content",
+   "fetch_if_empty": 1,
+   "fieldname": "team_leader_recommendation",
+   "fieldtype": "Text Editor",
+   "label": "Team Leader Declaration"
+  },
+  {
+   "fieldname": "section_break_8j8rw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Lead Auditor Recommendation",
+   "fieldname": "additional_template2",
+   "fieldtype": "Link",
+   "label": "LA Recommendation Templates",
+   "options": "Lead Auditor Recommendation Template"
+  },
+  {
+   "fetch_from": "additional_template2.content",
+   "fetch_if_empty": 1,
+   "fieldname": "lead_auditor_recommendation",
+   "fieldtype": "Text Editor",
+   "label": "Lead Auditor Recommendation"
+  },
+  {
+   "fieldname": "audit_observations_section",
+   "fieldtype": "Section Break",
+   "label": "AUDIT OBSERVATIONS"
+  },
+  {
+   "fieldname": "report_template",
+   "fieldtype": "Link",
+   "label": "AUDIT REPORT TEMPLATE",
+   "options": "Audit Report Template"
+  },
+  {
+   "fieldname": "audit_child",
+   "fieldtype": "Table",
+   "options": "Audit Observations Child"
+  },
+  {
+   "fieldname": "non_conformities_section",
+   "fieldtype": "Section Break",
+   "label": "NON CONFORMITIES"
+  },
+  {
+   "fieldname": "nc_child",
+   "fieldtype": "Table",
+   "label": "NC CHILD",
+   "options": "Audit NC Child"
+  },
+  {
+   "fieldname": "nc_car_report",
+   "fieldtype": "Attach",
+   "label": "NC CAR REPORT"
+  },
+  {
+   "fieldname": "opportunities_for_improvement_ofi_section",
+   "fieldtype": "Section Break",
+   "label": "Opportunities for Improvement (OFI)"
+  },
+  {
+   "fieldname": "ofi_child",
+   "fieldtype": "Table",
+   "label": "Opportunities for Improvement (OFI)",
+   "options": "OFI Child"
+  },
+  {
+   "fieldname": "key_performance_indicators_kpis_section",
+   "fieldtype": "Section Break",
+   "label": "Key Performance Indicators (KPIs)"
+  },
+  {
+   "fieldname": "audit_report_tat_days",
+   "fieldtype": "Float",
+   "label": "Audit Report TAT (Days)",
+   "precision": "0"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "AUDIT REPORT REVIEW",
+   "link_fieldname": "audit_report"
+  }
+ ],
+ "modified": "2024-05-06 15:03:48.659095",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "AUDIT REPORT",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "client_name",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

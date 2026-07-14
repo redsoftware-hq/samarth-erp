@@ -1,0 +1,320 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{auditor_name}",
+ "creation": "2023-05-09 15:32:39.922552",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_section",
+  "status",
+  "type_of_auditor",
+  "type_of_empanelment",
+  "auditor_name",
+  "contact_number",
+  "email",
+  "official_contact_number",
+  "official_email_id",
+  "column_break_kledn",
+  "branch",
+  "residential_address",
+  "photo",
+  "date_of_birth",
+  "date_of_empanelment",
+  "auditor_signup_section",
+  "auditor_contract",
+  "signed_nda",
+  "audit_logs",
+  "column_break_pvmty",
+  "signed_confidentiality_statement",
+  "signed_comercial_annexure",
+  "auditor_kyc_section",
+  "aadhar_number",
+  "aadhar",
+  "column_break_60iv6",
+  "pan_number",
+  "pan",
+  "banking_details_section",
+  "account_holder_name",
+  "bank_account_number",
+  "column_break_iw4ai",
+  "bank_branch",
+  "ifsc_code",
+  "cancelled_cheque",
+  "additional_submitted_documents_section",
+  "child2",
+  "section_break_ukdb8",
+  "nace_code",
+  "commercials_section",
+  "child",
+  "overheads",
+  "payment_terms"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break",
+   "label": "BASIC INFORMATION"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "STATUS",
+   "options": "ACTIVE\nLEFT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "type_of_auditor",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type of Auditor",
+   "options": "\nApplication Reviewer\nAuditor\nAuditor + Reviewer"
+  },
+  {
+   "fieldname": "type_of_empanelment",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type of Empanelment",
+   "options": "Employee\nContractual"
+  },
+  {
+   "fieldname": "auditor_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "CONTACT NUMBER (PERSONAL)"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "EMAIL ID (PERSONAL)"
+  },
+  {
+   "fieldname": "official_contact_number",
+   "fieldtype": "Data",
+   "label": "CONTACT NUMBER (COMPANY)"
+  },
+  {
+   "fieldname": "official_email_id",
+   "fieldtype": "Data",
+   "label": "EMAIL ID (COMPANY)"
+  },
+  {
+   "fieldname": "column_break_kledn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "residential_address",
+   "fieldtype": "Small Text",
+   "label": "RESIDENTIAL ADDRESS"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "PHOTO"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "DATE OF BIRTH"
+  },
+  {
+   "fieldname": "date_of_empanelment",
+   "fieldtype": "Date",
+   "label": "DATE OF EMPANELMENT"
+  },
+  {
+   "fieldname": "auditor_signup_section",
+   "fieldtype": "Section Break",
+   "label": "Auditor SignUp"
+  },
+  {
+   "fieldname": "auditor_contract",
+   "fieldtype": "Attach",
+   "label": "SIGNED AUDITOR CONTRACT"
+  },
+  {
+   "fieldname": "signed_nda",
+   "fieldtype": "Attach",
+   "label": "SIGNED NDA"
+  },
+  {
+   "fieldname": "audit_logs",
+   "fieldtype": "Attach",
+   "label": "AUDIT LOGS (Pre Empanelment)"
+  },
+  {
+   "fieldname": "column_break_pvmty",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signed_confidentiality_statement",
+   "fieldtype": "Attach",
+   "label": "SIGNED CONFIDENTIALITY STATEMENT"
+  },
+  {
+   "fieldname": "signed_comercial_annexure",
+   "fieldtype": "Attach",
+   "label": "SIGNED COMERCIALS ANNEXURE"
+  },
+  {
+   "fieldname": "auditor_kyc_section",
+   "fieldtype": "Section Break",
+   "label": "AUDITOR KYC"
+  },
+  {
+   "fieldname": "aadhar_number",
+   "fieldtype": "Data",
+   "label": "AADHAR NUMBER"
+  },
+  {
+   "fieldname": "aadhar",
+   "fieldtype": "Attach",
+   "label": "AADHAR"
+  },
+  {
+   "fieldname": "column_break_60iv6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pan_number",
+   "fieldtype": "Data",
+   "label": "PAN NUMBER"
+  },
+  {
+   "fieldname": "pan",
+   "fieldtype": "Attach",
+   "label": "PAN"
+  },
+  {
+   "fieldname": "banking_details_section",
+   "fieldtype": "Section Break",
+   "label": "BANKING DETAILS"
+  },
+  {
+   "fieldname": "account_holder_name",
+   "fieldtype": "Data",
+   "label": "ACCOUNT HOLDER NAME"
+  },
+  {
+   "fieldname": "bank_account_number",
+   "fieldtype": "Data",
+   "label": "BANK ACCOUNT NUMBER"
+  },
+  {
+   "fieldname": "column_break_iw4ai",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bank_branch",
+   "fieldtype": "Data",
+   "label": "BANK NAME & BRANCH"
+  },
+  {
+   "fieldname": "ifsc_code",
+   "fieldtype": "Data",
+   "label": "IFSC CODE"
+  },
+  {
+   "fieldname": "cancelled_cheque",
+   "fieldtype": "Attach",
+   "label": "CANCELLED CHEQUE"
+  },
+  {
+   "fieldname": "additional_submitted_documents_section",
+   "fieldtype": "Section Break",
+   "label": "Additional Submitted Documents"
+  },
+  {
+   "fieldname": "child2",
+   "fieldtype": "Table",
+   "options": "Additional Auditor Documents"
+  },
+  {
+   "fieldname": "section_break_ukdb8",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "nace_code",
+   "fieldtype": "Table",
+   "label": "APPROVED COMPETENCE CODES",
+   "options": "Auditor NACE"
+  },
+  {
+   "collapsible_depends_on": "eval:doc.type_of_empanelment==\"Contractual\"",
+   "fieldname": "commercials_section",
+   "fieldtype": "Section Break",
+   "label": "COMMERCIALS"
+  },
+  {
+   "fieldname": "child",
+   "fieldtype": "Table",
+   "options": "Auditor ManDay Rate Child"
+  },
+  {
+   "default": "All Travel Expenses (Airfare, Rail Fares, Hotels, Cab Rentals, Meals) shall be additional. Bookings shall be made by the Client / Quality Asia or will be Invoiced by the Auditor in the amount of the Actual Cost to Quality Asia in case Expenses are borne by the Auditor.",
+   "fieldname": "overheads",
+   "fieldtype": "Small Text",
+   "label": "Overheads"
+  },
+  {
+   "default": "1. Auditor shall raise Professional Bill (Invoice) to Quality Asia which shall include the Audit Fees, and Expense Reimbursements (if any). \n2. Invoicing should be Project Wise. Project Code and Client Name should be mentioned on the Invoice.\n3. Quality Asia holds the right to withhold TDS @ applicable rates for professional services as per Section 194 (J) of Income Tax Act.\n4. All Expense Reimbursements shall have Valid Evidence attached with them.\n5. Expense Reimbursements Billed by the Auditor are subject to Approval of the management of Quality Asia.\n6. Quality Asia shall process payments within 30 Days of Receipt of Correct Approved Invoice.",
+   "fieldname": "payment_terms",
+   "fieldtype": "Small Text",
+   "label": "Payment Terms"
+  }
+ ],
+ "image_field": "photo",
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "PROJECT",
+   "link_fieldname": "auditor"
+  },
+  {
+   "link_doctype": "AUDIT REPORT",
+   "link_fieldname": "auditor"
+  },
+  {
+   "link_doctype": "AUDITOR PERFORMANCE ASSESSMENT",
+   "link_fieldname": "auditor"
+  }
+ ],
+ "modified": "2024-04-26 16:59:16.833953",
+ "modified_by": "Administrator",
+ "module": "Quality Asia Erp",
+ "name": "AUDITOR",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

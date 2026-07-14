@@ -1,0 +1,1061 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{organization_name}-{YYYY}-{#####}",
+ "creation": "2023-03-08 12:20:47.802911",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "branch",
+  "section_break_mrfu2",
+  "lead",
+  "lead_source",
+  "channel_partners",
+  "column_break_pxt0m",
+  "date",
+  "organization_name",
+  "data_o8nqy",
+  "section_break_i0bs2",
+  "billing_name",
+  "billing_adress",
+  "column_break_4gzap",
+  "gst_category",
+  "gst",
+  "gst_certificate",
+  "column_break_v6g8e",
+  "pan",
+  "pan_card",
+  "column_break_bsi62",
+  "tin",
+  "tin_card",
+  "section_break_7flll",
+  "contact_person_name",
+  "designation",
+  "column_break_keiq4",
+  "contact_number",
+  "email_id",
+  "section_break_fde3c",
+  "secondary_contacts",
+  "section_break_vsabj",
+  "iso_9001",
+  "iso_14001",
+  "iso_45001",
+  "iso_50001",
+  "column_break_lnpuw",
+  "iso_27001",
+  "iso_22000",
+  "iso_13485",
+  "iso_26000",
+  "sites_section",
+  "sites",
+  "section_break_tkn1f",
+  "manpower_part_time",
+  "manpower_permanent",
+  "manpower_contractual",
+  "manpower_total",
+  "column_break_vvl2z",
+  "manpower_enms",
+  "manpower_isms",
+  "manpower_fsms",
+  "section_break_m3oze",
+  "languages_spoken",
+  "column_break_pzapp",
+  "design_applicability",
+  "section_break_ihumo",
+  "accreditation_sought",
+  "initial_certification_date",
+  "column_break_sykqg",
+  "type_of_audit",
+  "attach_document",
+  "section_break_hqk0a",
+  "scope_of_certification",
+  "exclusion_of_clauses_if_any",
+  "outsourced_processes",
+  "proposed_date_of_certification",
+  "section_break_ijhst",
+  "products__services_of_the_company",
+  "key_processes_in_manufacturing__provision_of_services",
+  "statutory_regulatory_requirements",
+  "customer_list",
+  "multisite",
+  "multisite_if_yes",
+  "additional_information_for_iso_14001_iso_45001_section",
+  "processes_and_risks",
+  "permits_and_licenses",
+  "column_break_j7omk",
+  "state_any_significant",
+  "regulator",
+  "regulator_discription",
+  "additional_informations_for_iso_13485_section",
+  "outsourced_processes_services",
+  "approvals_statutory",
+  "html_iwpjo",
+  "parts_critical",
+  "medical_devices",
+  "sterilization_process_involved",
+  "describe_the_sterilization_process",
+  "attached_flow_chart",
+  "column_break_mt54m",
+  "list_of_function",
+  "management_of_change",
+  "has_the_organization_established_a_risk",
+  "devices_products",
+  "install_production",
+  "ce_marking",
+  "details_of_ce_marking",
+  "information_scope_of_certification",
+  "section_break_jypn1",
+  "information_technology_complexity_factor_of_the_isms",
+  "business_and_organization_complexity",
+  "access_to_organizational_records",
+  "isms_documented_and_implemented",
+  "isms_internal_audit_and_management_review_meeting_conducted",
+  "additional_information_of_enms_section",
+  "personnel_responsible",
+  "energy_centric_core_processes",
+  "related_energy_centric_sub_processes",
+  "major_energy_consuming_equipment",
+  "energy_sources_used",
+  "column_break_zirzw",
+  "annual_energy_consumption_tj",
+  "no_of_seus_identified",
+  "activity_relate_to_enms",
+  "total_no_of_effective_enms",
+  "energy_source",
+  "total_no_energy_source",
+  "total_annual_consumption",
+  "additional_information_for_iso_22000_section",
+  "industrial_secto",
+  "haccp_review_report",
+  "total_number_of_haccp_study",
+  "haccp_audit_report",
+  "haccp_objectives",
+  "haccp_programs",
+  "haccp_statement",
+  "iso_22000_policy",
+  "column_break_xtt9e",
+  "a_farming_1_animals",
+  "a_farming_2_plants",
+  "processing_1perishable_animals_products",
+  "processing_2perishable_vegetal_products",
+  "processing_3product_with_long_sheft_life",
+  "feed_production",
+  "catering",
+  "distribution",
+  "services",
+  "transport_and_storage",
+  "equipment_manufacturing",
+  "biochemical_manufacturing",
+  "packaging_material_manufacturing",
+  "management_system",
+  "manufacturing_processes",
+  "turnover_last_year",
+  "percentage_exports_last_year",
+  "iso_22000_manual",
+  "organisational_manual",
+  "certified_qm_system",
+  "register_on_laws_and_official_requirements"
+ ],
+ "fields": [
+  {
+   "fetch_from": "lead.branch",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "section_break_mrfu2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "label": "Lead",
+   "options": "Lead",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "lead.lead_source",
+   "fetch_if_empty": 1,
+   "fieldname": "lead_source",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Lead Source",
+   "options": "\nDirect Enquiry\nWebsite\nIndiaMart\nChannel Partner\nClient Referral"
+  },
+  {
+   "depends_on": "eval:doc.lead_source==\"Channel Partner\"",
+   "fetch_from": "lead.channel_partners",
+   "fieldname": "channel_partners",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Channel Partner",
+   "options": "Channel Partner"
+  },
+  {
+   "fieldname": "column_break_pxt0m",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "lead.organization_name",
+   "fetch_if_empty": 1,
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organization Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "lead.data_o8nqy",
+   "fetch_if_empty": 1,
+   "fieldname": "data_o8nqy",
+   "fieldtype": "Small Text",
+   "label": "Organization Address"
+  },
+  {
+   "fieldname": "section_break_i0bs2",
+   "fieldtype": "Section Break",
+   "label": "Billing Details"
+  },
+  {
+   "fieldname": "billing_name",
+   "fieldtype": "Data",
+   "label": "Billing Name"
+  },
+  {
+   "fieldname": "billing_adress",
+   "fieldtype": "Small Text",
+   "label": "Billing Adress"
+  },
+  {
+   "fieldname": "column_break_4gzap",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gst_category",
+   "fieldtype": "Select",
+   "label": "GST Category",
+   "options": "Registered Business - Regular\nRegistered Business - Composition\nUnregistered Business\nConsumer\nOverseas\nSEZ\nDeemed Export\nTax Deductor\nSEZ Developer\nExempted"
+  },
+  {
+   "fieldname": "gst",
+   "fieldtype": "Data",
+   "label": "GST IN"
+  },
+  {
+   "fieldname": "gst_certificate",
+   "fieldtype": "Attach",
+   "label": "GST Certificate / Exemption Proof"
+  },
+  {
+   "fieldname": "column_break_v6g8e",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pan",
+   "fieldtype": "Data",
+   "label": "PAN"
+  },
+  {
+   "fieldname": "pan_card",
+   "fieldtype": "Attach",
+   "label": "PAN Card"
+  },
+  {
+   "fieldname": "column_break_bsi62",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tin",
+   "fieldtype": "Data",
+   "label": "TIN"
+  },
+  {
+   "fieldname": "tin_card",
+   "fieldtype": "Attach",
+   "label": "TIN Card"
+  },
+  {
+   "fieldname": "section_break_7flll",
+   "fieldtype": "Section Break",
+   "label": "Primary Contact Details"
+  },
+  {
+   "fetch_from": "lead.contact_person_name",
+   "fetch_if_empty": 1,
+   "fieldname": "contact_person_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Person Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "lead.designation",
+   "fetch_if_empty": 1,
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "column_break_keiq4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.contact_number",
+   "fetch_if_empty": 1,
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "lead.email_id",
+   "fetch_if_empty": 1,
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_break_fde3c",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "lead.secondary_contacts",
+   "fieldname": "secondary_contacts",
+   "fieldtype": "Table",
+   "label": "Secondary Contacts",
+   "options": "Lead Secondary Contact"
+  },
+  {
+   "fieldname": "section_break_vsabj",
+   "fieldtype": "Section Break",
+   "label": "Certifications Required"
+  },
+  {
+   "default": "0",
+   "fetch_from": "lead.iso_9001",
+   "fetch_if_empty": 1,
+   "fieldname": "iso_9001",
+   "fieldtype": "Check",
+   "label": "ISO 9001:2015"
+  },
+  {
+   "default": "0",
+   "fetch_from": "lead.iso_14001",
+   "fetch_if_empty": 1,
+   "fieldname": "iso_14001",
+   "fieldtype": "Check",
+   "label": "ISO 14001:2015"
+  },
+  {
+   "default": "0",
+   "fetch_from": "lead.iso_45001",
+   "fetch_if_empty": 1,
+   "fieldname": "iso_45001",
+   "fieldtype": "Check",
+   "label": "ISO 45001:2018"
+  },
+  {
+   "default": "0",
+   "fetch_from": "lead.iso_50001",
+   "fetch_if_empty": 1,
+   "fieldname": "iso_50001",
+   "fieldtype": "Check",
+   "label": " ISO 50001:2018"
+  },
+  {
+   "fieldname": "column_break_lnpuw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fetch_from": "lead.iso_27001",
+   "fetch_if_empty": 1,
+   "fieldname": "iso_27001",
+   "fieldtype": "Check",
+   "label": "ISO 27001:2022"
+  },
+  {
+   "default": "0",
+   "fetch_from": "lead.iso_22000",
+   "fetch_if_empty": 1,
+   "fieldname": "iso_22000",
+   "fieldtype": "Check",
+   "label": "ISO 22000:2018"
+  },
+  {
+   "default": "0",
+   "fetch_from": "lead.iso_13485",
+   "fetch_if_empty": 1,
+   "fieldname": "iso_13485",
+   "fieldtype": "Check",
+   "label": "ISO 13485:2016"
+  },
+  {
+   "default": "0",
+   "fetch_from": "lead.iso_26000",
+   "fetch_if_empty": 1,
+   "fieldname": "iso_26000",
+   "fieldtype": "Check",
+   "label": "ISO 26000:2010"
+  },
+  {
+   "fieldname": "sites_section",
+   "fieldtype": "Section Break",
+   "label": "Sites"
+  },
+  {
+   "fieldname": "sites",
+   "fieldtype": "Table",
+   "label": "Sites",
+   "options": "Sites"
+  },
+  {
+   "fieldname": "section_break_tkn1f",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.iso_9001 || doc.iso_14001 || doc.iso_45001 || doc.iso_13485 || doc.iso_26000",
+   "fieldname": "manpower_part_time",
+   "fieldtype": "Float",
+   "label": "Manpower (Part Time)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.iso_9001 || doc.iso_14001 || doc.iso_45001 || doc.iso_13485 || doc.iso_26000",
+   "fieldname": "manpower_permanent",
+   "fieldtype": "Float",
+   "label": "Manpower (Permanent)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.iso_9001 || doc.iso_14001 || doc.iso_45001 || doc.iso_13485 || doc.iso_26000",
+   "fieldname": "manpower_contractual",
+   "fieldtype": "Float",
+   "label": "Manpower (Contractual)",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "default": "0",
+   "depends_on": "eval:doc.iso_9001 || doc.iso_14001 || doc.iso_45001 || doc.iso_13485 || doc.iso_26000",
+   "fieldname": "manpower_total",
+   "fieldtype": "Float",
+   "label": "Manpower (Effective)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vvl2z",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "depends_on": "eval:doc.iso_50001",
+   "fieldname": "manpower_enms",
+   "fieldtype": "Float",
+   "label": "Manpower (ENMS)",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "depends_on": "eval:doc.iso_27001 ",
+   "fieldname": "manpower_isms",
+   "fieldtype": "Float",
+   "label": "Manpower (ISMS)",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "depends_on": "eval:doc.iso_22000",
+   "fieldname": "manpower_fsms",
+   "fieldtype": "Float",
+   "label": "Manpower\u00a0(FSMS)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_m3oze",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "languages_spoken",
+   "fieldtype": "Data",
+   "label": "Languages Spoken"
+  },
+  {
+   "fieldname": "column_break_pzapp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.iso_9001 || doc.iso_13485",
+   "fieldname": "design_applicability",
+   "fieldtype": "Select",
+   "label": "Design Applicability",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "section_break_ihumo",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "accreditation_sought",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Accreditation Sought",
+   "options": "Accreditation Sought"
+  },
+  {
+   "depends_on": "eval:doc.type_of_audit == 'Re-Certification' || doc.type_of_audit == 'Transfer of Certification'",
+   "fieldname": "initial_certification_date",
+   "fieldtype": "Date",
+   "label": "Initial Certification Date"
+  },
+  {
+   "fieldname": "column_break_sykqg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "type_of_audit",
+   "fieldtype": "Select",
+   "label": "Type of Audit",
+   "options": "New Certification\nRe-Certification\nTransfer of Certification"
+  },
+  {
+   "depends_on": "eval:doc.type_of_audit == 'Re-Certification' || doc.type_of_audit == 'Transfer of Certification'",
+   "fieldname": "attach_document",
+   "fieldtype": "Attach",
+   "label": "Attach Document "
+  },
+  {
+   "fieldname": "section_break_hqk0a",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "lead.requirement_brief",
+   "fetch_if_empty": 1,
+   "fieldname": "scope_of_certification",
+   "fieldtype": "Small Text",
+   "label": "Scope of Certification"
+  },
+  {
+   "fieldname": "exclusion_of_clauses_if_any",
+   "fieldtype": "Small Text",
+   "label": "Exclusion of Clauses (If Any)"
+  },
+  {
+   "fieldname": "outsourced_processes",
+   "fieldtype": "Small Text",
+   "label": "Outsourced Processes"
+  },
+  {
+   "fieldname": "proposed_date_of_certification",
+   "fieldtype": "Date",
+   "label": "Proposed Date of Certification"
+  },
+  {
+   "fieldname": "section_break_ijhst",
+   "fieldtype": "Section Break",
+   "label": "Business Details"
+  },
+  {
+   "fieldname": "products__services_of_the_company",
+   "fieldtype": "Small Text",
+   "label": "Products / Services of the Company"
+  },
+  {
+   "fieldname": "key_processes_in_manufacturing__provision_of_services",
+   "fieldtype": "Small Text",
+   "label": "Key Processes in Manufacturing / Provision of Services"
+  },
+  {
+   "fieldname": "statutory_regulatory_requirements",
+   "fieldtype": "Small Text",
+   "label": "Any Statutory / Regulatory Requirements related to Products / Services"
+  },
+  {
+   "default": "1.\n2.\n3.",
+   "fetch_if_empty": 1,
+   "fieldname": "customer_list",
+   "fieldtype": "Small Text",
+   "label": "List your Main Customers",
+   "options": "1.\n2.\n3."
+  },
+  {
+   "fieldname": "multisite",
+   "fieldtype": "Select",
+   "label": "Multisite",
+   "options": "\nYes\nNo",
+   "read_only": 1
+  },
+  {
+   "default": "Please note that in order to qualify for Multisite status, the\u00a0management system\u00a0must be the\u00a0same\u00a0across all sites, including centralized\u00a0management review\u00a0and centralized\u00a0internal audits.\n\nIf\u00a0different\u00a0management systems\u00a0are\u00a0employed at different sites, then they must be treated independently and you should\ncomplete a separate form for each site.",
+   "depends_on": "eval:doc.multisite==\"Yes\"",
+   "fieldname": "multisite_if_yes",
+   "fieldtype": "Small Text",
+   "label": "Multisite (If Yes)",
+   "options": "Please note that in order to qualify for Multisite status, the\u00a0management system\u00a0must be the\u00a0same\u00a0across all sites, including centralized\u00a0management review\u00a0and centralized\u00a0internal audits.\n\nIf\u00a0different\u00a0management systems\u00a0are\u00a0employed at different sites, then they must be treated independently and you should\ncomplete a separate form for each site.",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_14001 || doc.iso_45001",
+   "fieldname": "additional_information_for_iso_14001_iso_45001_section",
+   "fieldtype": "Section Break",
+   "label": "ADDITIONAL INFORMATION FOR ISO 14001/ ISO 45001 (EHS)"
+  },
+  {
+   "fieldname": "processes_and_risks",
+   "fieldtype": "Small Text",
+   "label": "Please give a summary of your Processes and Risks"
+  },
+  {
+   "fieldname": "permits_and_licenses",
+   "fieldtype": "Small Text",
+   "label": "Please advise of any Consents, Permits and Licenses"
+  },
+  {
+   "fieldname": "column_break_j7omk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "state_any_significant",
+   "fieldtype": "Small Text",
+   "label": "Please state any significant areas of interest i.e. Chemicals, Working in confined spaces, heights etc.?"
+  },
+  {
+   "default": "0",
+   "fieldname": "regulator",
+   "fieldtype": "Check",
+   "label": "Are you subject to or aware of any imminent advices from your Regulator (i.e.,HSE) for breaches of condition?"
+  },
+  {
+   "depends_on": "eval:doc.regulator==true",
+   "fieldname": "regulator_discription",
+   "fieldtype": "Small Text",
+   "label": "If Yes, please provide details here"
+  },
+  {
+   "depends_on": "eval:doc.iso_13485",
+   "fieldname": "additional_informations_for_iso_13485_section",
+   "fieldtype": "Section Break",
+   "label": "ADDITIONAL INFORMATION FOR ISO 13485 (MDQMS)"
+  },
+  {
+   "fieldname": "outsourced_processes_services",
+   "fieldtype": "Small Text",
+   "label": "Outsourced Processes/services if any"
+  },
+  {
+   "fieldname": "approvals_statutory",
+   "fieldtype": "Small Text",
+   "label": "Approvals / Statutory & Regulatory requirements (Product / Service related)"
+  },
+  {
+   "fieldname": "html_iwpjo",
+   "fieldtype": "HTML",
+   "options": "<p>Information about the identified Risk under QMS <i>(for Product / services causes economic catastrophe or puts life at risk, causes injury of illness, unlikely to cause injury or illness)</i></p>"
+  },
+  {
+   "fieldname": "parts_critical",
+   "fieldtype": "Small Text",
+   "label": "Parts Critical"
+  },
+  {
+   "fieldname": "medical_devices",
+   "fieldtype": "Small Text",
+   "label": "Medical Devices"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.sterilization_process_involved",
+   "fieldname": "sterilization_process_involved",
+   "fieldtype": "Check",
+   "label": "Sterilization process involved"
+  },
+  {
+   "fieldname": "describe_the_sterilization_process",
+   "fieldtype": "Small Text",
+   "label": "Describe the Sterilization Process"
+  },
+  {
+   "fieldname": "attached_flow_chart",
+   "fieldtype": "Attach",
+   "label": "Flow Chart"
+  },
+  {
+   "fieldname": "column_break_mt54m",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1.\n2.\n3.",
+   "fieldname": "list_of_function",
+   "fieldtype": "Small Text",
+   "label": "List of Function"
+  },
+  {
+   "fieldname": "management_of_change",
+   "fieldtype": "Small Text",
+   "label": "Management of Change"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_the_organization_established_a_risk",
+   "fieldtype": "Check",
+   "label": "Has the organization established a risk "
+  },
+  {
+   "fieldname": "devices_products",
+   "fieldtype": "Small Text",
+   "label": "Name & Number of Devices / Products"
+  },
+  {
+   "default": "0",
+   "fieldname": "install_production",
+   "fieldtype": "Check",
+   "label": "Do you install products on customer\u2019s premises"
+  },
+  {
+   "fieldname": "ce_marking",
+   "fieldtype": "Select",
+   "label": "CE MARKING",
+   "options": "\nUsed\nNot Used"
+  },
+  {
+   "fieldname": "details_of_ce_marking",
+   "fieldtype": "Small Text",
+   "label": "Details of CE marking"
+  },
+  {
+   "fieldname": "information_scope_of_certification",
+   "fieldtype": "Small Text",
+   "label": "Details of information provided on product label as applicable under Scope of certification"
+  },
+  {
+   "depends_on": "eval:doc.iso_27001",
+   "fieldname": "section_break_jypn1",
+   "fieldtype": "Section Break",
+   "label": "ADDITIONAL INFORMATION FOR ISO 27001 (ISMS)"
+  },
+  {
+   "fieldname": "information_technology_complexity_factor_of_the_isms",
+   "fieldtype": "Table",
+   "label": " Information Technology Complexity Factor of the ISMS",
+   "options": "Client application Factor and Fact"
+  },
+  {
+   "fieldname": "business_and_organization_complexity",
+   "fieldtype": "Table",
+   "label": "Business & Organization Complexity",
+   "options": "Client application Factor and Fact"
+  },
+  {
+   "fieldname": "access_to_organizational_records",
+   "fieldtype": "Small Text",
+   "label": "Access to organizational records"
+  },
+  {
+   "fieldname": "isms_documented_and_implemented",
+   "fieldtype": "Small Text",
+   "label": "ISMS documented and implemented?"
+  },
+  {
+   "fieldname": "isms_internal_audit_and_management_review_meeting_conducted",
+   "fieldtype": "Small Text",
+   "label": "ISMS Internal Audit and Management Review Meeting Conducted?"
+  },
+  {
+   "depends_on": "eval:doc.iso_50001",
+   "fieldname": "additional_information_of_enms_section",
+   "fieldtype": "Section Break",
+   "label": "ADDITIONAL INFORMATION FOR ISO 50001 (EnMS)"
+  },
+  {
+   "default": "Number of  Personnel responsible for energy management, use, and control from the total manpower.( including any persons working on behalf of the organization).\nPl. Fill in the data in the table.\nNote: In case a person is responsible for two or more activities, the person should be counted only once in the total number of persons who impact  EnMS.\ne.g. Energy team members may also be responsible for activities 3,4,5,6 in the table.\n",
+   "fieldname": "personnel_responsible",
+   "fieldtype": "Text",
+   "label": "04. Personnel Responsible for EnMS",
+   "read_only": 1
+  },
+  {
+   "fieldname": "energy_centric_core_processes",
+   "fieldtype": "Small Text",
+   "label": " Energy Centric Core Processes"
+  },
+  {
+   "fieldname": "related_energy_centric_sub_processes",
+   "fieldtype": "Small Text",
+   "label": "Related Energy Centric Sub Processes"
+  },
+  {
+   "fieldname": "major_energy_consuming_equipment",
+   "fieldtype": "Small Text",
+   "label": "Major Energy Consuming Equipment "
+  },
+  {
+   "fieldname": "energy_sources_used",
+   "fieldtype": "Small Text",
+   "label": "Energy Sources Used "
+  },
+  {
+   "fieldname": "column_break_zirzw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "annual_energy_consumption_tj",
+   "fieldtype": "Float",
+   "label": "Annual Energy Consumption (TJ)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "no_of_seus_identified",
+   "fieldtype": "Data",
+   "label": "No. Of SEUs identified"
+  },
+  {
+   "fieldname": "activity_relate_to_enms",
+   "fieldtype": "Table",
+   "label": "Activity relate to EnMS",
+   "options": "Activity relate to EnMS"
+  },
+  {
+   "fieldname": "total_no_of_effective_enms",
+   "fieldtype": "Float",
+   "label": "Total No. of Effective EnMS",
+   "read_only": 1
+  },
+  {
+   "fieldname": "energy_source",
+   "fieldtype": "Table",
+   "label": "Energy Sources",
+   "options": "Energy source"
+  },
+  {
+   "fieldname": "total_no_energy_source",
+   "fieldtype": "Int",
+   "label": "Total No. Energy Source",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_annual_consumption",
+   "fieldtype": "Float",
+   "label": "Total Annual Consumption",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_22000",
+   "fieldname": "additional_information_for_iso_22000_section",
+   "fieldtype": "Section Break",
+   "label": "ADDITIONAL INFORMATION FOR ISO 22000 (FSMS)"
+  },
+  {
+   "fieldname": "industrial_secto",
+   "fieldtype": "Small Text",
+   "label": "Industrial Sector"
+  },
+  {
+   "fieldname": "haccp_review_report",
+   "fieldtype": "Small Text",
+   "label": "HACCP review report"
+  },
+  {
+   "fieldname": "total_number_of_haccp_study",
+   "fieldtype": "Data",
+   "label": "Total number of HACCP Plan"
+  },
+  {
+   "fieldname": "haccp_audit_report",
+   "fieldtype": "Small Text",
+   "label": "HACCP audit report"
+  },
+  {
+   "fieldname": "haccp_objectives",
+   "fieldtype": "Small Text",
+   "label": "HACCP objectives"
+  },
+  {
+   "fieldname": "haccp_programs",
+   "fieldtype": "Small Text",
+   "label": "HACCP programs"
+  },
+  {
+   "fieldname": "haccp_statement",
+   "fieldtype": "Small Text",
+   "label": "HACCP statement"
+  },
+  {
+   "fieldname": "iso_22000_policy",
+   "fieldtype": "Small Text",
+   "label": "ISO 22000 policy"
+  },
+  {
+   "fieldname": "column_break_xtt9e",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "a_farming_1_animals",
+   "fieldtype": "Check",
+   "label": "A Farming 1 (Animals)"
+  },
+  {
+   "default": "0",
+   "fieldname": "a_farming_2_plants",
+   "fieldtype": "Check",
+   "label": "A Farming 2 (Plants)"
+  },
+  {
+   "default": "0",
+   "fieldname": "processing_1perishable_animals_products",
+   "fieldtype": "Check",
+   "label": "Processing 1(Perishable animals products)"
+  },
+  {
+   "default": "0",
+   "fieldname": "processing_2perishable_vegetal_products",
+   "fieldtype": "Check",
+   "label": "Processing 2(Perishable vegetal products)"
+  },
+  {
+   "default": "0",
+   "fieldname": "processing_3product_with_long_sheft_life",
+   "fieldtype": "Check",
+   "label": "Processing 3(Product with long sheft life)"
+  },
+  {
+   "default": "0",
+   "fieldname": "feed_production",
+   "fieldtype": "Check",
+   "label": "Feed production"
+  },
+  {
+   "default": "0",
+   "fieldname": "catering",
+   "fieldtype": "Check",
+   "label": "Catering"
+  },
+  {
+   "default": "0",
+   "fieldname": "distribution",
+   "fieldtype": "Check",
+   "label": "Distribution"
+  },
+  {
+   "default": "0",
+   "fieldname": "services",
+   "fieldtype": "Check",
+   "label": "Services"
+  },
+  {
+   "default": "0",
+   "fieldname": "transport_and_storage",
+   "fieldtype": "Check",
+   "label": "Transport and storage"
+  },
+  {
+   "default": "0",
+   "fieldname": "equipment_manufacturing",
+   "fieldtype": "Check",
+   "label": "Equipment manufacturing"
+  },
+  {
+   "default": "0",
+   "fieldname": "biochemical_manufacturing",
+   "fieldtype": "Check",
+   "label": "(Bio)chemical manufacturing"
+  },
+  {
+   "default": "0",
+   "fieldname": "packaging_material_manufacturing",
+   "fieldtype": "Check",
+   "label": "Packaging material manufacturing"
+  },
+  {
+   "fieldname": "management_system",
+   "fieldtype": "Select",
+   "label": "Management System",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "manufacturing_processes",
+   "fieldtype": "Small Text",
+   "label": "Manufacturing Process(es)"
+  },
+  {
+   "fieldname": "turnover_last_year",
+   "fieldtype": "Data",
+   "label": "Turnover Last year"
+  },
+  {
+   "fieldname": "percentage_exports_last_year",
+   "fieldtype": "Data",
+   "label": "Percentage Exports last Year"
+  },
+  {
+   "fieldname": "iso_22000_manual",
+   "fieldtype": "Small Text",
+   "label": "ISO 22000 manual"
+  },
+  {
+   "fieldname": "organisational_manual",
+   "fieldtype": "Small Text",
+   "label": "Organisational manual"
+  },
+  {
+   "fieldname": "certified_qm_system",
+   "fieldtype": "Small Text",
+   "label": "Certified QM system"
+  },
+  {
+   "fieldname": "register_on_laws_and_official_requirements",
+   "fieldtype": "Small Text",
+   "label": "Register on laws and official requirements"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Client Application Review",
+   "link_fieldname": "client_application"
+  }
+ ],
+ "modified": "2024-05-10 13:10:15.633240",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Client Application",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "organization_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
