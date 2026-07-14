@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{category_code}",
+ "creation": "2023-05-26 14:35:03.071718",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cluster",
+  "main_category_code",
+  "main_categories",
+  "category_code",
+  "categories",
+  "td",
+  "th",
+  "examples_of_included_activities"
+ ],
+ "fields": [
+  {
+   "fieldname": "cluster",
+   "fieldtype": "Data",
+   "label": "Cluster"
+  },
+  {
+   "fieldname": "main_category_code",
+   "fieldtype": "Data",
+   "label": "Main Category Code"
+  },
+  {
+   "fieldname": "main_categories",
+   "fieldtype": "Data",
+   "label": "Category"
+  },
+  {
+   "fieldname": "category_code",
+   "fieldtype": "Data",
+   "label": "Sub-Category Code"
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Small Text",
+   "label": "Sub-Category"
+  },
+  {
+   "fieldname": "td",
+   "fieldtype": "Float",
+   "label": "TD"
+  },
+  {
+   "fieldname": "th",
+   "fieldtype": "Float",
+   "label": "TH"
+  },
+  {
+   "fieldname": "examples_of_included_activities",
+   "fieldtype": "Text",
+   "label": "Examples of included activities"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:41:28.371615",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Food Category",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "categories",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

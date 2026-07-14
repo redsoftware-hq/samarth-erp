@@ -1,0 +1,224 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:COMPLAINT-{YYYY}-{#####}",
+ "creation": "2024-06-13 12:16:58.912473",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "column_break_u6ofm",
+  "status",
+  "column_break_glhc6",
+  "complaint_raised_date",
+  "section_break_kpcem",
+  "compliant",
+  "column_break_64d7u",
+  "organization_name",
+  "address",
+  "column_break_ekghh",
+  "person_name",
+  "designation",
+  "contact_number",
+  "email",
+  "section_break_8mj0o",
+  "description_of_complaint__appeal__dispute",
+  "section_break_znuyz",
+  "root_cause",
+  "correction",
+  "corrective_action",
+  "section_break_kueyj",
+  "response_to_customer",
+  "customer_satisfaction_evidence",
+  "name_of_investigating_officer",
+  "name_of_approval_authority",
+  "closure_date",
+  "closure_remarks",
+  "key_performance_indicators_kpis_section",
+  "tat"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "PROJECT",
+   "options": "PROJECT"
+  },
+  {
+   "fieldname": "column_break_u6ofm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "STATUS",
+   "options": "OPEN\nCLOSED"
+  },
+  {
+   "fieldname": "column_break_glhc6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "complaint_raised_date",
+   "fieldtype": "Date",
+   "label": "Complaint Raised Date"
+  },
+  {
+   "fieldname": "section_break_kpcem",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ORGANIZATION NAME",
+   "reqd": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "ADDRESS",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ekghh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "person_name",
+   "fieldtype": "Data",
+   "label": "PERSON NAME",
+   "reqd": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "DESIGNATION",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "CONTACT NUMBER",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "EMAIL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_8mj0o",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description_of_complaint__appeal__dispute",
+   "fieldtype": "Small Text",
+   "label": "Description of Complaint / Appeal / Dispute",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_znuyz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "root_cause",
+   "fieldtype": "Small Text",
+   "label": "Root Cause"
+  },
+  {
+   "fieldname": "correction",
+   "fieldtype": "Small Text",
+   "label": "Correction"
+  },
+  {
+   "fieldname": "corrective_action",
+   "fieldtype": "Small Text",
+   "label": "Corrective Action"
+  },
+  {
+   "fieldname": "section_break_kueyj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "response_to_customer",
+   "fieldtype": "Check",
+   "label": "Response to Customer"
+  },
+  {
+   "fieldname": "customer_satisfaction_evidence",
+   "fieldtype": "Attach",
+   "label": "Customer Satisfaction Evidence"
+  },
+  {
+   "fieldname": "name_of_investigating_officer",
+   "fieldtype": "Data",
+   "label": "Name of Investigating Officer"
+  },
+  {
+   "fieldname": "name_of_approval_authority",
+   "fieldtype": "Data",
+   "label": "Name of Approval Authority"
+  },
+  {
+   "fieldname": "closure_date",
+   "fieldtype": "Date",
+   "label": "Closure Date"
+  },
+  {
+   "fieldname": "closure_remarks",
+   "fieldtype": "Small Text",
+   "label": "Closure Remarks"
+  },
+  {
+   "fieldname": "key_performance_indicators_kpis_section",
+   "fieldtype": "Section Break",
+   "label": "Key Performance Indicators (KPIs)"
+  },
+  {
+   "fieldname": "tat",
+   "fieldtype": "Float",
+   "label": "Complaint Closure TAT (Days)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "compliant",
+   "fieldtype": "Link",
+   "label": "Complaint",
+   "options": "Complaint"
+  },
+  {
+   "fieldname": "column_break_64d7u",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-06-13 16:12:51.968644",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Appeal Form",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

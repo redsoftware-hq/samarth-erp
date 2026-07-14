@@ -1,0 +1,42 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-01-02 13:49:16.806595",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "check_points",
+  "observation",
+  "comments"
+ ],
+ "fields": [
+  {
+   "fieldname": "check_points",
+   "fieldtype": "Small Text",
+   "label": "Check points"
+  },
+  {
+   "fieldname": "observation",
+   "fieldtype": "Select",
+   "label": "Observation",
+   "options": "\nYes\nNo\nNA"
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Small Text",
+   "label": "Comments"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:40:24.548163",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "AUDIT REPORT REVIEW CHEKLIST",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

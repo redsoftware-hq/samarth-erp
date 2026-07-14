@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-17 13:01:52.229955",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "training_topic",
+  "faculty",
+  "duration",
+  "plan_date",
+  "conducted_status",
+  "conducted_date",
+  "training_photo",
+  "training_material_link",
+  "google_form",
+  "google_form_2"
+ ],
+ "fields": [
+  {
+   "fieldname": "training_topic",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Training Topic",
+   "reqd": 1
+  },
+  {
+   "fieldname": "faculty",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Faculty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Duration",
+   "reqd": 1
+  },
+  {
+   "fieldname": "plan_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Plan Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "conducted_status",
+   "fieldtype": "Select",
+   "label": "Conducted Status",
+   "options": "PENDING\nCONDUCTED"
+  },
+  {
+   "fieldname": "conducted_date",
+   "fieldtype": "Date",
+   "label": "Conducted Date"
+  },
+  {
+   "fieldname": "training_photo",
+   "fieldtype": "Attach Image",
+   "label": "Training Photo"
+  },
+  {
+   "fieldname": "training_material_link",
+   "fieldtype": "Attach",
+   "label": "Training Material Link"
+  },
+  {
+   "fieldname": "google_form",
+   "fieldtype": "Attach",
+   "label": "Google Form Link (Attendance + Effectiveness Evaluation)"
+  },
+  {
+   "fieldname": "google_form_2",
+   "fieldtype": "Attach",
+   "label": "Training Attendance + Effectiveness Evaluation Summary"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:50:24.288370",
+ "modified_by": "Administrator",
+ "module": "SUPPORT",
+ "name": "Employee Training Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

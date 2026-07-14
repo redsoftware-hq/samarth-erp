@@ -1,0 +1,301 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{employee_name}",
+ "creation": "2023-05-17 12:25:27.810363",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "recruitment",
+  "status",
+  "designation",
+  "column_break_vq6v0",
+  "branch",
+  "date_of_joining",
+  "basic_information_section",
+  "employee_name",
+  "contact_number",
+  "email",
+  "official_contact_number",
+  "official_email_id",
+  "column_break_kledn",
+  "residential_address",
+  "photo",
+  "date_of_birth",
+  "appointment_date",
+  "base_salary",
+  "section_break_0j1ll",
+  "appointment_letter",
+  "column_break_k4dmb",
+  "employee_nda",
+  "data_pj2ei",
+  "policy",
+  "leave_attendance_policy_child",
+  "auditor_kyc_section",
+  "aadhar_number",
+  "aadhar",
+  "column_break_60iv6",
+  "pan_number",
+  "pan",
+  "banking_details_section",
+  "account_holder_name",
+  "bank_account_number",
+  "column_break_iw4ai",
+  "bank_branch",
+  "ifsc_code",
+  "cancelled_cheque"
+ ],
+ "fields": [
+  {
+   "fieldname": "recruitment",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Recruitment",
+   "options": "Recruitment Candidate"
+  },
+  {
+   "default": "ACTIVE",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "STATUS",
+   "options": "ACTIVE\nLEFT",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "recruitment.for_designation",
+   "fetch_if_empty": 1,
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "DESIGNATION",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "column_break_vq6v0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "recruitment.branch",
+   "fetch_if_empty": 1,
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "date_of_joining",
+   "fieldtype": "Date",
+   "label": "DATE OF JOINING"
+  },
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break",
+   "label": "BASIC INFORMATION"
+  },
+  {
+   "fetch_from": "recruitment.candidate_name",
+   "fetch_if_empty": 1,
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "recruitment.contact_number",
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "CONTACT NUMBER (PERSONAL)"
+  },
+  {
+   "fetch_from": "recruitment.email",
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "EMAIL ID (PERSONAL)"
+  },
+  {
+   "fieldname": "official_contact_number",
+   "fieldtype": "Data",
+   "label": "CONTACT NUMBER (COMPANY)"
+  },
+  {
+   "fieldname": "official_email_id",
+   "fieldtype": "Data",
+   "label": "EMAIL ID (COMPANY)"
+  },
+  {
+   "fieldname": "column_break_kledn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "recruitment.residential_address",
+   "fieldname": "residential_address",
+   "fieldtype": "Small Text",
+   "label": "RESIDENTIAL ADDRESS"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "PHOTO"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "DATE OF BIRTH"
+  },
+  {
+   "fieldname": "appointment_date",
+   "fieldtype": "Date",
+   "label": "APPOINTMENT DATE"
+  },
+  {
+   "fieldname": "base_salary",
+   "fieldtype": "Float",
+   "label": "Monthly Base Salary (INR)",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "section_break_0j1ll",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "appointment_letter",
+   "fieldtype": "Attach",
+   "label": "APPOINTMENT LETTER"
+  },
+  {
+   "fieldname": "column_break_k4dmb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee_nda",
+   "fieldtype": "Attach",
+   "label": "EMPLOYEE NDA"
+  },
+  {
+   "fieldname": "data_pj2ei",
+   "fieldtype": "Section Break",
+   "label": "LEAVE & ATTENDANCE POLICY"
+  },
+  {
+   "fieldname": "policy",
+   "fieldtype": "Link",
+   "label": "POLICY",
+   "options": "Leave Attendance Policy"
+  },
+  {
+   "fieldname": "leave_attendance_policy_child",
+   "fieldtype": "Table",
+   "options": "Leave Attendance Policy Child"
+  },
+  {
+   "fieldname": "auditor_kyc_section",
+   "fieldtype": "Section Break",
+   "label": "EMPLOYEE KYC"
+  },
+  {
+   "fetch_from": "recruitment.aadhar_number",
+   "fieldname": "aadhar_number",
+   "fieldtype": "Data",
+   "label": "AADHAR NUMBER"
+  },
+  {
+   "fieldname": "aadhar",
+   "fieldtype": "Attach",
+   "label": "AADHAR"
+  },
+  {
+   "fieldname": "column_break_60iv6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "recruitment.pan_number",
+   "fieldname": "pan_number",
+   "fieldtype": "Data",
+   "label": "PAN NUMBER"
+  },
+  {
+   "fieldname": "pan",
+   "fieldtype": "Attach",
+   "label": "PAN"
+  },
+  {
+   "fieldname": "banking_details_section",
+   "fieldtype": "Section Break",
+   "label": "BANKING DETAILS"
+  },
+  {
+   "fetch_from": "recruitment.account_holder_name",
+   "fieldname": "account_holder_name",
+   "fieldtype": "Data",
+   "label": "ACCOUNT HOLDER NAME"
+  },
+  {
+   "fetch_from": "recruitment.bank_account_number",
+   "fieldname": "bank_account_number",
+   "fieldtype": "Data",
+   "label": "BANK ACCOUNT NUMBER"
+  },
+  {
+   "fieldname": "column_break_iw4ai",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "recruitment.bank_branch",
+   "fieldname": "bank_branch",
+   "fieldtype": "Data",
+   "label": "BANK NAME & BRANCH"
+  },
+  {
+   "fetch_from": "recruitment.ifsc_code",
+   "fieldname": "ifsc_code",
+   "fieldtype": "Data",
+   "label": "IFSC CODE"
+  },
+  {
+   "fieldname": "cancelled_cheque",
+   "fieldtype": "Attach",
+   "label": "CANCELLED CHEQUE"
+  }
+ ],
+ "image_field": "photo",
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "EMPLOYEE COMPETENCE RECORD",
+   "link_fieldname": "auditor"
+  },
+  {
+   "link_doctype": "Salary Package",
+   "link_fieldname": "employee"
+  }
+ ],
+ "modified": "2024-04-29 14:49:29.581192",
+ "modified_by": "Administrator",
+ "module": "SUPPORT",
+ "name": "EMPLOYEE",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "designation",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

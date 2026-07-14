@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{auditor}-{project}-{date_of_evaluation}",
+ "creation": "2023-05-17 06:50:32.584795",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "witness_audit_plan",
+  "auditor",
+  "project",
+  "date_of_evaluation",
+  "column_break_moh1u",
+  "supervising_auditor",
+  "role_in_the_audit",
+  "objective",
+  "type_of_audit",
+  "section_break_mss1s",
+  "auditor_performance_template",
+  "auditor_performance",
+  "section_break_bio6a",
+  "specific_comments",
+  "review_comments",
+  "review_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "witness_audit_plan",
+   "fieldtype": "Link",
+   "label": "WITNESS AUDIT PLAN",
+   "options": "WITNESS AUDIT PLAN"
+  },
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "AUDITOR",
+   "options": "AUDITOR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "PROJECT",
+   "options": "PROJECT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date_of_evaluation",
+   "fieldtype": "Date",
+   "label": "DATE OF EVALUATION",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_moh1u",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supervising_auditor",
+   "fieldtype": "Link",
+   "label": "SUPERVISING AUDITOR",
+   "options": "AUDITOR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "role_in_the_audit",
+   "fieldtype": "Select",
+   "label": "ROLE IN THE AUDIT",
+   "options": "LEAD AUDITOR\nAUDITOR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Select",
+   "label": "OBJECTIVE",
+   "options": "TRAINING\nWITNESS AUDIT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "type_of_audit",
+   "fieldtype": "Select",
+   "label": "TYPE OF AUDIT",
+   "options": "CERTIFCATION\nRE-CERTIFICATION\nSURVEILLANCE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_mss1s",
+   "fieldtype": "Section Break",
+   "label": "EVALUATION"
+  },
+  {
+   "fieldname": "auditor_performance_template",
+   "fieldtype": "Link",
+   "label": "Select Templte",
+   "options": "AUDITOR PERFORMANCE ASSESSMENT MASTER TEMPLATE"
+  },
+  {
+   "fieldname": "auditor_performance",
+   "fieldtype": "Table",
+   "options": "Auditor Performance Child"
+  },
+  {
+   "fieldname": "section_break_bio6a",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "specific_comments",
+   "fieldtype": "Small Text",
+   "label": "SPECIFIC COMMENTS"
+  },
+  {
+   "fieldname": "review_comments",
+   "fieldtype": "Small Text",
+   "label": "REVIEW COMMENTS"
+  },
+  {
+   "fieldname": "review_date",
+   "fieldtype": "Date",
+   "label": "REVIEW DATE"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:31.679558",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "AUDITOR PERFORMANCE ASSESSMENT",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

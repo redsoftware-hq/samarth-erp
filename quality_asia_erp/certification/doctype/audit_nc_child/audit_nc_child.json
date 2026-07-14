@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-15 04:36:12.586210",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "standard",
+  "clause",
+  "type_of_nc",
+  "nc_description",
+  "status",
+  "closure_date",
+  "closure_remarks",
+  "evidence"
+ ],
+ "fields": [
+  {
+   "fieldname": "standard",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Standard",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "clause",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Clause",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "type_of_nc",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type of NC",
+   "options": "Non Conformity (Minor)\nNon Conformity (Major)",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "nc_description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "NC Description",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nClosed"
+  },
+  {
+   "fieldname": "closure_date",
+   "fieldtype": "Date",
+   "label": "Closure Date"
+  },
+  {
+   "fieldname": "closure_remarks",
+   "fieldtype": "Text Editor",
+   "label": "Closure Remarks"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Attach",
+   "label": "Evidence"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:38:56.307041",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Audit NC Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

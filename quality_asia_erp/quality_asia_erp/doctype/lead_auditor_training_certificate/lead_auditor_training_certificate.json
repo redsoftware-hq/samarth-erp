@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "LAC-.#####",
+ "creation": "2023-12-20 18:47:54.628661",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "candidate_name",
+  "training_program_name",
+  "column_break_88fow",
+  "training_dates",
+  "date_of_issue"
+ ],
+ "fields": [
+  {
+   "fieldname": "candidate_name",
+   "fieldtype": "Data",
+   "label": "Candidate Name"
+  },
+  {
+   "fieldname": "training_program_name",
+   "fieldtype": "Data",
+   "label": "Training Program Name"
+  },
+  {
+   "fieldname": "column_break_88fow",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "training_dates",
+   "fieldtype": "Data",
+   "label": "Training Dates"
+  },
+  {
+   "fieldname": "date_of_issue",
+   "fieldtype": "Date",
+   "label": "Date of Issue"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-26 16:57:32.080549",
+ "modified_by": "Administrator",
+ "module": "Quality Asia Erp",
+ "name": "Lead Auditor Training Certificate",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

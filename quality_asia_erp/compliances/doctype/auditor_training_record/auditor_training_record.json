@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{quarter}-{year}",
+ "creation": "2023-05-17 13:04:53.244064",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "year",
+  "quarter",
+  "section",
+  "table_hcdxj"
+ ],
+ "fields": [
+  {
+   "fieldname": "year",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "YEAR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quarter",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "QUARTER",
+   "options": "QUARTER 1\nQUARTER 2\nQUARTER 3\nQUARTER 4",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section",
+   "fieldtype": "Section Break",
+   "label": "TRAINING PLAN & RECORD"
+  },
+  {
+   "fieldname": "table_hcdxj",
+   "fieldtype": "Table",
+   "options": "Auditor Training Child",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:28.224428",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "AUDITOR TRAINING RECORD",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
