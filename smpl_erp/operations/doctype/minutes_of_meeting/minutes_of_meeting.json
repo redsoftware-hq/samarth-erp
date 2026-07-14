@@ -1,0 +1,153 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format: MOM-{#####} dated {meeting_date}",
+ "creation": "2023-12-19 19:25:46.342960",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "mom_type",
+  "section_break_x5ehy",
+  "project",
+  "organization_name",
+  "section_break_zry1w",
+  "meeting_date",
+  "meeting_mode",
+  "section_break_g5mmk",
+  "meeting_agenda",
+  "attendees",
+  "meeting_notes_section",
+  "notes_temp",
+  "meeting_notes",
+  "actionable_points_section",
+  "action_temp",
+  "actionable_points"
+ ],
+ "fields": [
+  {
+   "fieldname": "mom_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "MOM Type",
+   "options": "\nOperations\nSales",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_x5ehy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fetch_from": "project.organization_name",
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Client Name"
+  },
+  {
+   "fieldname": "section_break_zry1w",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "meeting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Meeting Date"
+  },
+  {
+   "fieldname": "meeting_mode",
+   "fieldtype": "Select",
+   "label": "Meeting Mode",
+   "options": "\nOnSite\nVirtual"
+  },
+  {
+   "fieldname": "section_break_g5mmk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "meeting_agenda",
+   "fieldtype": "Text Editor",
+   "label": "Meeting Agenda"
+  },
+  {
+   "fieldname": "attendees",
+   "fieldtype": "Text Editor",
+   "label": "Attendees"
+  },
+  {
+   "fieldname": "meeting_notes_section",
+   "fieldtype": "Section Break",
+   "label": "Meeting Notes"
+  },
+  {
+   "fieldname": "notes_temp",
+   "fieldtype": "Link",
+   "label": "Template",
+   "options": "Meeting Notes Template"
+  },
+  {
+   "default": "The following systems were reviewed during the course of the Meeting / Audit;",
+   "fetch_from": "notes_temp.text",
+   "fetch_if_empty": 1,
+   "fieldname": "meeting_notes",
+   "fieldtype": "Text Editor",
+   "label": "Meeting Notes"
+  },
+  {
+   "fieldname": "actionable_points_section",
+   "fieldtype": "Section Break",
+   "label": "Actionable Points"
+  },
+  {
+   "fieldname": "action_temp",
+   "fieldtype": "Link",
+   "label": "Template",
+   "options": "Actionable Points Template"
+  },
+  {
+   "default": "It was resolved that;",
+   "fetch_from": "action_temp.text",
+   "fetch_if_empty": 1,
+   "fieldname": "actionable_points",
+   "fieldtype": "Text Editor",
+   "label": "Actionable Points"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:22.459151",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Minutes of Meeting",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

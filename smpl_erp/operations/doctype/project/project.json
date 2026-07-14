@@ -1,0 +1,331 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": ".######",
+ "creation": "2023-12-15 16:17:56.171454",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "column_break_gjzhl",
+  "project_type",
+  "column_break_g76s2",
+  "project_category",
+  "section_break_cqaoj",
+  "quotation",
+  "surveillance_tracker",
+  "signup_document",
+  "column_break_anvnb",
+  "signup_date",
+  "section_break_8letv",
+  "project_charter_google_sheets_link",
+  "column_break_e9lcn",
+  "project_repository_google_drive_link",
+  "section_break_arzet",
+  "organization_name",
+  "address",
+  "primary_contact_details_column",
+  "name1",
+  "contact_number",
+  "email",
+  "designation",
+  "deliverables_section",
+  "deliverables_child",
+  "section_break_sdh9n",
+  "total_mandays_billed",
+  "column_break_uyvoa",
+  "net_project_value_inr",
+  "payments_record_section",
+  "price_annexure_child",
+  "task_manager_section",
+  "task_manager_master",
+  "task_manager_child",
+  "metrics_section",
+  "total_spent_time",
+  "total_time_estimated",
+  "column_break_cla2v",
+  "billing_analysis",
+  "team_efficiency",
+  "client_engagement_log_section",
+  "engagement_child",
+  "audits_conducted_section",
+  "audits_conducted_child"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "\nOPEN\nCLOSED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_gjzhl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Project Type",
+   "options": "New Application\nExisting Project\nSurveillance",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_g76s2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Project Category",
+   "options": "\nISO Consulting\nISO Consulting + Certification\nISO Certification (Quality Asia)\nFast Track Certification\nSafety Audits\nEnergy Audits\nProISO\nRetainer Consulting\nSoftware AMC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_cqaoj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.project_type==\"New Application\"",
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation"
+  },
+  {
+   "depends_on": "eval:doc.project_type==\"Surveillance\"",
+   "fieldname": "surveillance_tracker",
+   "fieldtype": "Link",
+   "label": "Surveillance Tracker Record",
+   "options": "Surveillance Tracker"
+  },
+  {
+   "depends_on": "eval:doc.project_type==\"Existing Project\"",
+   "fieldname": "signup_document",
+   "fieldtype": "Attach",
+   "label": "SignUp Document"
+  },
+  {
+   "fieldname": "column_break_anvnb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.project_type==\"Existing Project\"",
+   "fieldname": "signup_date",
+   "fieldtype": "Date",
+   "label": "SignUp Date"
+  },
+  {
+   "fieldname": "section_break_8letv",
+   "fieldtype": "Section Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "project_charter_google_sheets_link",
+   "fieldtype": "Attach",
+   "label": "Project Charter (Google Sheets Link)"
+  },
+  {
+   "fieldname": "column_break_e9lcn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project_repository_google_drive_link",
+   "fieldtype": "Attach",
+   "label": "Project Repository (Google Drive Link)"
+  },
+  {
+   "fieldname": "section_break_arzet",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organization Name"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "primary_contact_details_column",
+   "fieldtype": "Column Break",
+   "label": "Primary Contact Details"
+  },
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "deliverables_section",
+   "fieldtype": "Section Break",
+   "label": "Deliverables"
+  },
+  {
+   "fieldname": "deliverables_child",
+   "fieldtype": "Table",
+   "options": "Deliverables"
+  },
+  {
+   "fieldname": "section_break_sdh9n",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_mandays_billed",
+   "fieldtype": "Data",
+   "label": "Total ManDays Billed"
+  },
+  {
+   "fieldname": "column_break_uyvoa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_project_value_inr",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Net Project Value (INR)"
+  },
+  {
+   "fieldname": "payments_record_section",
+   "fieldtype": "Section Break",
+   "label": "Payments Record"
+  },
+  {
+   "fieldname": "price_annexure_child",
+   "fieldtype": "Table",
+   "options": "Project Price Annexure"
+  },
+  {
+   "fieldname": "task_manager_section",
+   "fieldtype": "Section Break",
+   "label": "Task Manager"
+  },
+  {
+   "fieldname": "task_manager_master",
+   "fieldtype": "Link",
+   "label": "Task Manager Master",
+   "options": "Task Manager Master"
+  },
+  {
+   "fieldname": "task_manager_child",
+   "fieldtype": "Table",
+   "options": "Task Manager"
+  },
+  {
+   "fieldname": "metrics_section",
+   "fieldtype": "Section Break",
+   "label": "Metrics"
+  },
+  {
+   "fieldname": "total_spent_time",
+   "fieldtype": "Float",
+   "label": "Total Time Spent (ManDays)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "total_time_estimated",
+   "fieldtype": "Float",
+   "label": "Total Estimated Time (ManDays)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_cla2v",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_analysis",
+   "fieldtype": "Data",
+   "label": "% Billing Analysis"
+  },
+  {
+   "fieldname": "team_efficiency",
+   "fieldtype": "Data",
+   "label": "Team Efficiency (%)"
+  },
+  {
+   "fieldname": "client_engagement_log_section",
+   "fieldtype": "Section Break",
+   "label": "Client Engagement Log"
+  },
+  {
+   "fieldname": "engagement_child",
+   "fieldtype": "Table",
+   "options": "Engagement Log Child"
+  },
+  {
+   "fieldname": "audits_conducted_section",
+   "fieldtype": "Section Break",
+   "label": "Audits Conducted"
+  },
+  {
+   "fieldname": "audits_conducted_child",
+   "fieldtype": "Table",
+   "options": "Audits Conducted Child"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Audit Report",
+   "link_fieldname": "project"
+  },
+  {
+   "link_doctype": "Minutes of Meeting",
+   "link_fieldname": "project"
+  },
+  {
+   "link_doctype": "Meeting Attendance",
+   "link_fieldname": "project"
+  }
+ ],
+ "modified": "2024-04-24 17:43:33.858184",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Project",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "organization_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

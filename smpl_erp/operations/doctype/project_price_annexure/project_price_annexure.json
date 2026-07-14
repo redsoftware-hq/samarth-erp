@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-18 19:55:17.940109",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cycle_year",
+  "milestone",
+  "payment_term",
+  "amount",
+  "gst",
+  "billing_status",
+  "proforma_invoice",
+  "tax_invoice",
+  "payment_status",
+  "payment_date",
+  "utr"
+ ],
+ "fields": [
+  {
+   "fieldname": "cycle_year",
+   "fieldtype": "Select",
+   "label": "Cycle Year",
+   "options": "\nYear 1\nYear 2\nYear 3"
+  },
+  {
+   "fieldname": "milestone",
+   "fieldtype": "Data",
+   "label": "Milestone"
+  },
+  {
+   "fieldname": "payment_term",
+   "fieldtype": "Select",
+   "label": "Payment Term (%)",
+   "options": "\n0\n5\n8.333333\n10\n15\n20\n25\n30\n35\n40\n45\n50\n55\n60\n65\n70\n75\n80\n85\n90\n95\n100"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Float",
+   "label": "Amount",
+   "precision": "1"
+  },
+  {
+   "fieldname": "gst",
+   "fieldtype": "Select",
+   "label": "GST",
+   "options": "\nExtra @ 18%\nIncluded @ 18%\n0%"
+  },
+  {
+   "fieldname": "billing_status",
+   "fieldtype": "Select",
+   "label": "Billing Status",
+   "options": "\nTo Be Billed\nProforma Invoice Billed\nTax Invoice Billed"
+  },
+  {
+   "depends_on": "eval:doc.billing_status==\"Proforma Invoice Billed\"",
+   "fieldname": "proforma_invoice",
+   "fieldtype": "Attach",
+   "label": "Proforma Invoice"
+  },
+  {
+   "depends_on": "eval:doc.billing_status==\"Tax Invoice Billed\"",
+   "fieldname": "tax_invoice",
+   "fieldtype": "Attach",
+   "label": "Tax Invoice"
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "label": "Payment Status",
+   "options": "\nNot Due Yet\nDue & Payable\nPaid"
+  },
+  {
+   "depends_on": "eval:doc.payment_status==\"Paid\"",
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "label": "Payment Date"
+  },
+  {
+   "depends_on": "eval:doc.payment_status==\"Paid\"",
+   "fieldname": "utr",
+   "fieldtype": "Data",
+   "label": "UTR"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:49.429980",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Project Price Annexure",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,142 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:company_name",
+ "creation": "2024-04-02 17:56:31.880857",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "nda_status",
+  "column_break_q4wo6",
+  "nda_date",
+  "column_break_c0tar",
+  "signed_nda_attach",
+  "section_break_i0zjh",
+  "company_name",
+  "company_address",
+  "gst_category",
+  "gstin",
+  "pan_number",
+  "column_break_xvktr",
+  "scope_of_products__services",
+  "gst_certificate",
+  "pan",
+  "cancelled_cheque"
+ ],
+ "fields": [
+  {
+   "fieldname": "nda_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "NDA Status",
+   "options": "SIGNED\nPENDING",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_q4wo6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nda_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "NDA Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_c0tar",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signed_nda_attach",
+   "fieldtype": "Attach",
+   "label": "Signed NDA Attach"
+  },
+  {
+   "fieldname": "section_break_i0zjh",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company_address",
+   "fieldtype": "Small Text",
+   "label": "Company Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "gst_category",
+   "fieldtype": "Select",
+   "label": "GST Category",
+   "options": "Registered Business - Regular\nRegistered Business - Composition\nUnregistered Business\nConsumer\nOverseas\nSEZ\nDeemed Export\nTax Deductor\nSEZ Developer"
+  },
+  {
+   "fieldname": "gstin",
+   "fieldtype": "Data",
+   "label": "GSTIN"
+  },
+  {
+   "fieldname": "pan_number",
+   "fieldtype": "Data",
+   "label": "PAN NUMBER"
+  },
+  {
+   "fieldname": "column_break_xvktr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scope_of_products__services",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Scope of Products / Services"
+  },
+  {
+   "fieldname": "gst_certificate",
+   "fieldtype": "Attach",
+   "label": "GST Certificate "
+  },
+  {
+   "fieldname": "pan",
+   "fieldtype": "Attach",
+   "label": "PAN"
+  },
+  {
+   "fieldname": "cancelled_cheque",
+   "fieldtype": "Attach",
+   "label": "Cancelled Cheque"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:25.954295",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "SUPPLIER NDA",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

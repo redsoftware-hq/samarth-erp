@@ -1,0 +1,210 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "AR-.#####",
+ "creation": "2023-12-19 20:04:15.032559",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "section_break_dlise",
+  "organization_name",
+  "client_representative",
+  "address",
+  "column_break_e86wr",
+  "report_date",
+  "type_of_audit",
+  "reference_standards",
+  "section_break_i6dlx",
+  "audit_dates",
+  "audit_scope",
+  "column_break_dtga4",
+  "audit_team",
+  "executive_summary_section",
+  "child1",
+  "legal_compliances_status_section",
+  "legal_requirements_template",
+  "legal_requirements_child",
+  "audit_observations_section",
+  "audit_template",
+  "audit_observations",
+  "non_conformities_section",
+  "nc_child",
+  "opportunities_for_improvement_ofi_section",
+  "ofi_child"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "project.organization_name",
+   "fetch_if_empty": 1,
+   "fieldname": "section_break_dlise",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "project.organization_name",
+   "fetch_if_empty": 1,
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "label": "Organization Name"
+  },
+  {
+   "fetch_from": "project.name1",
+   "fetch_if_empty": 1,
+   "fieldname": "client_representative",
+   "fieldtype": "Data",
+   "label": "Client Representative"
+  },
+  {
+   "fetch_from": "project.address",
+   "fetch_if_empty": 1,
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "column_break_e86wr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "label": "Report Date"
+  },
+  {
+   "fieldname": "type_of_audit",
+   "fieldtype": "Select",
+   "label": "Type of Audit",
+   "options": "\nInternal Audit\n3rd Party Audit"
+  },
+  {
+   "fieldname": "reference_standards",
+   "fieldtype": "Data",
+   "label": "Auditing Standard(s)"
+  },
+  {
+   "fieldname": "section_break_i6dlx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "audit_dates",
+   "fieldtype": "Data",
+   "label": "Audit Dates"
+  },
+  {
+   "fieldname": "audit_scope",
+   "fieldtype": "Small Text",
+   "label": "Audit Scope"
+  },
+  {
+   "fieldname": "column_break_dtga4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "audit_team",
+   "fieldtype": "Table",
+   "label": "Audit Team",
+   "options": "Audit Team Child"
+  },
+  {
+   "fieldname": "executive_summary_section",
+   "fieldtype": "Section Break",
+   "label": "Executive Summary"
+  },
+  {
+   "fieldname": "child1",
+   "fieldtype": "Table",
+   "options": "Executive Summary Child"
+  },
+  {
+   "fieldname": "legal_compliances_status_section",
+   "fieldtype": "Section Break",
+   "label": "Legal Compliances Status"
+  },
+  {
+   "fieldname": "legal_requirements_template",
+   "fieldtype": "Link",
+   "label": "Legal Requirements Template",
+   "options": "Legal Requirements Template"
+  },
+  {
+   "fieldname": "legal_requirements_child",
+   "fieldtype": "Table",
+   "options": "Legal Requirements Child"
+  },
+  {
+   "fieldname": "audit_observations_section",
+   "fieldtype": "Section Break",
+   "label": "Audit Observations"
+  },
+  {
+   "fieldname": "audit_template",
+   "fieldtype": "Link",
+   "label": "Audit Template",
+   "options": "Audit Observations Template"
+  },
+  {
+   "fieldname": "audit_observations",
+   "fieldtype": "Table",
+   "label": "Audit Observations",
+   "options": "Audit Observations"
+  },
+  {
+   "fieldname": "non_conformities_section",
+   "fieldtype": "Section Break",
+   "label": "Non Conformities"
+  },
+  {
+   "fieldname": "nc_child",
+   "fieldtype": "Table",
+   "label": "Audit Non Conformities",
+   "options": "NC Child"
+  },
+  {
+   "fieldname": "opportunities_for_improvement_ofi_section",
+   "fieldtype": "Section Break",
+   "label": "Opportunities for Improvement (OFI)"
+  },
+  {
+   "fieldname": "ofi_child",
+   "fieldtype": "Table",
+   "label": "Opportunities for Improvement (OFI)",
+   "options": "OFI Child"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:37.150981",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Audit Report",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "organization_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

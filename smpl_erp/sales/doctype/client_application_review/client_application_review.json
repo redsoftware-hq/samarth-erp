@@ -1,0 +1,427 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "CA-.#####",
+ "creation": "2023-12-14 12:54:36.291422",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "lead",
+  "column_break_ddznn",
+  "application_date",
+  "section_break_zk1z4",
+  "organization_name",
+  "lead_source",
+  "channel_partner",
+  "indiamart_lead_type",
+  "website",
+  "gstin",
+  "referral_client",
+  "column_break_g4mwd",
+  "address",
+  "section_break_hkp3e",
+  "primary_contact_person",
+  "contact_number",
+  "column_break_qzhzh",
+  "email_id",
+  "designation",
+  "section_break_51xrf",
+  "child1",
+  "section_break_fqtua",
+  "brand",
+  "business_requirement",
+  "employee_strength",
+  "column_break_dlgzs",
+  "industry",
+  "product__service",
+  "number_of_sites",
+  "sites_details_section",
+  "sites_child",
+  "scoping_section",
+  "lead_qualification_status",
+  "column_break_unoxn",
+  "outsourcing_required",
+  "column_break_pe6cg",
+  "vendor",
+  "vendor_rfq_copy",
+  "column_break_74uab",
+  "vendor_quote_amount1",
+  "vendor_voucher",
+  "vendor_quote",
+  "section_break_njfn5",
+  "service_package",
+  "deliverables_section",
+  "deliverables_template",
+  "deliverables_scoping_child",
+  "section_break_z2tfx",
+  "total_mandays",
+  "estimate_commercials_inr",
+  "column_break_yacwr",
+  "suggested_manday_rate_inr",
+  "suggested_payment_term"
+ ],
+ "fields": [
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "label": "Lead",
+   "options": "Lead"
+  },
+  {
+   "fieldname": "column_break_ddznn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "label": "Application Date"
+  },
+  {
+   "fieldname": "section_break_zk1z4",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "lead.organization_name",
+   "fetch_if_empty": 1,
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organization Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "lead.lead_source",
+   "fieldname": "lead_source",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Lead Source",
+   "options": "\nWebsite\nChannel Partner\nDirect Enquiry\nClient Refferal\nIs Existing Client\nIndiaMart\nJustDial",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.lead_source==\"Channel Partner\"",
+   "fetch_from": "lead.channel_partner",
+   "fieldname": "channel_partner",
+   "fieldtype": "Link",
+   "label": "Channel Partner",
+   "options": "Channel Partner",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.lead_source==\"IndiaMart\"",
+   "fetch_from": "lead.indiamart_lead_type",
+   "fieldname": "indiamart_lead_type",
+   "fieldtype": "Select",
+   "label": "IndiaMart Lead Type",
+   "options": "\nBuyLead\nDirect Enquiry\nPNS Call\nCatalog View",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.lead_source==\"Website\"",
+   "fieldname": "website",
+   "fieldtype": "Select",
+   "label": "Website",
+   "options": "\nsamarthcompanies.com\nsamarthconsultants.com\nproiso.in\nsamarthsafety.in\nsamarthenergy.com",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.lead_source==\"Is Existing Client\"",
+   "fetch_from": "lead.gstin",
+   "fetch_if_empty": 1,
+   "fieldname": "gstin",
+   "fieldtype": "Data",
+   "label": "GSTIN"
+  },
+  {
+   "depends_on": "eval:doc.lead_source==\"Client Refferal\"",
+   "fetch_from": "lead.referral_client",
+   "fieldname": "referral_client",
+   "fieldtype": "Data",
+   "label": "Referral Client",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_g4mwd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.address",
+   "fetch_if_empty": 1,
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_hkp3e",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "lead.primary_contact_person",
+   "fetch_if_empty": 1,
+   "fieldname": "primary_contact_person",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Primary Contact Person"
+  },
+  {
+   "fetch_from": "lead.contact_number",
+   "fetch_if_empty": 1,
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number"
+  },
+  {
+   "fieldname": "column_break_qzhzh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.email_id",
+   "fetch_if_empty": 1,
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID"
+  },
+  {
+   "fetch_from": "lead.designation",
+   "fetch_if_empty": 1,
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "section_break_51xrf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "child1",
+   "fieldtype": "Table",
+   "options": "Secondary Contacts"
+  },
+  {
+   "fieldname": "section_break_fqtua",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "lead.brand",
+   "fetch_if_empty": 1,
+   "fieldname": "brand",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Brand",
+   "options": "\nSamarth Consultants / Quality Asia\nProISO\nSamarth Energy\nSamarth Safety\nGrowth Management Corporation"
+  },
+  {
+   "fetch_from": "lead.business_requirement",
+   "fetch_if_empty": 1,
+   "fieldname": "business_requirement",
+   "fieldtype": "Small Text",
+   "label": "Business Requirement",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "lead.employee_strength",
+   "fetch_if_empty": 1,
+   "fieldname": "employee_strength",
+   "fieldtype": "Float",
+   "label": "Employee Strength"
+  },
+  {
+   "fieldname": "column_break_dlgzs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.industry",
+   "fetch_if_empty": 1,
+   "fieldname": "industry",
+   "fieldtype": "Select",
+   "label": "Industry",
+   "options": "\nManufacturing\nConstruction / EPC Projects\nHotels & Hospitality\nFood Processing\nPackaging & Packaging Material\nHospital\nServices\nIT Company\nLogistics & Warehousing\nBuilding Management\nFinance & Banking\nEducation (Schools & Colleges)\nChemical Industry"
+  },
+  {
+   "fetch_from": "lead.product__service",
+   "fetch_if_empty": 1,
+   "fieldname": "product__service",
+   "fieldtype": "Small Text",
+   "label": "Product / Service"
+  },
+  {
+   "fetch_from": "lead.number_of_sites",
+   "fetch_if_empty": 1,
+   "fieldname": "number_of_sites",
+   "fieldtype": "Data",
+   "label": "Number of Sites"
+  },
+  {
+   "fieldname": "sites_details_section",
+   "fieldtype": "Section Break",
+   "label": "Sites Details"
+  },
+  {
+   "fieldname": "sites_child",
+   "fieldtype": "Table",
+   "options": "Sites"
+  },
+  {
+   "fieldname": "scoping_section",
+   "fieldtype": "Section Break",
+   "label": "Scoping"
+  },
+  {
+   "default": "0",
+   "fieldname": "lead_qualification_status",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Lead Qualification Status"
+  },
+  {
+   "fieldname": "column_break_unoxn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "No",
+   "fieldname": "outsourcing_required",
+   "fieldtype": "Select",
+   "label": "Outsourcing Required",
+   "options": "No\nYes"
+  },
+  {
+   "depends_on": "eval:doc.outsourcing_required==\"Yes\"",
+   "fieldname": "column_break_pe6cg",
+   "fieldtype": "Section Break",
+   "label": "Outsourcing Vendor"
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Link",
+   "label": "Vendor",
+   "options": "Vendor"
+  },
+  {
+   "fieldname": "vendor_rfq_copy",
+   "fieldtype": "Attach",
+   "label": "Vendor RFQ Copy"
+  },
+  {
+   "fieldname": "column_break_74uab",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vendor_quote_amount1",
+   "fieldtype": "Float",
+   "label": "Vendor Quote Amount",
+   "precision": "0"
+  },
+  {
+   "depends_on": "eval:doc.service_package==\"Fast Track Certification\"",
+   "fieldname": "vendor_voucher",
+   "fieldtype": "Attach",
+   "label": "Vendor Voucher"
+  },
+  {
+   "fieldname": "vendor_quote",
+   "fieldtype": "Attach",
+   "label": "Vendor Quotation Copy"
+  },
+  {
+   "fieldname": "section_break_njfn5",
+   "fieldtype": "Section Break",
+   "label": "Service Package"
+  },
+  {
+   "fieldname": "service_package",
+   "fieldtype": "Select",
+   "label": "Service Package",
+   "options": "\nISO Consulting\nISO Consulting + Certification\nISO Certification (Quality Asia)\nFast Track Certification\nSafety Audits\nEnergy Audits\nProISO\nRetainer Consulting\nSoftware AMC"
+  },
+  {
+   "fieldname": "deliverables_section",
+   "fieldtype": "Section Break",
+   "label": "Deliverables"
+  },
+  {
+   "fieldname": "deliverables_template",
+   "fieldtype": "Link",
+   "label": "Deliverables Template",
+   "options": "Deliverables Template"
+  },
+  {
+   "fieldname": "deliverables_scoping_child",
+   "fieldtype": "Table",
+   "options": "Deliverables Scoping"
+  },
+  {
+   "fieldname": "section_break_z2tfx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_mandays",
+   "fieldtype": "Float",
+   "label": "Total ManDays",
+   "precision": "1"
+  },
+  {
+   "fieldname": "estimate_commercials_inr",
+   "fieldtype": "Float",
+   "label": "Estimate Commercials (INR)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_yacwr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "suggested_manday_rate_inr",
+   "fieldtype": "Float",
+   "label": "Suggested ManDay Rate (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "suggested_payment_term",
+   "fieldtype": "Select",
+   "label": "Suggested Payment Term",
+   "options": "\n100/0\n60/40\n50/50\n30/40/30\n40/30/30\n0/100\n50/25/25\n60/20/20\n40/60\n30/70"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Quotation",
+   "link_fieldname": "client_application_review"
+  },
+  {
+   "link_doctype": "Surveillance Tracker",
+   "link_fieldname": "client_application"
+  }
+ ],
+ "modified": "2024-04-24 17:43:27.415746",
+ "modified_by": "Administrator",
+ "module": "Sales",
+ "name": "Client Application Review",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "organization_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

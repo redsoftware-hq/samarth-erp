@@ -1,0 +1,323 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "SMPL-QTN-212-.######",
+ "creation": "2023-12-14 16:38:55.407764",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "po_date",
+  "column_break_lz3rv",
+  "deal_owner",
+  "po_copy",
+  "section_break_jr6bm",
+  "date",
+  "client_application_review",
+  "column_break_4wrre",
+  "subject",
+  "quotation_to_section",
+  "kind_attn",
+  "organization_name",
+  "address",
+  "contact_number",
+  "email",
+  "designation",
+  "deliverables_section",
+  "manday_rate_inr",
+  "deliverables_child",
+  "commercial_summary_section",
+  "currency",
+  "hsnsac",
+  "column_break_ofbli",
+  "net_total",
+  "gst",
+  "section_break_gtiba",
+  "overheads",
+  "price_annexure_section",
+  "price_annexure_child",
+  "section_break_whq7a",
+  "terms_and_conditions",
+  "tnc",
+  "section_break_gztk4",
+  "banking_details",
+  "bank",
+  "section_break_r6azy",
+  "signature",
+  "sign"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "\nSENT\nORDERED\nLOST"
+  },
+  {
+   "depends_on": "eval:doc.status==\"ORDERED\"",
+   "fieldname": "po_date",
+   "fieldtype": "Date",
+   "label": "PO Date"
+  },
+  {
+   "fieldname": "column_break_lz3rv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deal_owner",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Deal Owner",
+   "options": "\nSamarth Suri\nArun Kumar\nOperations Team\nTalat Siddique\nAtul Suri"
+  },
+  {
+   "depends_on": "eval:doc.status==\"ORDERED\"",
+   "fieldname": "po_copy",
+   "fieldtype": "Attach",
+   "label": "PO Copy"
+  },
+  {
+   "fieldname": "section_break_jr6bm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "client_application_review",
+   "fieldtype": "Link",
+   "label": "Client Application Review",
+   "options": "Client Application Review"
+  },
+  {
+   "fieldname": "column_break_4wrre",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Quotation for ",
+   "fieldname": "subject",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Subject",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quotation_to_section",
+   "fieldtype": "Section Break",
+   "label": "QUOTATION TO"
+  },
+  {
+   "fetch_from": "client_application_review.primary_contact_person",
+   "fieldname": "kind_attn",
+   "fieldtype": "Data",
+   "label": "Kind Attn.",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "client_application_review.organization_name",
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organization Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "client_application_review.address",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "client_application_review.contact_number",
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Contact Number"
+  },
+  {
+   "fetch_from": "client_application_review.email_id",
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Email"
+  },
+  {
+   "fetch_from": "client_application_review.designation",
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Designation"
+  },
+  {
+   "fieldname": "deliverables_section",
+   "fieldtype": "Section Break",
+   "label": "DELIVERABLES"
+  },
+  {
+   "fieldname": "manday_rate_inr",
+   "fieldtype": "Float",
+   "label": "ManDay Rate (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "deliverables_child",
+   "fieldtype": "Table",
+   "options": "Deliverables"
+  },
+  {
+   "fieldname": "commercial_summary_section",
+   "fieldtype": "Section Break",
+   "label": "COMMERCIAL SUMMARY"
+  },
+  {
+   "default": "Indian Rupees (INR)",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency",
+   "read_only": 1
+  },
+  {
+   "default": "998311",
+   "fieldname": "hsnsac",
+   "fieldtype": "Data",
+   "label": "HSN/SAC",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ofbli",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Float",
+   "label": "Net Total",
+   "precision": "1"
+  },
+  {
+   "fieldname": "gst",
+   "fieldtype": "Select",
+   "label": "GST",
+   "options": "Extra @ 18%\nIncluded @ 18%\n0%"
+  },
+  {
+   "fieldname": "section_break_gtiba",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "All Travel Expenses (Airfare, Rail Fares (1-AC/ EC), Hotels (4 Star & Above), AC Cab Rentals, Meals, Postages) will be additional. Bookings to be made by the Client or will be Invoiced in the amount of the Actual Cost in case bookings are\u00a0made\u00a0by\u00a0SMPL / Visiting Team Member.",
+   "fieldname": "overheads",
+   "fieldtype": "Small Text",
+   "label": "Overheads"
+  },
+  {
+   "fieldname": "price_annexure_section",
+   "fieldtype": "Section Break",
+   "label": "PRICE ANNEXURE"
+  },
+  {
+   "fieldname": "price_annexure_child",
+   "fieldtype": "Table",
+   "options": "Quotation Price Annexure"
+  },
+  {
+   "fieldname": "section_break_whq7a",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "terms_and_conditions",
+   "fieldtype": "Link",
+   "label": "Terms and Conditions",
+   "options": "Quotation TnC",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "terms_and_conditions.terms_and_conditions",
+   "fetch_if_empty": 1,
+   "fieldname": "tnc",
+   "fieldtype": "Text Editor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_gztk4",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "banking_details",
+   "fieldtype": "Link",
+   "label": "Banking Details",
+   "options": "Banking Details",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "banking_details.banking_details",
+   "fetch_if_empty": 1,
+   "fieldname": "bank",
+   "fieldtype": "Text Editor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_r6azy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "signature",
+   "fieldtype": "Link",
+   "label": "Signature",
+   "options": "Signature",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "signature.signature",
+   "fetch_if_empty": 1,
+   "fieldname": "sign",
+   "fieldtype": "Text Editor",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Project",
+   "link_fieldname": "quotation"
+  },
+  {
+   "link_doctype": "Proforma Invoice",
+   "link_fieldname": "quotation"
+  }
+ ],
+ "modified": "2024-04-24 17:43:34.812826",
+ "modified_by": "Administrator",
+ "module": "Sales",
+ "name": "Quotation",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "organization_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

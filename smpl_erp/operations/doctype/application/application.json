@@ -1,0 +1,134 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:application_name",
+ "creation": "2024-03-21 06:01:05.182469",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "application_name",
+  "section_break_i0ist",
+  "client_name",
+  "address",
+  "column_break_gnycm",
+  "primary_contact_person",
+  "email",
+  "phone_number",
+  "section_break_jadkn",
+  "frappe_cloud_column",
+  "u1",
+  "p1",
+  "administrator_column",
+  "u2",
+  "p2"
+ ],
+ "fields": [
+  {
+   "fieldname": "application_name",
+   "fieldtype": "Data",
+   "label": "Application Name",
+   "unique": 1
+  },
+  {
+   "fieldname": "section_break_i0ist",
+   "fieldtype": "Section Break",
+   "label": "Client Details"
+  },
+  {
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Client Name"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "column_break_gnycm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "primary_contact_person",
+   "fieldtype": "Data",
+   "label": "Primary Contact Person"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Data",
+   "label": "Phone Number"
+  },
+  {
+   "fieldname": "section_break_jadkn",
+   "fieldtype": "Section Break",
+   "label": "Credentials"
+  },
+  {
+   "bold": 1,
+   "fieldname": "frappe_cloud_column",
+   "fieldtype": "Column Break",
+   "label": "Frappe Cloud"
+  },
+  {
+   "fieldname": "u1",
+   "fieldtype": "Data",
+   "label": "User ID"
+  },
+  {
+   "fieldname": "p1",
+   "fieldtype": "Data",
+   "label": "Password"
+  },
+  {
+   "bold": 1,
+   "fieldname": "administrator_column",
+   "fieldtype": "Column Break",
+   "label": "Administrator"
+  },
+  {
+   "fieldname": "u2",
+   "fieldtype": "Data",
+   "label": "User ID"
+  },
+  {
+   "fieldname": "p2",
+   "fieldtype": "Data",
+   "label": "Password"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:28.283473",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Application",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "client_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

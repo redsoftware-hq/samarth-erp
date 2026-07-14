@@ -1,0 +1,299 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{bill_number} dated {bill_date}",
+ "creation": "2024-04-02 17:54:06.580835",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "budget_center",
+  "column_break_4pj18",
+  "expense_code",
+  "section_break_mh8nh",
+  "approval_status",
+  "column_break_swmd4",
+  "approver",
+  "section_break_pngmn",
+  "bill_date",
+  "bill_number",
+  "vendor_name",
+  "column_break_iveyd",
+  "attach_bill",
+  "expense_description",
+  "section_break_cxrwq",
+  "base_amount",
+  "gst_rate_",
+  "column_break_z5lxq",
+  "gst_amount",
+  "net_total",
+  "payment_details_section",
+  "nature_of_bill_tds",
+  "tds_deduction_applicability",
+  "tds_deduction_",
+  "tds_deduction_amount",
+  "net_payable_inr",
+  "column_break_kgnpl",
+  "payment_status",
+  "on_hold_remarks",
+  "payment_mode",
+  "payment_date",
+  "payment_utr",
+  "utr_slip",
+  "reimbursement_section",
+  "reimbursement_status",
+  "reimbursement_date",
+  "column_break_x5azv",
+  "reimbursement_utr",
+  "reimbursement_utr_slip"
+ ],
+ "fields": [
+  {
+   "fieldname": "budget_center",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Budget Center",
+   "options": "Company Expense Budget\nBill to Client\nDirector Budget"
+  },
+  {
+   "fieldname": "column_break_4pj18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expense_code",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Expense Code",
+   "options": "Overheads\nBusiness Development Expenses\nOperational Expenses\nBuilding & Infrastructure\nAsset Development\nOffice Capex\nDirector Personal"
+  },
+  {
+   "fieldname": "section_break_mh8nh",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval Status",
+   "options": "Pending\nApproved",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_swmd4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approver",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Approver",
+   "options": "Palak Ahuja\nSamarth Suri"
+  },
+  {
+   "fieldname": "section_break_pngmn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "bill_date",
+   "fieldtype": "Date",
+   "label": "Bill Date"
+  },
+  {
+   "fieldname": "bill_number",
+   "fieldtype": "Data",
+   "label": "Bill Number"
+  },
+  {
+   "fieldname": "vendor_name",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Vendor Name",
+   "options": "Vendor"
+  },
+  {
+   "fieldname": "column_break_iveyd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attach_bill",
+   "fieldtype": "Attach",
+   "label": "Attach Bill"
+  },
+  {
+   "fieldname": "expense_description",
+   "fieldtype": "Small Text",
+   "label": "Expense Description"
+  },
+  {
+   "fieldname": "section_break_cxrwq",
+   "fieldtype": "Section Break",
+   "label": "COMMERCIAL SUMMARY"
+  },
+  {
+   "fieldname": "base_amount",
+   "fieldtype": "Float",
+   "label": "BASE AMOUNT",
+   "precision": "0"
+  },
+  {
+   "fieldname": "gst_rate_",
+   "fieldtype": "Select",
+   "label": "GST Rate (%)",
+   "options": "0\n5\n12\n18\n28"
+  },
+  {
+   "fieldname": "column_break_z5lxq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gst_amount",
+   "fieldtype": "Float",
+   "label": "GST Amount",
+   "precision": "0"
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Float",
+   "label": "NET TOTAL",
+   "precision": "0"
+  },
+  {
+   "fieldname": "payment_details_section",
+   "fieldtype": "Section Break",
+   "label": "PAYMENT DETAILS"
+  },
+  {
+   "fieldname": "nature_of_bill_tds",
+   "fieldtype": "Select",
+   "label": "Nature of Bill (TDS)",
+   "options": "Material Bill\nServices Bill\nWorks Bill"
+  },
+  {
+   "fieldname": "tds_deduction_applicability",
+   "fieldtype": "Select",
+   "label": "TDS Deduction Applicability",
+   "options": "Not Applicable\nApplicable"
+  },
+  {
+   "fieldname": "tds_deduction_",
+   "fieldtype": "Select",
+   "label": "TDS Deduction (%)",
+   "options": "0\n1\n2\n10"
+  },
+  {
+   "fieldname": "tds_deduction_amount",
+   "fieldtype": "Float",
+   "label": "TDS Deduction (Amount)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "net_payable_inr",
+   "fieldtype": "Float",
+   "label": "Net Payable (INR)",
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_kgnpl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Payment Status",
+   "options": "Pending\nPaid\nOn Hold"
+  },
+  {
+   "depends_on": "eval:doc.payment_status==\"On Hold\"",
+   "fieldname": "on_hold_remarks",
+   "fieldtype": "Data",
+   "label": "On Hold Remarks"
+  },
+  {
+   "fieldname": "payment_mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Payment Mode",
+   "options": "\nSagar Imprest Account\nQAsia Current Account"
+  },
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "label": "Payment Date"
+  },
+  {
+   "fieldname": "payment_utr",
+   "fieldtype": "Data",
+   "label": "Payment UTR"
+  },
+  {
+   "fieldname": "utr_slip",
+   "fieldtype": "Attach",
+   "label": "UTR Slip"
+  },
+  {
+   "depends_on": "eval:doc.payment_mode==\"Sagar Imprest Account\"",
+   "fieldname": "reimbursement_section",
+   "fieldtype": "Section Break",
+   "label": "Reimbursement"
+  },
+  {
+   "fieldname": "reimbursement_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Reimbursement Status",
+   "options": "Not Applicable\nTo be Reimbursed\nReimbursed"
+  },
+  {
+   "fieldname": "reimbursement_date",
+   "fieldtype": "Date",
+   "label": "Reimbursement Date"
+  },
+  {
+   "fieldname": "column_break_x5azv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reimbursement_utr",
+   "fieldtype": "Data",
+   "label": "Reimbursement UTR"
+  },
+  {
+   "fieldname": "reimbursement_utr_slip",
+   "fieldtype": "Attach",
+   "label": "Reimbursement UTR Slip"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:23.312704",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Purchase Bill",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

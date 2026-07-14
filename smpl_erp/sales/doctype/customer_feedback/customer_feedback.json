@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-19 17:04:28.145546",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "section_break_12oa7",
+  "organization_name",
+  "address",
+  "column_break_r05hi",
+  "person_name",
+  "designation",
+  "contact_number",
+  "email_id",
+  "section_break_hybrk",
+  "customer_feedback_child",
+  "customer_satisfaction_rating",
+  "column_break_8dqog",
+  "comments_and_suggestions"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "section_break_12oa7",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Organization Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_r05hi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "person_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Person Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Designation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_hybrk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "customer_feedback_child",
+   "fieldtype": "Table",
+   "options": "Customer Feedback Child"
+  },
+  {
+   "fieldname": "customer_satisfaction_rating",
+   "fieldtype": "Float",
+   "label": "Customer Satisfaction Rating (%)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_8dqog",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "comments_and_suggestions",
+   "fieldtype": "Small Text",
+   "label": "Comments and Suggestions"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:43.665954",
+ "modified_by": "Administrator",
+ "module": "Sales",
+ "name": "Customer Feedback",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

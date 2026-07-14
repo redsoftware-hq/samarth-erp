@@ -1,0 +1,263 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "P-.######",
+ "creation": "2023-12-19 08:20:24.753820",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "implementation_completion_status",
+  "subscription_status",
+  "column_break_hdbna",
+  "signup_date",
+  "signing_date",
+  "implmentation_completion_date",
+  "signed_agreement",
+  "section_break_hremx",
+  "lead",
+  "section_break_0kmaa",
+  "section_break_vcfdn",
+  "organization_name",
+  "address",
+  "column_break_emvr3",
+  "contact_name",
+  "contact_number",
+  "designation",
+  "email_id",
+  "section_break_remxl",
+  "gst_category",
+  "column_break_xqt6m",
+  "gstin",
+  "section_break_0ulfe",
+  "website_package_inputs",
+  "package_details_section",
+  "package_type",
+  "package_template",
+  "proiso_billables_child",
+  "billing_log_section",
+  "child2",
+  "proiso_implementation_tat"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "SignUp Status",
+   "options": "\nTO BE SIGNED\nSIGNED\nREJECTED",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.status==\"SIGNED\"",
+   "fieldname": "subscription_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Subscription Status",
+   "options": "\nACTIVE\nON HOLD\nCLOSED"
+  },
+  {
+   "fieldname": "column_break_hdbna",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signup_date",
+   "fieldtype": "Date",
+   "label": "Agreement Date"
+  },
+  {
+   "depends_on": "eval:doc.status==\"SIGNED\"",
+   "fieldname": "signing_date",
+   "fieldtype": "Date",
+   "label": "SignUp Date"
+  },
+  {
+   "depends_on": "eval:doc.status==\"SIGNED\"",
+   "fieldname": "signed_agreement",
+   "fieldtype": "Attach",
+   "label": "Signed Agreement"
+  },
+  {
+   "fieldname": "section_break_hremx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "label": "Lead",
+   "options": "Lead"
+  },
+  {
+   "fieldname": "section_break_0kmaa",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_vcfdn",
+   "fieldtype": "Section Break",
+   "label": "CLIENT DETAILS"
+  },
+  {
+   "fetch_from": "lead.organization_name",
+   "fetch_if_empty": 1,
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Organization Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "lead.address",
+   "fetch_if_empty": 1,
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_emvr3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.primary_contact_person",
+   "fetch_if_empty": 1,
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Contact Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "lead.contact_number",
+   "fetch_if_empty": 1,
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "lead.designation",
+   "fetch_if_empty": 1,
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fetch_from": "lead.email_id",
+   "fetch_if_empty": 1,
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_remxl",
+   "fieldtype": "Section Break",
+   "label": "GST DETAILS"
+  },
+  {
+   "fieldname": "gst_category",
+   "fieldtype": "Data",
+   "label": "GST Category"
+  },
+  {
+   "fieldname": "column_break_xqt6m",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.gstin",
+   "fetch_if_empty": 1,
+   "fieldname": "gstin",
+   "fieldtype": "Data",
+   "label": "GSTIN"
+  },
+  {
+   "fieldname": "section_break_0ulfe",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "website_package_inputs",
+   "fieldtype": "Text Editor",
+   "label": "Website Package Inputs"
+  },
+  {
+   "fieldname": "package_details_section",
+   "fieldtype": "Section Break",
+   "label": "PACKAGE DETAILS"
+  },
+  {
+   "fieldname": "package_type",
+   "fieldtype": "Select",
+   "label": "Package Type",
+   "options": "\nShared Instance\nPrivate Instance\nCorporate Project"
+  },
+  {
+   "fieldname": "package_template",
+   "fieldtype": "Link",
+   "label": "Package Template",
+   "options": "Package Template"
+  },
+  {
+   "fieldname": "proiso_billables_child",
+   "fieldtype": "Table",
+   "options": "ProISO Billables Child"
+  },
+  {
+   "fieldname": "billing_log_section",
+   "fieldtype": "Section Break",
+   "label": "Billing Log"
+  },
+  {
+   "fieldname": "child2",
+   "fieldtype": "Table",
+   "options": "ProISO Billing Log"
+  },
+  {
+   "fieldname": "implementation_completion_status",
+   "fieldtype": "Select",
+   "label": "Implementation Completion Status",
+   "options": "\nPENDING\nCOMPLETED",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.implementation_completion_status==\"COMPLETED\"",
+   "fieldname": "implmentation_completion_date",
+   "fieldtype": "Date",
+   "label": "Implementation Completion Date"
+  },
+  {
+   "fieldname": "proiso_implementation_tat",
+   "fieldtype": "Int",
+   "label": "ProISO Implementation TAT"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-05-16 11:04:57.644143",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "ProISO SignUp",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

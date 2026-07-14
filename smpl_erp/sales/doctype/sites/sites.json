@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-12-14 13:51:34.174638",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "site_type",
+  "site_address",
+  "column_break_k2oi7",
+  "employees",
+  "key_business_activities_scope"
+ ],
+ "fields": [
+  {
+   "fieldname": "site_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Site Type",
+   "options": "\nOffice\nFactory\nWarehouse\nProject Site",
+   "reqd": 1
+  },
+  {
+   "fieldname": "site_address",
+   "fieldtype": "Small Text",
+   "label": "Site Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_k2oi7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employees",
+   "fieldtype": "Float",
+   "label": "Employees",
+   "precision": "0",
+   "reqd": 1
+  },
+  {
+   "fieldname": "key_business_activities_scope",
+   "fieldtype": "Small Text",
+   "label": "Key Business Activities (Scope)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:52.502944",
+ "modified_by": "Administrator",
+ "module": "Sales",
+ "name": "Sites",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

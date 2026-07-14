@@ -1,0 +1,38 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-04-19 18:12:53.478985",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "expense_description",
+  "amount_inr"
+ ],
+ "fields": [
+  {
+   "fieldname": "expense_description",
+   "fieldtype": "Data",
+   "label": "Expense Description"
+  },
+  {
+   "fieldname": "amount_inr",
+   "fieldtype": "Float",
+   "label": "Amount (INR)",
+   "precision": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:24.454265",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Expense Details Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

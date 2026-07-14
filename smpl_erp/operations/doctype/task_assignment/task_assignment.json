@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "TA-.#####",
+ "creation": "2023-12-18 20:14:53.984456",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "section_break_n2nww",
+  "project",
+  "column_break_8n826",
+  "task",
+  "estimated_time_for_completion",
+  "column_break_qbr9t",
+  "task_description",
+  "assignment_details_section",
+  "assigned_to",
+  "task_assignment_child",
+  "total_time_spent_mandays",
+  "column_break_qsrr7",
+  "_efficiency"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nClosed"
+  },
+  {
+   "fieldname": "section_break_n2nww",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "column_break_8n826",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "Task",
+   "options": "Task"
+  },
+  {
+   "fetch_from": "task.estimated_time_for_completion_mandays",
+   "fieldname": "estimated_time_for_completion",
+   "fieldtype": "Float",
+   "label": "Estimated Time for Completion",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_qbr9t",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "task.task_description",
+   "fieldname": "task_description",
+   "fieldtype": "Small Text",
+   "label": "Task Description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assignment_details_section",
+   "fieldtype": "Section Break",
+   "label": "Assignment Details"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assigned To",
+   "options": "Operations Team Member"
+  },
+  {
+   "fieldname": "task_assignment_child",
+   "fieldtype": "Table",
+   "options": "Task Assignment Child"
+  },
+  {
+   "fieldname": "total_time_spent_mandays",
+   "fieldtype": "Float",
+   "label": "Total Time Spent (ManDays)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_qsrr7",
+   "fieldtype": "Section Break",
+   "label": "Metrics"
+  },
+  {
+   "fieldname": "_efficiency",
+   "fieldtype": "Float",
+   "label": "% Efficiency",
+   "precision": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-24 17:43:26.938722",
+ "modified_by": "Administrator",
+ "module": "Operations",
+ "name": "Task Assignment",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "assigned_to",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

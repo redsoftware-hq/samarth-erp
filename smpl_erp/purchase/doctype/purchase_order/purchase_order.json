@@ -1,0 +1,264 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "PO-.#####",
+ "creation": "2023-12-19 07:59:35.122374",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "section_break_bdi7c",
+  "po_date",
+  "vendor",
+  "column_break_dhiog",
+  "subject",
+  "section_break_qysle",
+  "organization_name",
+  "address",
+  "gstin",
+  "column_break_e5duo",
+  "primary_contact_person_name",
+  "designation",
+  "contact_number",
+  "email_id",
+  "deliverables_section",
+  "purchase_order_child",
+  "commercial_summary_section",
+  "taxes",
+  "payment_terms",
+  "overheads",
+  "column_break_eyxry",
+  "net_total_inr",
+  "currency",
+  "work_scope_section",
+  "scope_of_work",
+  "terms_and_conditions_section",
+  "po_tnc_template",
+  "po_tnc",
+  "signature_section",
+  "signature_template",
+  "signature"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nTo be Awarded\nIn Progress\nCompleted",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_bdi7c",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "po_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "PO Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vendor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Vendor",
+   "options": "Vendor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_dhiog",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Purchase Order for ",
+   "fieldname": "subject",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Subject",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_qysle",
+   "fieldtype": "Section Break",
+   "label": "PURCHASE ORDER TO"
+  },
+  {
+   "fetch_from": "vendor.organization_name",
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "label": "Organization Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vendor.address",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vendor.gstin",
+   "fieldname": "gstin",
+   "fieldtype": "Data",
+   "label": "GSTIN",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_e5duo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "vendor.primary_contact_person",
+   "fieldname": "primary_contact_person_name",
+   "fieldtype": "Data",
+   "label": "Primary Contact Person Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vendor.designation",
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vendor.contact_number",
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "vendor.email_id",
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "deliverables_section",
+   "fieldtype": "Section Break",
+   "label": "DELIVERABLES"
+  },
+  {
+   "fieldname": "purchase_order_child",
+   "fieldtype": "Table",
+   "options": "Purchase Order Child"
+  },
+  {
+   "fieldname": "commercial_summary_section",
+   "fieldtype": "Section Break",
+   "label": "Commercial Summary"
+  },
+  {
+   "default": "Extra as per GST Invoice",
+   "fieldname": "taxes",
+   "fieldtype": "Data",
+   "label": "Taxes",
+   "read_only": 1
+  },
+  {
+   "default": "100% on Work Completion",
+   "fieldname": "payment_terms",
+   "fieldtype": "Data",
+   "label": "Payment Terms"
+  },
+  {
+   "default": "Nil",
+   "fieldname": "overheads",
+   "fieldtype": "Data",
+   "label": "Overheads"
+  },
+  {
+   "fieldname": "column_break_eyxry",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_total_inr",
+   "fieldtype": "Float",
+   "label": "Net Total (INR)",
+   "precision": "0"
+  },
+  {
+   "default": "Indian Rupees (INR)",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "work_scope_section",
+   "fieldtype": "Section Break",
+   "label": "WORK SCOPE"
+  },
+  {
+   "fieldname": "scope_of_work",
+   "fieldtype": "Text Editor",
+   "label": "Scope of Work"
+  },
+  {
+   "fieldname": "terms_and_conditions_section",
+   "fieldtype": "Section Break",
+   "label": "TERMS AND CONDITIONS"
+  },
+  {
+   "fieldname": "po_tnc_template",
+   "fieldtype": "Link",
+   "label": "PO TnC Template",
+   "options": "PO TnC"
+  },
+  {
+   "fetch_from": "po_tnc_template.terms_and_conditions",
+   "fetch_if_empty": 1,
+   "fieldname": "po_tnc",
+   "fieldtype": "Text Editor",
+   "label": "PO TnC"
+  },
+  {
+   "fieldname": "signature_section",
+   "fieldtype": "Section Break",
+   "label": "SIGNATURE"
+  },
+  {
+   "fieldname": "signature_template",
+   "fieldtype": "Link",
+   "label": "Signature",
+   "options": "Signature"
+  },
+  {
+   "fetch_from": "signature_template.signature",
+   "fieldname": "signature",
+   "fieldtype": "Text Editor",
+   "label": "Signature",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-25 10:51:13.367482",
+ "modified_by": "Administrator",
+ "module": "Purchase",
+ "name": "Purchase Order",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
