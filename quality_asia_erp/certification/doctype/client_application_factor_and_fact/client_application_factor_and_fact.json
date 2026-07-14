@@ -1,0 +1,45 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-04-12 01:09:12.447521",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "factor",
+  "fact_status",
+  "details"
+ ],
+ "fields": [
+  {
+   "fieldname": "factor",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Factor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fact_status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fact/Status"
+  },
+  {
+   "fieldname": "details",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Details"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:42:17.272265",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Client application Factor and Fact",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

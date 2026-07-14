@@ -1,0 +1,38 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-05-15 04:53:19.761798",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "deviations_in_report",
+  "actions_taken__justifications"
+ ],
+ "fields": [
+  {
+   "fieldname": "deviations_in_report",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "DEVIATIONS IN REPORT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "actions_taken__justifications",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "ACTIONS TAKEN / JUSTIFICATIONS"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:40:50.013829",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Deviations",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

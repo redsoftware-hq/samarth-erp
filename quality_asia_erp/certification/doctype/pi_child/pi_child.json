@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-03-22 12:50:04.985854",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item",
+  "description",
+  "hsn",
+  "amount_inr"
+ ],
+ "fields": [
+  {
+   "default": "Certification Fees",
+   "fieldname": "item",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Description"
+  },
+  {
+   "default": "998311",
+   "fieldname": "hsn",
+   "fieldtype": "Data",
+   "label": "HSN / SAC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_inr",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Amount (INR)",
+   "precision": "1",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:34:17.853206",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "PI Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

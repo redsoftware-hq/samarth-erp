@@ -1,0 +1,282 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "RC-.#####",
+ "creation": "2024-03-31 15:16:31.472458",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_section",
+  "status",
+  "column_break_u6a9e",
+  "branch",
+  "for_designation",
+  "section_break_bxx0x",
+  "candidate_name",
+  "contact_number",
+  "email",
+  "column_break_kledn",
+  "residential_address",
+  "date_of_birth",
+  "section_break_dvora",
+  "resume",
+  "12th_marksheet",
+  "graduation_marksheet",
+  "post_graduation_marksheet",
+  "column_break_snmvu",
+  "photo",
+  "experience_certificate_1",
+  "experience_certificate_2",
+  "experience_certificate_3",
+  "column_break_fgja8",
+  "auditor_certificate_1",
+  "auditor_certificate_2",
+  "auditor_certificate_3",
+  "auditor_certificate_4",
+  "auditor_kyc_section",
+  "aadhar_number",
+  "aadhar",
+  "column_break_60iv6",
+  "pan_number",
+  "pan",
+  "banking_details_section",
+  "account_holder_name",
+  "bank_account_number",
+  "column_break_iw4ai",
+  "bank_branch",
+  "ifsc_code",
+  "cancelled_cheque"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "STATUS",
+   "options": "IN PROCESS\nSHORTLISTED\nREJECTED\nSELECTED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_u6a9e",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "FOR BRANCH",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "for_designation",
+   "fieldtype": "Link",
+   "label": "FOR DESIGNATION",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "section_break_bxx0x",
+   "fieldtype": "Section Break",
+   "label": "BASIC INFORMATION"
+  },
+  {
+   "fieldname": "candidate_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "CANDIDATE NAME",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "CONTACT NUMBER (PERSONAL)"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "EMAIL ID (PERSONAL)"
+  },
+  {
+   "fieldname": "column_break_kledn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "residential_address",
+   "fieldtype": "Small Text",
+   "label": "RESIDENTIAL ADDRESS"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "DATE OF BIRTH"
+  },
+  {
+   "fieldname": "section_break_dvora",
+   "fieldtype": "Section Break",
+   "label": "COMPETENCE ASSESSMENT"
+  },
+  {
+   "fieldname": "resume",
+   "fieldtype": "Attach",
+   "label": "RESUME"
+  },
+  {
+   "fieldname": "12th_marksheet",
+   "fieldtype": "Attach",
+   "label": "12th Marksheet"
+  },
+  {
+   "fieldname": "graduation_marksheet",
+   "fieldtype": "Attach",
+   "label": "Graduation Marksheet"
+  },
+  {
+   "fieldname": "post_graduation_marksheet",
+   "fieldtype": "Attach",
+   "label": "Post Graduation Marksheet"
+  },
+  {
+   "fieldname": "column_break_snmvu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "PHOTO"
+  },
+  {
+   "fieldname": "experience_certificate_1",
+   "fieldtype": "Attach",
+   "label": "Experience Certificate 1"
+  },
+  {
+   "fieldname": "experience_certificate_2",
+   "fieldtype": "Attach",
+   "label": "Experience Certificate 2"
+  },
+  {
+   "fieldname": "experience_certificate_3",
+   "fieldtype": "Attach",
+   "label": "Experience Certificate 3"
+  },
+  {
+   "fieldname": "column_break_fgja8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auditor_certificate_1",
+   "fieldtype": "Attach",
+   "label": "Auditor Certificate 1"
+  },
+  {
+   "fieldname": "auditor_certificate_2",
+   "fieldtype": "Attach",
+   "label": "Auditor Certificate 2"
+  },
+  {
+   "fieldname": "auditor_certificate_3",
+   "fieldtype": "Attach",
+   "label": "Auditor Certificate 3"
+  },
+  {
+   "fieldname": "auditor_certificate_4",
+   "fieldtype": "Attach",
+   "label": "Auditor Certificate 4"
+  },
+  {
+   "fieldname": "auditor_kyc_section",
+   "fieldtype": "Section Break",
+   "label": "KYC"
+  },
+  {
+   "fieldname": "aadhar_number",
+   "fieldtype": "Data",
+   "label": "AADHAR NUMBER"
+  },
+  {
+   "fieldname": "aadhar",
+   "fieldtype": "Attach",
+   "label": "AADHAR"
+  },
+  {
+   "fieldname": "column_break_60iv6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pan_number",
+   "fieldtype": "Data",
+   "label": "PAN NUMBER"
+  },
+  {
+   "fieldname": "pan",
+   "fieldtype": "Attach",
+   "label": "PAN"
+  },
+  {
+   "fieldname": "banking_details_section",
+   "fieldtype": "Section Break",
+   "label": "BANKING DETAILS"
+  },
+  {
+   "fieldname": "account_holder_name",
+   "fieldtype": "Data",
+   "label": "ACCOUNT HOLDER NAME"
+  },
+  {
+   "fieldname": "bank_account_number",
+   "fieldtype": "Data",
+   "label": "BANK ACCOUNT NUMBER"
+  },
+  {
+   "fieldname": "column_break_iw4ai",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bank_branch",
+   "fieldtype": "Data",
+   "label": "BANK NAME & BRANCH"
+  },
+  {
+   "fieldname": "ifsc_code",
+   "fieldtype": "Data",
+   "label": "IFSC CODE"
+  },
+  {
+   "fieldname": "cancelled_cheque",
+   "fieldtype": "Attach",
+   "label": "CANCELLED CHEQUE"
+  }
+ ],
+ "image_field": "photo",
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "EMPLOYEE",
+   "link_fieldname": "recruitment"
+  }
+ ],
+ "modified": "2024-04-29 14:49:51.199146",
+ "modified_by": "Administrator",
+ "module": "SUPPORT",
+ "name": "Recruitment Candidate",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "candidate_name",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

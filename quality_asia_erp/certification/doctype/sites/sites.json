@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-03-18 07:06:04.667032",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "site_type",
+  "key_activities_scope",
+  "shift",
+  "manpower_permanent",
+  "manpower_part_time",
+  "manpower_contractual",
+  "manpower_total",
+  "column_break_pizdb",
+  "site_address",
+  "shift_timings",
+  "manpower_enms",
+  "manpower_isms",
+  "manpower_fsms"
+ ],
+ "fields": [
+  {
+   "fieldname": "site_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Site Type",
+   "options": "Office\nFactory\nWarehouse\nProject Site",
+   "reqd": 1
+  },
+  {
+   "fieldname": "key_activities_scope",
+   "fieldtype": "Small Text",
+   "label": "Key Activities (Scope)"
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift Work",
+   "options": "Yes\nNo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "manpower_permanent",
+   "fieldtype": "Float",
+   "label": "Manpower (Permanent)"
+  },
+  {
+   "fieldname": "manpower_part_time",
+   "fieldtype": "Float",
+   "label": "Manpower (Part Time)"
+  },
+  {
+   "fieldname": "manpower_contractual",
+   "fieldtype": "Float",
+   "label": "ManPower (Contractual)"
+  },
+  {
+   "fieldname": "manpower_total",
+   "fieldtype": "Float",
+   "label": "ManPower (Effective)"
+  },
+  {
+   "fieldname": "column_break_pizdb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "site_address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Site Address",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.shift==\"Yes\"",
+   "fieldname": "shift_timings",
+   "fieldtype": "Data",
+   "label": "Shift Timings"
+  },
+  {
+   "fieldname": "manpower_enms",
+   "fieldtype": "Float",
+   "label": "Manpower (ENMS)"
+  },
+  {
+   "fieldname": "manpower_isms",
+   "fieldtype": "Float",
+   "label": "Manpower (ISMS)"
+  },
+  {
+   "fieldname": "manpower_fsms",
+   "fieldtype": "Float",
+   "label": "Manpower\u00a0(FSMS)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:41:09.015673",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Sites",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

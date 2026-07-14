@@ -1,0 +1,29 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-03-31 17:13:05.380937",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "policy_term"
+ ],
+ "fields": [
+  {
+   "fieldname": "policy_term",
+   "fieldtype": "Small Text",
+   "label": "Policy Term"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:49:50.865064",
+ "modified_by": "Administrator",
+ "module": "SUPPORT",
+ "name": "Leave Attendance Policy Child",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:MRM dated {mrm_date}",
+ "creation": "2023-05-17 09:29:27.088824",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "mrm_date",
+  "attendees",
+  "mrm_minutes_master_template",
+  "minutes_of_management_review_meeting"
+ ],
+ "fields": [
+  {
+   "fieldname": "mrm_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "MRM DATE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attendees",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "ATTENDEES",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mrm_minutes_master_template",
+   "fieldtype": "Link",
+   "label": "MRM MINUTES MASTER TEMPLATE",
+   "options": "MRM MINUTES MASTER TEMPLATE"
+  },
+  {
+   "fieldname": "minutes_of_management_review_meeting",
+   "fieldtype": "Table",
+   "label": "MINUTES OF MANAGEMENT REVIEW MEETING",
+   "options": "MRM CHILD"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:47:38.773836",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "MRM MINUTES",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "align": "Left",
+  "content": "<div style=\"text-align: left;\">\n<img alt=\"Quality Asia\" height=\"\" src=\"/files/Quality-asia-Final.jpg\" style=\"width: 35%;\">\n</div>",
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Letter Head",
+  "footer": "<hr style=\"width: 100%; margin: auto;\">\n<br>\n<h5><center><b>QUALITY ASIA CERTIFICATIONS PRIVATE LIMITED</b></center></h5>\n<h6><center><b>\t&nbsp;Off: 212 Bhera Enclave, New Delhi-110087 </b> </center></h6>\n<h6><center><b>\t&nbsp;Ph.No.: 011-45170737 , Email Id: accounts@qualityasia.in <br> Website: www.qualityasia.in/ </b></center> </h6>\n",
+  "footer_align": "Left",
+  "footer_image": null,
+  "footer_image_height": 0.0,
+  "footer_image_width": 0.0,
+  "footer_source": "HTML",
+  "image": "/private/files/Quality-asia-Final.jpg",
+  "image_height": 0.0,
+  "image_width": 0.0,
+  "is_default": 1,
+  "letter_head_name": "QUALITY ASIA",
+  "modified": "2024-08-20 12:31:30.988793",
+  "name": "QUALITY ASIA",
+  "parent": null,
+  "parentfield": null,
+  "parenttype": null,
+  "source": "HTML"
+ }
+]

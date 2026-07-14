@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{auditor}-{proforma_date}-{#####}",
+ "creation": "2023-10-08 08:33:24.953674",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "client_name",
+  "address",
+  "column_break_foyxc",
+  "status",
+  "proforma_date",
+  "auditor",
+  "section_break_s61yw",
+  "travel_refund",
+  "section_break_l90u9",
+  "net_total",
+  "column_break_vymtn",
+  "currency",
+  "notes_section",
+  "small_text_evhsa"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "PROJECT",
+   "options": "PROJECT",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "project.client_name",
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "CLIENT NAME",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "project.address",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "ADDRESS",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_foyxc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "STATUS",
+   "options": "SENT\nPAID\nBILL TO CLIENT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "proforma_date",
+   "fieldtype": "Date",
+   "label": "PROFORMA DATE"
+  },
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Link",
+   "label": "AUDITOR",
+   "options": "AUDITOR"
+  },
+  {
+   "fieldname": "section_break_s61yw",
+   "fieldtype": "Section Break",
+   "label": "REFUND CHARGES"
+  },
+  {
+   "fieldname": "travel_refund",
+   "fieldtype": "Table",
+   "options": "Travel Refund Proforma Child",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_l90u9",
+   "fieldtype": "Section Break",
+   "label": "NET TOTAL"
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Float",
+   "label": "NET TOTAL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vymtn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Indian Rupees (INR)",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "CURRENCY"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "To be Paid Directly to the Auditor in Cash / UPI / Personal Account Transfer. In Case this is to be Billed to Client by Quality Asia, 10% Processing Fee and 18% GST shall be Levied on the Charges",
+   "fieldname": "small_text_evhsa",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:41:03.047889",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "TRAVEL REFUND PROFORMA",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
