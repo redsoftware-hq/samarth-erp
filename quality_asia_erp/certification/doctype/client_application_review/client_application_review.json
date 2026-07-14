@@ -1,0 +1,666 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{client_application}",
+ "creation": "2023-04-12 22:23:28.522919",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "branch",
+  "section_break_i7paf",
+  "client_application",
+  "client_name",
+  "client_address",
+  "scope",
+  "application_reviewer_name",
+  "column_break_ibdef",
+  "organization_name",
+  "certification",
+  "initial_certification_date",
+  "risk_category",
+  "design_applicability",
+  "accreditation_sought",
+  "application_date",
+  "section_break_gmndm",
+  "nace_code_table",
+  "section_break_kldll",
+  "iso_9001",
+  "iso_14001",
+  "iso_45001",
+  "iso_50001",
+  "column_break_cg8au",
+  "iso_27001",
+  "iso_13485",
+  "iso_22000",
+  "iso_26000",
+  "section_break_wvrh7",
+  "enms_complexity_factor",
+  "annual_energy_consumption_tj",
+  "no_of_seus_identified",
+  "total_no_energy_source",
+  "enms_complexity",
+  "column_break_gvt68",
+  "fsms_complexity_factor",
+  "food_category",
+  "total_number_of_haccp_study",
+  "management_system",
+  "multisite",
+  "review_of_quotation_request_form_section",
+  "scope_within_accreditation",
+  "conflict_of_interest_situation",
+  "availability_of_scope_auditor",
+  "requirement_for_technical_expert",
+  "competency_available_in_the_certification_panel",
+  "column_break_ctaop",
+  "nabcb",
+  "conflict",
+  "column_break_oye3c",
+  "nil",
+  "audit_man_days_section",
+  "manpower_effective",
+  "manpower_enms",
+  "column_break_6z92q",
+  "manpower_isms",
+  "manpower_fsms",
+  "section_break_m3hea",
+  "audit_man_days_table",
+  "section_break_xpa5l",
+  "original_man_days",
+  "information_security_risk",
+  "reduction_and_increment_factors_section",
+  "reduction",
+  "low_risk",
+  "re_or_transfer_case",
+  "additional_standards",
+  "column_break_xt8nt",
+  "increment",
+  "high_risk",
+  "design_applicability_check",
+  "section_break_yunqg",
+  "adjusted_man_days",
+  "number_of_auditable_site_section",
+  "year_1",
+  "year_2",
+  "year_3",
+  "section_break_hpwsk",
+  "man_days_allocation",
+  "justification",
+  "auditable_sites_section",
+  "auditable_site",
+  "section_break_9dllt",
+  "audit_team",
+  "section_break_oauld",
+  "review_comments_if_any"
+ ],
+ "fields": [
+  {
+   "fetch_from": "client_application.branch",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "section_break_i7paf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "client_application",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Client Application",
+   "options": "Client Application"
+  },
+  {
+   "fetch_from": "client_application.lead",
+   "fieldname": "client_name",
+   "fieldtype": "Link",
+   "label": "Client Name",
+   "options": "Lead",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "client_application.data_o8nqy",
+   "fieldname": "client_address",
+   "fieldtype": "Small Text",
+   "label": "Client Address",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "client_application.scope_of_certification",
+   "fieldname": "scope",
+   "fieldtype": "Small Text",
+   "label": "Scope",
+   "read_only": 1
+  },
+  {
+   "fieldname": "application_reviewer_name",
+   "fieldtype": "Link",
+   "label": "Application Reviewer Name",
+   "options": "AUDITOR"
+  },
+  {
+   "fieldname": "column_break_ibdef",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "client_application.organization_name",
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "label": "Organization Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "client_application.type_of_audit",
+   "fieldname": "certification",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Certification",
+   "options": "New Certification\nRe-Certification\nTransfer of Certification",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.certification == 'Re-Certification' || doc.certification == 'Transfer of Certification'",
+   "fetch_from": "client_application.initial_certification_date",
+   "fieldname": "initial_certification_date",
+   "fieldtype": "Data",
+   "label": "Initial Certification Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Risk Category",
+   "options": "Medium\nHigh\nLow\nLIM",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "client_application.design_applicability",
+   "fetch_if_empty": 1,
+   "fieldname": "design_applicability",
+   "fieldtype": "Select",
+   "label": "Design Applicability",
+   "options": "\nYes\nNo",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "client_application.accreditation_sought",
+   "fieldname": "accreditation_sought",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Accreditation Sought",
+   "options": "Accreditation Sought",
+   "read_only": 1
+  },
+  {
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "label": "Application Date"
+  },
+  {
+   "fieldname": "section_break_gmndm",
+   "fieldtype": "Section Break",
+   "label": "NACE Code"
+  },
+  {
+   "fieldname": "nace_code_table",
+   "fieldtype": "Table",
+   "options": "NACE Code"
+  },
+  {
+   "fieldname": "section_break_kldll",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application.iso_9001",
+   "fieldname": "iso_9001",
+   "fieldtype": "Check",
+   "label": "ISO 9001:2015",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application.iso_14001",
+   "fieldname": "iso_14001",
+   "fieldtype": "Check",
+   "label": "ISO 14001:2015",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application.iso_45001",
+   "fieldname": "iso_45001",
+   "fieldtype": "Check",
+   "label": "ISO 45001:2018",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application.iso_50001",
+   "fieldname": "iso_50001",
+   "fieldtype": "Check",
+   "label": "ISO 50001:2018",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cg8au",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application.iso_27001",
+   "fieldname": "iso_27001",
+   "fieldtype": "Check",
+   "label": "ISO 27001:2022",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application.iso_13485",
+   "fieldname": "iso_13485",
+   "fieldtype": "Check",
+   "label": "ISO 13485:2016",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application.iso_22000",
+   "fieldname": "iso_22000",
+   "fieldtype": "Check",
+   "label": "ISO 22000:2018",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "client_application.iso_26000",
+   "fieldname": "iso_26000",
+   "fieldtype": "Check",
+   "label": " ISO 26000:2010",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_50001 || doc.iso_22000",
+   "fieldname": "section_break_wvrh7",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.iso_50001",
+   "fieldname": "enms_complexity_factor",
+   "fieldtype": "Heading",
+   "label": "EnMS Complexity Factor"
+  },
+  {
+   "depends_on": "eval:doc.iso_50001",
+   "fetch_from": "client_application.annual_energy_consumption_tj",
+   "fieldname": "annual_energy_consumption_tj",
+   "fieldtype": "Float",
+   "label": "Annual Energy Consumption (TJ)",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_50001",
+   "fetch_from": "client_application.no_of_seus_identified",
+   "fieldname": "no_of_seus_identified",
+   "fieldtype": "Data",
+   "label": "No. Of SEUs identified",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_50001",
+   "fetch_from": "client_application.total_no_energy_source",
+   "fieldname": "total_no_energy_source",
+   "fieldtype": "Int",
+   "label": "Total No. Energy Source",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_50001",
+   "fieldname": "enms_complexity",
+   "fieldtype": "Float",
+   "label": "EnMS complexity ",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_22000",
+   "fieldname": "column_break_gvt68",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.iso_22000",
+   "fieldname": "fsms_complexity_factor",
+   "fieldtype": "Heading",
+   "label": "FSMS Complexity Factor"
+  },
+  {
+   "depends_on": "eval:doc.iso_22000",
+   "fieldname": "food_category",
+   "fieldtype": "Link",
+   "label": "Food Category",
+   "options": "Food Category"
+  },
+  {
+   "depends_on": "eval:doc.iso_22000",
+   "fetch_from": "client_application.total_number_of_haccp_study",
+   "fieldname": "total_number_of_haccp_study",
+   "fieldtype": "Data",
+   "label": "Total number of HACCP Plan",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_22000",
+   "fetch_from": "client_application.management_system",
+   "fieldname": "management_system",
+   "fieldtype": "Select",
+   "label": "Management System",
+   "options": "\nYes\nNo",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_22000",
+   "fetch_from": "client_application.multisite",
+   "fieldname": "multisite",
+   "fieldtype": "Select",
+   "label": "Multisite",
+   "options": "Yes\nNo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_of_quotation_request_form_section",
+   "fieldtype": "Section Break",
+   "label": "Review Of Quotation Request Form"
+  },
+  {
+   "fieldname": "scope_within_accreditation",
+   "fieldtype": "Select",
+   "label": "1. Scope Within Accreditation",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "conflict_of_interest_situation",
+   "fieldtype": "Select",
+   "label": "2. Conflict Of Interest Situation",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "availability_of_scope_auditor",
+   "fieldtype": "Select",
+   "label": "3. Availability Of Scope Auditor",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "requirement_for_technical_expert",
+   "fieldtype": "Select",
+   "label": "4. Requirement For Technical Expert",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "competency_available_in_the_certification_panel",
+   "fieldtype": "Select",
+   "label": "5. Competency available in the Certification Panel",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "column_break_ctaop",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.scope_within_accreditation == 'Yes'",
+   "fieldname": "nabcb",
+   "fieldtype": "Check",
+   "label": "NABCB"
+  },
+  {
+   "depends_on": "eval:doc.conflict_of_interest_situation=='Yes'",
+   "fieldname": "conflict",
+   "fieldtype": "Small Text",
+   "label": "Conflict"
+  },
+  {
+   "fieldname": "column_break_oye3c",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.scope_within_accreditation == 'Yes'",
+   "fieldname": "nil",
+   "fieldtype": "Check",
+   "label": "Nil"
+  },
+  {
+   "fieldname": "audit_man_days_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "client_application.manpower_total",
+   "fieldname": "manpower_effective",
+   "fieldtype": "Float",
+   "label": "Manpower (Effective)",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_50001 ",
+   "fetch_from": "client_application.manpower_enms",
+   "fieldname": "manpower_enms",
+   "fieldtype": "Float",
+   "label": "Manpower (ENMS)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6z92q",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.iso_27001",
+   "fetch_from": "client_application.manpower_isms",
+   "fieldname": "manpower_isms",
+   "fieldtype": "Float",
+   "label": "Manpower (ISMS)",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_22000",
+   "fetch_from": "client_application.manpower_fsms",
+   "fieldname": "manpower_fsms",
+   "fieldtype": "Float",
+   "label": "Manpower\u00a0(FSMS)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_m3hea",
+   "fieldtype": "Section Break",
+   "label": "Audit Man Days"
+  },
+  {
+   "fieldname": "audit_man_days_table",
+   "fieldtype": "Table",
+   "label": "Audit Man Days Table",
+   "options": "Audit Man Days Table"
+  },
+  {
+   "fieldname": "section_break_xpa5l",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "original_man_days",
+   "fieldtype": "Float",
+   "label": "Original Man Days",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.iso_27001",
+   "fieldname": "information_security_risk",
+   "fieldtype": "Select",
+   "label": "Information Security Risk",
+   "options": "Medium\nHigh\nLow"
+  },
+  {
+   "fieldname": "reduction_and_increment_factors_section",
+   "fieldtype": "Section Break",
+   "label": "Reduction and Increment Factors"
+  },
+  {
+   "fieldname": "reduction",
+   "fieldtype": "Heading",
+   "label": "Reduction"
+  },
+  {
+   "default": "0",
+   "fieldname": "low_risk",
+   "fieldtype": "Check",
+   "label": "Low Risk",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "re_or_transfer_case",
+   "fieldtype": "Check",
+   "label": "Re / Transfer Case",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "additional_standards",
+   "fieldtype": "Check",
+   "label": "Additional No. of Standards",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_xt8nt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "increment",
+   "fieldtype": "Heading",
+   "label": "Increment"
+  },
+  {
+   "default": "0",
+   "fieldname": "high_risk",
+   "fieldtype": "Check",
+   "label": "High Risk",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "design_applicability_check",
+   "fieldtype": "Check",
+   "label": "Design Applicability",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_yunqg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "adjusted_man_days",
+   "fieldtype": "Data",
+   "label": "Adjusted Man Days",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.multisite == 'Yes'",
+   "fieldname": "number_of_auditable_site_section",
+   "fieldtype": "Section Break",
+   "label": "Number of Auditable Site"
+  },
+  {
+   "fieldname": "year_1",
+   "fieldtype": "Data",
+   "label": "Year 1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "year_2",
+   "fieldtype": "Data",
+   "label": "Year 2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "year_3",
+   "fieldtype": "Data",
+   "label": "Year 3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_hpwsk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "man_days_allocation",
+   "fieldtype": "Table",
+   "label": "Man days Allocation ",
+   "options": "Man days Allocation Table"
+  },
+  {
+   "fieldname": "justification",
+   "fieldtype": "Small Text",
+   "label": "Justification"
+  },
+  {
+   "fieldname": "auditable_sites_section",
+   "fieldtype": "Section Break",
+   "label": "Auditable Sites"
+  },
+  {
+   "fieldname": "auditable_site",
+   "fieldtype": "Table",
+   "options": "Auditable Sites"
+  },
+  {
+   "fieldname": "section_break_9dllt",
+   "fieldtype": "Section Break",
+   "label": "Audit Team(Tentative)"
+  },
+  {
+   "fieldname": "audit_team",
+   "fieldtype": "Table",
+   "label": "Audit Team",
+   "options": "Audit Team"
+  },
+  {
+   "fieldname": "section_break_oauld",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "review_comments_if_any",
+   "fieldtype": "Small Text",
+   "label": "Review Comments if any"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Quotation",
+   "link_fieldname": "client_application_review"
+  }
+ ],
+ "modified": "2024-04-29 14:36:19.977247",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Client Application Review",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "client_name",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

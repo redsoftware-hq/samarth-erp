@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "AUDITOR CALIBRATION-.#####",
+ "creation": "2023-05-17 06:41:22.889063",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "calibration_details_section",
+  "date",
+  "trainer",
+  "column_break_bblzg",
+  "subject",
+  "section_break_87leh",
+  "auditor",
+  "section_break_t8s8m",
+  "table_2wbfi"
+ ],
+ "fields": [
+  {
+   "fieldname": "calibration_details_section",
+   "fieldtype": "Section Break",
+   "label": "CALIBRATION DETAILS"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "DATE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "trainer",
+   "fieldtype": "Link",
+   "label": "TRAINER",
+   "options": "AUDITOR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_bblzg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "SUBJECT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_87leh",
+   "fieldtype": "Section Break",
+   "label": "CALIBRATION ATTENDEES"
+  },
+  {
+   "fieldname": "auditor",
+   "fieldtype": "Table",
+   "options": "Calibration Child",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_t8s8m",
+   "fieldtype": "Section Break",
+   "label": "CALIBRATION CONTENT"
+  },
+  {
+   "fieldname": "table_2wbfi",
+   "fieldtype": "Table",
+   "options": "Auditor Calibration Child",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:46:29.664552",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "AUDITOR CALIBRATION",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{certification__accreditation}-{agency}",
+ "creation": "2023-05-17 08:31:28.236571",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "agency",
+  "certification__accreditation",
+  "certification_status",
+  "reason_for_suspension",
+  "section_break_h9zb8",
+  "certificate",
+  "section_break_4b1dx",
+  "issue_date",
+  "column_break_wlaty",
+  "date_of_expiry",
+  "section_break_vp4er",
+  "certification_audits",
+  "section_break_yycod",
+  "surveillances"
+ ],
+ "fields": [
+  {
+   "fieldname": "agency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "AUDITING AGENCY",
+   "options": "AUDIT AGENCY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "certification__accreditation",
+   "fieldtype": "Data",
+   "label": "Certification / Accreditation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "certification_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "CERTIFICATION STATUS",
+   "options": "ACTIVE\nSUSPENDED",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.certification_status==\"SUSPENDED\"",
+   "fieldname": "reason_for_suspension",
+   "fieldtype": "Small Text",
+   "label": "REASON FOR SUSPENSION"
+  },
+  {
+   "fieldname": "section_break_h9zb8",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "certificate",
+   "fieldtype": "Attach",
+   "label": "CERTIFICATE"
+  },
+  {
+   "fieldname": "section_break_4b1dx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "ISSUE DATE"
+  },
+  {
+   "fieldname": "column_break_wlaty",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date_of_expiry",
+   "fieldtype": "Date",
+   "label": "DATE OF EXPIRY"
+  },
+  {
+   "fieldname": "section_break_vp4er",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "certification_audits",
+   "fieldtype": "Table",
+   "label": "CERTIFICATION AUDITS",
+   "options": "Cert Audits Child"
+  },
+  {
+   "fieldname": "section_break_yycod",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "surveillances",
+   "fieldtype": "Table",
+   "label": "SURVEILLANCES",
+   "options": "ACCREDITATION SURVEILLANCES CHILD"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-05-10 13:25:37.336835",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "ACCREDITATION AND CERTIFICATIONS TRACKER",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

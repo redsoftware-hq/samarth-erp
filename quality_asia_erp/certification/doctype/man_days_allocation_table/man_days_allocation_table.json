@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-04-13 19:04:12.695656",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "site_type",
+  "site_address",
+  "site_employee",
+  "site_total_man_days",
+  "stage_1",
+  "stage_2",
+  "surveillance_1",
+  "surveillance_2"
+ ],
+ "fields": [
+  {
+   "fieldname": "site_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Site Type",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "site_address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Site Address",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "site_employee",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Site Employee"
+  },
+  {
+   "fieldname": "site_total_man_days",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Site Total Man Days"
+  },
+  {
+   "fieldname": "stage_1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Certification- stage \u20131"
+  },
+  {
+   "fieldname": "stage_2",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": " Certification- stage \u20132"
+  },
+  {
+   "fieldname": "surveillance_1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Surveillance -1"
+  },
+  {
+   "fieldname": "surveillance_2",
+   "fieldtype": "Data",
+   "label": "Surveillance -2"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-29 14:41:25.719174",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Man days Allocation Table",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

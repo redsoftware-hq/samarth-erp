@@ -1,0 +1,246 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{organization_name}-{contact_person_name}-{#####}",
+ "creation": "2023-03-08 11:29:36.492777",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "branch",
+  "section_break_mmjhz",
+  "client",
+  "organization_name",
+  "column_break_o817r",
+  "data_o8nqy",
+  "section_break_7flll",
+  "contact_person_name",
+  "designation",
+  "column_break_keiq4",
+  "contact_number",
+  "email_id",
+  "business_requirement_section",
+  "iso_9001",
+  "iso_14001",
+  "iso_45001",
+  "iso_27001",
+  "column_break_etlgw",
+  "iso_22000",
+  "iso_13485",
+  "iso_50001",
+  "iso_26000",
+  "section_break_chvek",
+  "section_break_fde3c",
+  "requirement_brief",
+  "secondary_contacts_section",
+  "secondary_contacts",
+  "section_break_abwf4",
+  "lead_source",
+  "column_break_qlacx",
+  "channel_partners"
+ ],
+ "fields": [
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "section_break_mmjhz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Client Application",
+   "read_only": 1
+  },
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Organization Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_o817r",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_o8nqy",
+   "fieldtype": "Small Text",
+   "label": "Organization Address"
+  },
+  {
+   "fieldname": "section_break_7flll",
+   "fieldtype": "Section Break",
+   "label": "Primary Contact Details"
+  },
+  {
+   "fieldname": "contact_person_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Person Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "column_break_keiq4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID",
+   "options": "Email"
+  },
+  {
+   "fieldname": "business_requirement_section",
+   "fieldtype": "Section Break",
+   "label": "Business Requirement"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_9001",
+   "fieldtype": "Check",
+   "label": "ISO 9001:2015"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_14001",
+   "fieldtype": "Check",
+   "label": "ISO 14001:2015"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_45001",
+   "fieldtype": "Check",
+   "label": "ISO 45001:2018"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_27001",
+   "fieldtype": "Check",
+   "label": "ISO 27001:2022"
+  },
+  {
+   "fieldname": "column_break_etlgw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_22000",
+   "fieldtype": "Check",
+   "label": "ISO 22000:2018"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_13485",
+   "fieldtype": "Check",
+   "label": "ISO 13485:2016"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_50001",
+   "fieldtype": "Check",
+   "label": "ISO 50001:2018"
+  },
+  {
+   "default": "0",
+   "fieldname": "iso_26000",
+   "fieldtype": "Check",
+   "label": "ISO 26000:2010"
+  },
+  {
+   "fieldname": "section_break_chvek",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_fde3c",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "requirement_brief",
+   "fieldtype": "Small Text",
+   "label": "Scope of Certification (Brief)"
+  },
+  {
+   "fieldname": "secondary_contacts_section",
+   "fieldtype": "Section Break",
+   "label": "Secondary Contacts"
+  },
+  {
+   "fieldname": "secondary_contacts",
+   "fieldtype": "Table",
+   "label": "Secondary Contacts",
+   "options": "Lead Secondary Contact"
+  },
+  {
+   "fieldname": "section_break_abwf4",
+   "fieldtype": "Section Break",
+   "label": "Lead Source"
+  },
+  {
+   "fieldname": "lead_source",
+   "fieldtype": "Select",
+   "label": "Lead Source",
+   "options": "\nDirect Enquiry\nWebsite\nIndiaMart\nChannel Partner\nClient Referral"
+  },
+  {
+   "fieldname": "column_break_qlacx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.lead_source==\"Channel Partner\"",
+   "fieldname": "channel_partners",
+   "fieldtype": "Link",
+   "label": "Channel Partner",
+   "options": "Channel Partner"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Client Application",
+   "link_fieldname": "lead"
+  }
+ ],
+ "modified": "2024-04-29 14:38:50.350973",
+ "modified_by": "Administrator",
+ "module": "Certification",
+ "name": "Lead",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

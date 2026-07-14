@@ -1,0 +1,49 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{tamplte_name}",
+ "creation": "2023-08-09 17:36:15.498108",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tamplte_name",
+  "auditor_performance_assessment_master"
+ ],
+ "fields": [
+  {
+   "fieldname": "tamplte_name",
+   "fieldtype": "Data",
+   "label": "TAMPLTE NAME"
+  },
+  {
+   "fieldname": "auditor_performance_assessment_master",
+   "fieldtype": "Table",
+   "label": "AUDITOR PERFORMANCE ASSESSMENT MASTER",
+   "options": "AUDITOR PERFORMANCE ASSESSMENT MASTER TEMPLATE CHILD"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-04-29 14:47:37.256916",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "AUDITOR PERFORMANCE ASSESSMENT MASTER TEMPLATE",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

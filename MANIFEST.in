@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include quality_asia_erp *.css
+recursive-include quality_asia_erp *.csv
+recursive-include quality_asia_erp *.html
+recursive-include quality_asia_erp *.ico
+recursive-include quality_asia_erp *.js
+recursive-include quality_asia_erp *.json
+recursive-include quality_asia_erp *.md
+recursive-include quality_asia_erp *.png
+recursive-include quality_asia_erp *.py
+recursive-include quality_asia_erp *.svg
+recursive-include quality_asia_erp *.txt
+recursive-exclude quality_asia_erp *.pyc

@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{financial_year}-{quarter}-{#####}",
+ "creation": "2023-05-17 08:59:30.524983",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "financial_year",
+  "quarter",
+  "status",
+  "section_break_0d3k8",
+  "audit_plan"
+ ],
+ "fields": [
+  {
+   "fieldname": "financial_year",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "FINANCIAL YEAR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quarter",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "QUARTER",
+   "options": "QUARTER 1 (APR-JUNE)\nQUARTER 2 (JULY - SEP)\nQUARTER 3 (OCT - DEC)\nQUARTER 4 (JAN - MAR)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "STATUS",
+   "options": "PLANNED\nCONDUCTED & NC OPEN\nCONDUCTED & ALL NC CLOSED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_0d3k8",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "audit_plan",
+   "fieldtype": "Table",
+   "label": "AUDIT PLAN",
+   "options": "INTERNAL AUDIT PLAN CHILD",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "INTERNAL AUDIT REPORT",
+   "link_fieldname": "audit_plan"
+  }
+ ],
+ "modified": "2024-04-29 14:47:54.240976",
+ "modified_by": "Administrator",
+ "module": "COMPLIANCES",
+ "name": "INTERNAL AUDIT PLAN AND SCHEDULE",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
